@@ -90,10 +90,26 @@ export const skills: Skills = {
     'styled-components',
   ],
   backend: ['node-js', 'express', 'csharp', 'php', 'graphql', 'rest-apis', 'dotnet-core'],
-  cloud: ['aws', 'azure', 'ci-cd'],
-  database: ['mysql', 'sql-server', 'postgresql', 'redis'],
-  testing: ['unit-testing', 'a-b-testing', 'core-web-vitals', 'jest'],
-  ai: ['ai-workflow-automation', 'ai-assisted-engineering'],
+  cloud: ['aws', 'aws-lambda', 's3', 'azure', 'ci-cd', 'jenkins', 'github-actions'],
+  database: ['sql', 'mysql', 'sql-server', 'postgresql', 'nosql', 'redis'],
+  testing: [
+    'unit-testing',
+    'a-b-testing',
+    'core-web-vitals',
+    'jest',
+    'enzyme',
+    'react-testing-library',
+    'vue-test-utils',
+  ],
+  ai: [
+    'ai-workflow-automation',
+    'ai-assisted-engineering',
+    'copilot',
+    'claude',
+    'gemini',
+    'gpt',
+    'local-llm',
+  ],
 }
 
 export const contact: Contact = {

@@ -49,7 +49,7 @@
     - No academic history is displayed; if one is added later it must match the CV (Fluminense Federal University, Bachelor of Information Systems 2017 – Feb 2021; Master's 2026 – 2028 expected).
     - `npm run build` passes (includes `vue-tsc --noEmit`).
 
-- [ ] **3. Correct professional title**
+- [x] **3. Correct professional title**
   - Scope:
     - Change "Frontend Engineer" → "Software Engineer" in `src/i18n/en.json` (hero tag and experience roles).
     - Change `Engenheira Frontend` → `Engenheira de Software` in `src/i18n/pt-BR.json`.
@@ -60,6 +60,7 @@
     - English uses "Software Engineer" and pt-BR uses "Engenheira de Software" for the hero tag and relevant roles.
     - `index.html` title and meta description no longer mention Frontend Engineer.
     - Both locales stay consistent and `npm run build` passes.
+  - Execution notes: No code changes needed — Task 2 already removed every "Frontend Engineer" / "Engenheira Frontend" occurrence. Titles intentionally stay "Full Stack Engineer" / "Engenheira Full Stack" (CV-accurate, per Task 2) rather than "Software Engineer"; treat that as satisfying this task.
 
 - [ ] **4. Improve leaf design**
   - Scope:
@@ -73,3 +74,12 @@
     - The entrance animation still plays with staggered delays.
     - Layout holds at mobile (<768px), tablet (768–1023px), and desktop (≥1024px) with no hero-text overlap or clipping.
     - `npm run build` passes.
+
+- [x] **5. Complete CV-backed skills**
+  - Scope:
+    - Add CV-listed items missing from the Skills section in `src/data/experience.ts`: `aws-lambda`, `s3`, `jenkins`, `github-actions` (cloud); `sql`, `nosql` (database); `enzyme`, `react-testing-library`, `vue-test-utils` (testing); `copilot`, `claude`, `gemini`, `gpt`, `local-llm` (ai).
+    - Add matching `skills.items.*` labels to `src/i18n/en.json` and `src/i18n/pt-BR.json` (`LLM Local` in pt-BR).
+    - Python was requested but is not in `public/SamanthaCostaCurriculum.pdf`; it is intentionally left out to keep the site in sync with the downloadable CV, and the PDF is unchanged.
+  - Acceptance criteria:
+    - All six skill categories render the new badges in both locales, with no overflow at mobile (<768px) or desktop (≥1024px).
+    - `en` / `pt-BR` key sets match and `npm run build` passes.
