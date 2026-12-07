@@ -1,0 +1,56 @@
+# Portfolio Tasks
+
+- [x] **1a. Add CV download**
+  - Scope:
+    - Move `SamanthaCostaCurriculum.pdf` from the repo root to `public/SamanthaCostaCurriculum.pdf` (currently untracked; plain `mv`, no spaces or `(1)` suffix). Vite serves `public/` at `/`, so the URL is `/SamanthaCostaCurriculum.pdf` — no `vite.config.ts` change needed.
+    - Edit `src/components/contact/ContactSection.vue`: import `BaseButton`, and add a "Download CV" action below the `socialLinks` card list (inside the existing `flex flex-col gap-4` wrapper) using `element="a"`, `href="/SamanthaCostaCurriculum.pdf"`, `download`, `variant="primary"`, `size="lg"`, `class="w-full"`, with a download-arrow `BaseIcon` (`M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3`). Do not set `target="_blank"`. Reuse the card entrance pattern (`:class="isVisible ? ... : ..."`, `:style` delay after the last card, i.e. `0.4 + socialLinks.length * 0.15` seconds) so it animates with the list.
+    - Edit `src/i18n/en.json` and `src/i18n/pt-BR.json`: add `contact.downloadCv` (`"Download CV"` / `"Baixar CV"`).
+    - Check `src/components/ui/BaseButton.vue`: it already renders an `<a>` when `href` is set and forwards non-prop attrs (`download`) via `v-bind="attrs"` — no change expected.
+    - Check `src/components/hero/HeroSection.vue` and `src/components/navigation/AppNav.vue` are left untouched (hero/nav placement was rejected in favour of the contact section).
+  - Acceptance criteria:
+    - `public/SamanthaCostaCurriculum.pdf` exists, the root copy is gone, and `npm run build` copies it to `dist/SamanthaCostaCurriculum.pdf`.
+    - `#contact` renders a "Download CV" button below the Email / LinkedIn / GitHub cards; it is full-width within the section column and does not overflow at mobile (<768px) or desktop (≥1024px).
+    - The button is a single `<a href="/SamanthaCostaCurriculum.pdf" download>` with no `target="_blank"`; clicking it downloads the PDF instead of opening a new tab.
+    - The button is reachable by `Tab`, shows the `BaseButton` focus-visible ring, and activates with `Enter`.
+    - The label switches between "Download CV" and "Baixar CV" with the language toggle, and both locale files contain `contact.downloadCv`.
+    - No leftover root-level `SamanthaCostaCurriculum.pdf` and no hardcoded untranslated "Download CV" text in `src/`.
+    - `npm run build` passes (includes `vue-tsc --noEmit`).
+
+- [ ] **2. Sync site content with the CV**
+  - Scope:
+    - Compare `src/i18n/en.json`, `src/i18n/pt-BR.json`, and `src/data/experience.ts` against `SamanthaCostaCurriculum.pdf`.
+    - Update roles, dates, companies, and titles to match the CV.
+    - Confirm the CV's headline (`Full Stack Engineer`) and the distinction between 7 years total / 4 years full stack / 2 years front-end / 1 year back-end.
+    - Align the skills shown on the site with the CV, and any academic history the site displays.
+  - Acceptance criteria:
+    - Every role, company, and period in `src/i18n/en.json` and `src/i18n/pt-BR.json` matches the CV.
+    - `startDate` / `endDate` / `isCurrent` in `src/data/experience.ts` agree with the displayed periods.
+    - The headline reads `Full Stack Engineer` (and its pt-BR equivalent) wherever it appears.
+    - Any years-of-experience statement reflects 7 total / 4 full stack / 2 front-end / 1 back-end.
+    - Skills and any displayed academic history match the CV.
+    - Both locales stay consistent and `npm run build` passes.
+
+- [ ] **3. Correct professional title**
+  - Scope:
+    - Change "Frontend Engineer" → "Software Engineer" in `src/i18n/en.json` (hero tag and experience roles).
+    - Change `Engenheira Frontend` → `Engenheira de Software` in `src/i18n/pt-BR.json`.
+    - Update `index.html` metadata (`<meta name="description">`, `<title>`) and any other SEO references.
+    - Check `src/data/experience.ts` and `src/components/**` for hardcoded occurrences.
+  - Acceptance criteria:
+    - No "Frontend Engineer" / "Engenheira Frontend" remains in `src/` or `index.html`.
+    - English uses "Software Engineer" and pt-BR uses "Engenheira de Software" for the hero tag and relevant roles.
+    - `index.html` title and meta description no longer mention Frontend Engineer.
+    - Both locales stay consistent and `npm run build` passes.
+
+- [ ] **4. Improve leaf design**
+  - Scope:
+    - Rework the SVG path(s) in `src/components/hero/PetalLeaf.vue` to an organic, curved leaf/branch style inspired by https://codepen.io/fbrusch/pen/GjWOEY.
+    - Keep the current leaf palette (`#a8c3aa`, `#7da682`, `#c9d9cc`, `#5a8a5f`, `#6b9a6f`).
+    - Adjust leaf positioning/sizes in the `leaves` config of `src/components/hero/HeroSection.vue` if the new shape requires it.
+    - Preserve the `animate-petal-in` entrance animation, `animation-delay` staggering, and the mobile / tablet / desktop variants.
+  - Acceptance criteria:
+    - Leaves render as curved, organic leaf/branch shapes matching the reference (no straight/geometric petals).
+    - All five variants still use the listed palette.
+    - The entrance animation still plays with staggered delays.
+    - Layout holds at mobile (<768px), tablet (768–1023px), and desktop (≥1024px) with no hero-text overlap or clipping.
+    - `npm run build` passes.

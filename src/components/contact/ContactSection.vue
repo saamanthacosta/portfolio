@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { contact } from '../../data/experience'
+import BaseButton from '../ui/BaseButton.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseSection from '../ui/BaseSection.vue'
@@ -79,6 +80,21 @@ const socialLinks = computed<SocialLink[]>(() => [
             </BaseIcon>
           </a>
         </BaseCard>
+        <BaseButton
+          element="a"
+          href="/SamanthaCostaCurriculum.pdf"
+          download
+          variant="primary"
+          size="lg"
+          class="w-full transition-[opacity,transform,box-shadow] duration-200"
+          :style="{ transitionDelay: `${0.4 + socialLinks.length * 0.15}s` }"
+          :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+        >
+          <BaseIcon size="lg" decorative>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </BaseIcon>
+          {{ t('contact.downloadCv') }}
+        </BaseButton>
       </div>
     </template>
   </BaseSection>

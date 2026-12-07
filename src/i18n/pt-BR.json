@@ -110,7 +110,8 @@
     "description": "Interessado em trabalhar junto? Entre em contato!",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "downloadCv": "Baixar CV"
   },
   "footer": {
     "copyright": "© 2025 Samantha Costa. Feito com Vue.js."

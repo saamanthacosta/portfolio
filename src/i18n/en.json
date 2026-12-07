@@ -110,7 +110,8 @@
     "description": "Interested in working together? Feel free to reach out!",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "downloadCv": "Download CV"
   },
   "footer": {
     "copyright": "© 2025 Samantha Costa. Built with Vue.js."
