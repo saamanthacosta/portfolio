@@ -7,7 +7,7 @@
     "contact": "Contato"
   },
   "hero": {
-    "tag": "Engenheira Frontend",
+    "tag": "Engenheira Full Stack",
     "name": "Samantha",
     "lastName": "Costa",
     "role": "Criando experiências acessíveis e encantadoras",
@@ -17,7 +17,7 @@
   "about": {
     "label": "Sobre",
     "title": "Construindo a web com propósito",
-    "description": "Sou engenheira de software com mais de 5 anos de experiência criando, implementando, mantendo e otimizando sistemas complexos, especialmente aplicações front-end. Especializo-me em criar interfaces mobile-first, customizáveis, acessíveis e internacionalizadas.",
+    "description": "Sou engenheira full stack com 7 anos de experiência — 4 anos em desenvolvimento full stack, 2 anos em front-end e 1 ano em back-end. Construo sistemas acessíveis, performáticos e internacionalizados, e uso desenvolvimento assistido por IA para entregar mais rápido sem comprometer a qualidade.",
     "yearsExperience": "Anos de experiência",
     "highlights": {
       "a11y": "Acessibilidade Web",
@@ -37,36 +37,37 @@
     "items": {
       "dosable": {
         "company": "Dosable",
-        "role": "Engenheira Frontend",
-        "period": "Fevereiro 2025 — Presente"
+        "role": "Engenheira Full Stack",
+        "period": "Fevereiro 2025 — Setembro 2026",
+        "description": "Desenvolvi funcionalidades acessíveis, performáticas e internacionalizadas para projetos confidenciais, atuando em toda a stack com tecnologias web modernas e desenvolvimento assistido por IA."
       },
       "objectEdge": {
         "company": "Object Edge",
-        "role": "Engenheira de Software",
+        "role": "Engenheira Full Stack",
         "period": "Setembro 2022 — Janeiro 2025",
         "description": "Desenvolvimento de e-commerce com abordagem mobile-first, renderização server-side e testes A/B para otimizar taxas de conversão.",
-        "tech": ["Vue.js", "TypeScript", "Tailwind", "AWS", "CommerceTools"]
+        "tech": ["Vue.js", "TypeScript", "Node.js", "GraphQL", "PHP", "AWS", "CommerceTools"]
       },
       "personetics": {
-        "company": "Personetics",
-        "role": "Engenheira Frontend",
+        "company": "Personetics (via Macher Tecnologia)",
+        "role": "Engenheira de Software",
         "period": "Agosto 2021 — Agosto 2022",
-        "description": "Construção e manutenção de bibliotecas de componentes acessíveis e internacionalizadas para múltiplos projetos.",
-        "tech": ["React", "Redux", "Styled Components", "Storybook"]
+        "description": "Construção e manutenção de uma biblioteca de componentes React acessível e internacionalizada para múltiplos projetos.",
+        "tech": ["React", "TypeScript", "Redux", "Styled Components", "Storybook", "Jest"]
       },
       "primeupTrainee": {
         "company": "PrimeUp",
-        "role": "Estagiária",
-        "period": "Novembro 2020 — Agosto 2021",
-        "description": "Desenvolvimento de microsserviços, APIs REST/SOAP e trabalho com grandes bancos de dados SQL seguindo padrões DDD.",
-        "tech": ["C#", ".NET Core", "SQL Server", "Azure", "Jenkins"]
+        "role": "Engenheira de Software",
+        "period": "Novembro 2020 — Setembro 2021",
+        "description": "Desenvolvimento de microsserviços em C#/.NET Core, APIs REST/SOAP e trabalho com grandes bancos de dados SQL seguindo padrões DDD.",
+        "tech": ["C#", ".NET Core", "SQL Server", "REST/SOAP", "Azure", "Jenkins"]
       },
       "primeupIntern": {
         "company": "PrimeUp",
-        "role": "Estagiária",
+        "role": "Estagiária Full Stack",
         "period": "Abril 2019 — Novembro 2020",
-        "description": "Desenvolvimento de aplicações Angular e React com integração Socket.IO. Contribuição para automação de bibliotecas de componentes.",
-        "tech": ["React", "Angular", "TypeScript", "SonarQube"]
+        "description": "Desenvolvimento de aplicações dinâmicas em React e Angular com integração Socket.IO e Axios para comunicação com APIs. Contribuição para automação de bibliotecas de componentes e qualidade de código com SonarQube.",
+        "tech": ["React", "Angular", "Socket.IO", "Axios", "SonarQube"]
       }
     }
   },
@@ -77,7 +78,9 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "cloud": "Nuvem",
-      "database": "Banco de Dados"
+      "database": "Banco de Dados",
+      "testing": "Testes e Performance",
+      "ai": "IA"
     },
     "items": {
       "html-css": "HTML/CSS",
@@ -93,10 +96,22 @@
       "express": "Express",
       "csharp": "C#",
       "php": "PHP",
+      "graphql": "GraphQL",
+      "rest-apis": "APIs REST",
+      "dotnet-core": ".NET Core",
       "aws": "AWS",
       "azure": "Azure",
+      "ci-cd": "CI/CD",
       "mysql": "MySQL",
-      "sql-server": "SQL Server"
+      "sql-server": "SQL Server",
+      "postgresql": "PostgreSQL",
+      "redis": "Redis",
+      "unit-testing": "Testes Unitários",
+      "a-b-testing": "Testes A/B",
+      "core-web-vitals": "Core Web Vitals",
+      "jest": "Jest",
+      "ai-workflow-automation": "Automação de Fluxos com IA",
+      "ai-assisted-engineering": "Engenharia Assistida por IA"
     }
   },
   "projects": {

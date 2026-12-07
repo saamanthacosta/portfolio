@@ -58,11 +58,7 @@ const isLast = computed<boolean>(() => props.index >= props.totalItems - 1)
         >
           <div class="flex items-center gap-2 mb-3 flex-wrap">
             <BaseTypography as="mono" variant="muted">
-              {{ item.startDate }}
-            </BaseTypography>
-            <span v-if="item.endDate" class="text-zinc-400 dark:text-zinc-600">→</span>
-            <BaseTypography v-if="item.endDate" as="mono" variant="muted">
-              {{ item.endDate }}
+              {{ t(`experience.items.${item.id}.period`) }}
             </BaseTypography>
             <BaseBadge
               v-if="item.isCurrent"

@@ -82,7 +82,7 @@ const highlights: Highlight[] = [
             />
             <div class="absolute text-center z-10">
               <BaseTypography as="span" variant="primary" class="text-7xl block tabular-nums">
-                5+
+                7+
               </BaseTypography>
               <BaseTypography as="small-body" variant="muted" class="mt-2 block">
                 {{ t('about.yearsExperience') }}

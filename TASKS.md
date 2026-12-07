@@ -16,19 +16,38 @@
     - No leftover root-level `SamanthaCostaCurriculum.pdf` and no hardcoded untranslated "Download CV" text in `src/`.
     - `npm run build` passes (includes `vue-tsc --noEmit`).
 
-- [ ] **2. Sync site content with the CV**
+- [x] **2. Sync site content with the CV**
   - Scope:
-    - Compare `src/i18n/en.json`, `src/i18n/pt-BR.json`, and `src/data/experience.ts` against `SamanthaCostaCurriculum.pdf`.
-    - Update roles, dates, companies, and titles to match the CV.
-    - Confirm the CV's headline (`Full Stack Engineer`) and the distinction between 7 years total / 4 years full stack / 2 years front-end / 1 year back-end.
-    - Align the skills shown on the site with the CV, and any academic history the site displays.
+    - Edit `src/data/experience.ts`: set Dosable `endDate: '2026-09'` and `isCurrent: false` (CV says Feb 2025 – Sept 2026, so it is no longer current); set `primeupTrainee` `endDate: '2021-09'` (CV says Sept 2021). Keep `company` / `role` as i18n keys.
+    - Edit the `tech` arrays in `src/data/experience.ts` to the CV stack: Object Edge `['Vue.js', 'TypeScript', 'Node.js', 'GraphQL', 'PHP', 'AWS', 'CommerceTools']`; Personetics `['React', 'TypeScript', 'Redux', 'Styled Components', 'Storybook', 'Jest']`; PrimeUp trainee `['C#', '.NET Core', 'SQL Server', 'REST/SOAP', 'Azure', 'Jenkins']`; PrimeUp intern `['React', 'Angular', 'Socket.IO', 'Axios', 'SonarQube']`.
+    - Edit `src/data/experience.ts` `Skills` / `skills`: add `graphql`, `rest-apis`, `dotnet-core` to `backend`; `postgresql`, `redis` to `database`; `ci-cd` to `cloud`; add `testing` (`unit-testing`, `a-b-testing`, `core-web-vitals`, `jest`) and `ai` (`ai-workflow-automation`, `ai-assisted-engineering`) categories.
+    - Edit `src/i18n/en.json` and `src/i18n/pt-BR.json`:
+      - `hero.tag` → `Full Stack Engineer` / `Engenheira Full Stack`.
+      - `about.description` → the CV summary: 7 years total, 4 full stack, 2 front-end, 1 back-end, plus AI-assisted development.
+      - `experience.items.dosable`: role `Full Stack Engineer` / `Engenheira Full Stack`; period `February 2025 — September 2026` / `Fevereiro 2025 — Setembro 2026`; add a `description` for the confidential accessible / high-performing / internationalized work.
+      - `experience.items.objectEdge.role` → `Full Stack Engineer` / `Engenheira Full Stack`; keep the existing period.
+      - `experience.items.personetics.company` → `Personetics (via Macher Tecnologia)`; role → `Software Engineer` / `Engenheira de Software`; align `description` with the React a11y/i18n component-library work.
+      - `experience.items.primeupTrainee.role` → `Software Engineer` / `Engenheira de Software`; period end → `September 2021` / `Setembro 2021`; align `description` with the C#/.NET microservices + SQL/DDD work.
+      - `experience.items.primeupIntern.role` → `Full Stack Intern` / `Estagiária Full Stack`; align `description` with the React/Angular/Socket.IO/SonarQube work.
+      - Add `skills.categories.testing` / `skills.categories.ai` and every new `skills.items.*` label (`GraphQL`, `REST APIs`, `.NET Core`, `PostgreSQL`, `Redis`, `CI/CD`, unit/A-B testing, Core Web Vitals, Jest, AI workflow automation, AI-assisted engineering).
+    - Edit `src/components/about/AboutSection.vue`: replace the hardcoded `5+` with `7+`.
+    - Edit `src/components/skills/SkillsSection.vue`: add `testing` and `ai` entries (icon + color, consistent with the existing palette) to the `categories` array so the new groups render.
+    - Edit `src/components/timeline/TimelineItem.vue`: render the localized `experience.items.<id>.period` string instead of the raw ISO `startDate → endDate` (the `period` keys already exist but are unused); keep the `isCurrent` badge.
+    - Edit `index.html`: `<title>` and `<meta name="description">` → `Full Stack Engineer`.
+    - Check `src/components/hero/HeroSection.vue`, `src/components/ui/BaseTimeline.vue`, and `src/components/skills/SkillBadge.vue` only read i18n keys / data and contain no hardcoded titles or dates.
+    - Check academic history and languages: the site renders neither, so adding sections is out of scope; only ensure nothing displayed contradicts the CV (Fluminense Federal University, Portuguese native / English C1).
+    - Check `experience.confidential` / `experience.confidentialDescription` and the `isConfidential` branch become unreachable once no role is current; leave them in place (no visual impact), removing them is optional cleanup.
   - Acceptance criteria:
-    - Every role, company, and period in `src/i18n/en.json` and `src/i18n/pt-BR.json` matches the CV.
-    - `startDate` / `endDate` / `isCurrent` in `src/data/experience.ts` agree with the displayed periods.
-    - The headline reads `Full Stack Engineer` (and its pt-BR equivalent) wherever it appears.
-    - Any years-of-experience statement reflects 7 total / 4 full stack / 2 front-end / 1 back-end.
-    - Skills and any displayed academic history match the CV.
-    - Both locales stay consistent and `npm run build` passes.
+    - `#hero` tag reads `Full Stack Engineer` / `Engenheira Full Stack`.
+    - `#experience` shows: Full Stack Engineer @ Dosable (Feb 2025 → Sept 2026, no "Currently here" badge or pulse); Full Stack Engineer @ Object Edge (Sept 2022 → Jan 2025); Software Engineer @ Personetics (via Macher Tecnologia) (Aug 2021 → Aug 2022); Software Engineer @ PrimeUp (Nov 2020 → Sept 2021); Full Stack Intern @ PrimeUp (Apr 2019 → Nov 2020). pt-BR uses the equivalent titles and months.
+    - `startDate`, `endDate`, and `isCurrent` in `src/data/experience.ts` agree with each displayed period, and no role is marked current.
+    - The About card shows `7+`, and both locale descriptions state 7 years total / 4 full stack / 2 front-end / 1 back-end and AI-assisted development.
+    - The Skills section shows the CV skills, including GraphQL, REST APIs, .NET Core, PostgreSQL, Redis, CI/CD, unit/A-B testing, Core Web Vitals, Jest, and AI tooling; every `skills.items.*` key used has a label in both locales.
+    - All six skill categories render in the existing 2-column md grid with no overflow at mobile (<768px) or desktop (≥1024px).
+    - `index.html` title/meta and all `src/` copy no longer use "Frontend Engineer" / "Engenheira Frontend" as a title, and no hardcoded `5+` remains.
+    - `src/i18n/en.json` and `src/i18n/pt-BR.json` have matching key sets.
+    - No academic history is displayed; if one is added later it must match the CV (Fluminense Federal University, Bachelor of Information Systems 2017 – Feb 2021; Master's 2026 – 2028 expected).
+    - `npm run build` passes (includes `vue-tsc --noEmit`).
 
 - [ ] **3. Correct professional title**
   - Scope:

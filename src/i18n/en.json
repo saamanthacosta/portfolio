@@ -7,7 +7,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "tag": "Frontend Engineer",
+    "tag": "Full Stack Engineer",
     "name": "Samantha",
     "lastName": "Costa",
     "role": "Crafting accessible, delightful experiences",
@@ -17,7 +17,7 @@
   "about": {
     "label": "About",
     "title": "Building the web with purpose",
-    "description": "I'm a software engineer with 5+ years of experience creating, implementing, maintaining, and optimizing complex systems, especially front-end applications. I specialize in making interfaces mobile-first, customizable, accessible, and internationalized.",
+    "description": "I'm a full stack engineer with 7 years of experience — 4 years in full stack development, 2 years in front-end, and 1 year in back-end. I build accessible, performant, and internationalized systems, and I leverage AI-assisted development to ship faster without compromising quality.",
     "yearsExperience": "Years experience",
     "highlights": {
       "a11y": "Web Accessibility",
@@ -37,36 +37,37 @@
     "items": {
       "dosable": {
         "company": "Dosable",
-        "role": "Frontend Engineer",
-        "period": "February 2025 — Present"
+        "role": "Full Stack Engineer",
+        "period": "February 2025 — September 2026",
+        "description": "Built accessible, high-performing, and internationalized features for confidential projects, working across the stack with modern web technologies and AI-assisted development."
       },
       "objectEdge": {
         "company": "Object Edge",
-        "role": "Software Engineer",
+        "role": "Full Stack Engineer",
         "period": "September 2022 — January 2025",
         "description": "E-commerce project development with mobile-first approach, server-side rendering, and A/B testing to optimize conversion rates.",
-        "tech": ["Vue.js", "TypeScript", "Tailwind", "AWS", "CommerceTools"]
+        "tech": ["Vue.js", "TypeScript", "Node.js", "GraphQL", "PHP", "AWS", "CommerceTools"]
       },
       "personetics": {
-        "company": "Personetics",
-        "role": "Frontend Engineer",
+        "company": "Personetics (via Macher Tecnologia)",
+        "role": "Software Engineer",
         "period": "August 2021 — August 2022",
-        "description": "Built and maintained an accessible, internationalized component library used across multiple projects.",
-        "tech": ["React", "Redux", "Styled Components", "Storybook"]
+        "description": "Built and maintained an accessible, internationalized React component library used across multiple projects.",
+        "tech": ["React", "TypeScript", "Redux", "Styled Components", "Storybook", "Jest"]
       },
       "primeupTrainee": {
         "company": "PrimeUp",
-        "role": "Trainee",
-        "period": "November 2020 — August 2021",
-        "description": "Developed microservices, REST/SOAP APIs, and worked with large SQL databases following DDD patterns.",
-        "tech": ["C#", ".NET Core", "SQL Server", "Azure", "Jenkins"]
+        "role": "Software Engineer",
+        "period": "November 2020 — September 2021",
+        "description": "Developed C#/.NET Core microservices, REST/SOAP APIs, and worked with large SQL databases following DDD patterns.",
+        "tech": ["C#", ".NET Core", "SQL Server", "REST/SOAP", "Azure", "Jenkins"]
       },
       "primeupIntern": {
         "company": "PrimeUp",
-        "role": "Intern",
+        "role": "Full Stack Intern",
         "period": "April 2019 — November 2020",
-        "description": "Developed dynamic Angular and React applications with Socket.IO integration. Contributed to component library automation.",
-        "tech": ["React", "Angular", "TypeScript", "SonarQube"]
+        "description": "Developed dynamic React and Angular applications with Socket.IO integration and Axios for API communication. Contributed to component library automation and code quality with SonarQube.",
+        "tech": ["React", "Angular", "Socket.IO", "Axios", "SonarQube"]
       }
     }
   },
@@ -77,7 +78,9 @@
       "frontend": "Frontend",
       "backend": "Backend",
       "cloud": "Cloud",
-      "database": "Database"
+      "database": "Database",
+      "testing": "Testing & Performance",
+      "ai": "AI"
     },
     "items": {
       "html-css": "HTML/CSS",
@@ -93,10 +96,22 @@
       "express": "Express",
       "csharp": "C#",
       "php": "PHP",
+      "graphql": "GraphQL",
+      "rest-apis": "REST APIs",
+      "dotnet-core": ".NET Core",
       "aws": "AWS",
       "azure": "Azure",
+      "ci-cd": "CI/CD",
       "mysql": "MySQL",
-      "sql-server": "SQL Server"
+      "sql-server": "SQL Server",
+      "postgresql": "PostgreSQL",
+      "redis": "Redis",
+      "unit-testing": "Unit Testing",
+      "a-b-testing": "A/B Testing",
+      "core-web-vitals": "Core Web Vitals",
+      "jest": "Jest",
+      "ai-workflow-automation": "AI Workflow Automation",
+      "ai-assisted-engineering": "AI-Assisted Engineering"
     }
   },
   "projects": {

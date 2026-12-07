@@ -14,6 +14,8 @@ export interface Skills {
   backend: string[]
   cloud: string[]
   database: string[]
+  testing: string[]
+  ai: string[]
 }
 
 export interface Contact {
@@ -28,10 +30,10 @@ export const experience: ExperienceRecord[] = [
     company: 'experience.items.dosable.company',
     role: 'experience.items.dosable.role',
     startDate: '2025-02',
-    endDate: null,
-    description: null,
+    endDate: '2026-09',
+    description: 'experience.items.dosable.description',
     tech: [],
-    isCurrent: true,
+    isCurrent: false,
   },
   {
     id: 'objectEdge',
@@ -40,7 +42,7 @@ export const experience: ExperienceRecord[] = [
     startDate: '2022-09',
     endDate: '2025-01',
     description: 'experience.items.objectEdge.description',
-    tech: ['Vue.js', 'TypeScript', 'Tailwind', 'AWS', 'CommerceTools'],
+    tech: ['Vue.js', 'TypeScript', 'Node.js', 'GraphQL', 'PHP', 'AWS', 'CommerceTools'],
     isCurrent: false,
   },
   {
@@ -50,7 +52,7 @@ export const experience: ExperienceRecord[] = [
     startDate: '2021-08',
     endDate: '2022-08',
     description: 'experience.items.personetics.description',
-    tech: ['React', 'Redux', 'Styled Components', 'Storybook'],
+    tech: ['React', 'TypeScript', 'Redux', 'Styled Components', 'Storybook', 'Jest'],
     isCurrent: false,
   },
   {
@@ -58,9 +60,9 @@ export const experience: ExperienceRecord[] = [
     company: 'experience.items.primeupTrainee.company',
     role: 'experience.items.primeupTrainee.role',
     startDate: '2020-11',
-    endDate: '2021-08',
+    endDate: '2021-09',
     description: 'experience.items.primeupTrainee.description',
-    tech: ['C#', '.NET Core', 'SQL Server', 'Azure', 'Jenkins'],
+    tech: ['C#', '.NET Core', 'SQL Server', 'REST/SOAP', 'Azure', 'Jenkins'],
     isCurrent: false,
   },
   {
@@ -70,7 +72,7 @@ export const experience: ExperienceRecord[] = [
     startDate: '2019-04',
     endDate: '2020-11',
     description: 'experience.items.primeupIntern.description',
-    tech: ['React', 'Angular', 'TypeScript', 'SonarQube'],
+    tech: ['React', 'Angular', 'Socket.IO', 'Axios', 'SonarQube'],
     isCurrent: false,
   },
 ]
@@ -87,9 +89,11 @@ export const skills: Skills = {
     'tailwind',
     'styled-components',
   ],
-  backend: ['node-js', 'express', 'csharp', 'php'],
-  cloud: ['aws', 'azure'],
-  database: ['mysql', 'sql-server'],
+  backend: ['node-js', 'express', 'csharp', 'php', 'graphql', 'rest-apis', 'dotnet-core'],
+  cloud: ['aws', 'azure', 'ci-cd'],
+  database: ['mysql', 'sql-server', 'postgresql', 'redis'],
+  testing: ['unit-testing', 'a-b-testing', 'core-web-vitals', 'jest'],
+  ai: ['ai-workflow-automation', 'ai-assisted-engineering'],
 }
 
 export const contact: Contact = {
