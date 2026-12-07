@@ -62,18 +62,23 @@
     - Both locales stay consistent and `npm run build` passes.
   - Execution notes: No code changes needed — Task 2 already removed every "Frontend Engineer" / "Engenheira Frontend" occurrence. Titles intentionally stay "Full Stack Engineer" / "Engenheira Full Stack" (CV-accurate, per Task 2) rather than "Software Engineer"; treat that as satisfying this task.
 
-- [ ] **4. Improve leaf design**
+- [x] **4. Improve leaf design**
   - Scope:
-    - Rework the SVG path(s) in `src/components/hero/PetalLeaf.vue` to an organic, curved leaf/branch style inspired by https://codepen.io/fbrusch/pen/GjWOEY.
-    - Keep the current leaf palette (`#a8c3aa`, `#7da682`, `#c9d9cc`, `#5a8a5f`, `#6b9a6f`).
-    - Adjust leaf positioning/sizes in the `leaves` config of `src/components/hero/HeroSection.vue` if the new shape requires it.
-    - Preserve the `animate-petal-in` entrance animation, `animation-delay` staggering, and the mobile / tablet / desktop variants.
+    - Edit `src/components/hero/PetalLeaf.vue`: replace the current single symmetric petal (`M50 5…` blob + straight vertical vein) with the CodePen reference's leaf: five large asymmetric petals (one sharp tip, three rounded corners) fanned into a single leaf cluster, with a slim curved stem and two small branch strokes crossing it. Reproduce the reference geometry (petal centres/rotations, crescent stem, branch arcs) and keep `viewBox="0 0 100 100"`. Petals use `colorSet.fill`; stem and branches use `colorSet.stroke` (darker) and no fill.
+    - Edit `src/components/hero/PetalLeaf.vue`: add an optional `rotation?: number` prop (default `0`) so each instance can be angled. Apply it on an outer `<g>` wrapper via a `rotate(<rotation> 50 50)` transform; keep the inner `animate-petal-in` group unrotated so the entrance animation is not overwritten.
+    - Edit `src/components/hero/PetalLeaf.vue`: fix the stagger bug — `:style="{ animationDelay }"` is currently on the root `<svg>` while `animate-petal-in` is on the child `<g>`, and `animation-delay` is not inherited, so every leaf animates at 0ms. Move the style binding onto the same `<g>` that carries `animate-petal-in` (or move the class to the `<svg>`), leaving the duration/easing in `src/assets/styles/base.css`.
+    - Edit `src/components/hero/HeroSection.vue`: add `rotation?: number` to `LeafPosition`, pass `:rotation="leaf.rotation"`, and update the `leaves` computed config for all three breakpoints: keep the counts (mobile 2, tablet 4, desktop 6) and breakpoints (<768 / 768–1023 / ≥1024), but raise the sizes (roughly 44–64px) so the sprig detail is legible, give each entry a varied positive/negative `rotation`, and nudge `top`/`bottom`/`left`/`right` so the larger sprigs clear the centered `max-w-5xl` hero text and the `overflow-hidden` section edges.
+    - Check `src/assets/styles/base.css`: `@keyframes petalIn` + `.animate-petal-in` remain the entrance animation, and the `prefers-reduced-motion: reduce` block still short-circuits it — no change expected.
+    - Check `src/components/hero/HibiscusFlower.vue` and the flower config: they share the container/opacity pattern but are out of scope; verify the flower visuals still sit correctly next to the new sprigs (adjust flower positions only if the new sprigs overlap them).
+    - Check the wrapper opacity classes in `src/components/hero/HeroSection.vue` (`opacity-70 dark:opacity-60`): keep if the new sprig reads well; lower only if the extra leaflets make it visually heavy.
   - Acceptance criteria:
-    - Leaves render as curved, organic leaf/branch shapes matching the reference (no straight/geometric petals).
-    - All five variants still use the listed palette.
-    - The entrance animation still plays with staggered delays.
-    - Layout holds at mobile (<768px), tablet (768–1023px), and desktop (≥1024px) with no hero-text overlap or clipping.
-    - `npm run build` passes.
+    - On desktop `#hero` renders 6 leaves; tablet 4; mobile 2. Each leaf shows five asymmetric, curved-outline petals fanned into one cluster plus a curved stem and two branch strokes — no symmetric single petal, straight vein, or geometric straight edges.
+    - Variants 1–5 use exactly the existing fills/strokes (`#a8c3aa`/`#7da682`, `#7da682`/`#5a8a5f`, `#c9d9cc`/`#a8c3aa`, `#5a8a5f`/`#4a7250`, `#6b9a6f`/`#5a8a5f`), with the stem/branches in the darker stroke color.
+    - Every leaf's configured `rotation` is visibly applied and the six desktop sprigs point in at least three distinct directions.
+    - The entrance animation uses `animate-petal-in` and actually staggers: the computed `animation-delay` on `.animate-petal-in` equals each leaf's configured delay (e.g. 200ms, 350ms, 400ms), not `0s` for all.
+    - No sprig overlaps the hero name/role/CTA text at mobile (<768px), tablet (768–1023px), or desktop (≥1024px), and none is clipped by the section's `overflow-hidden` edge; no horizontal scrollbar appears.
+    - With `prefers-reduced-motion: reduce` active, the sprigs render immediately with no entrance motion.
+    - `npm run build` passes (includes `vue-tsc --noEmit`).
 
 - [x] **5. Complete CV-backed skills**
   - Scope:

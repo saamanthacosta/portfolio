@@ -25,6 +25,7 @@ interface LeafPosition {
   right?: string
   bottom?: string
   delay: number
+  rotation?: number
 }
 
 const { t } = useI18n()
@@ -66,25 +67,25 @@ const flowers = computed<FlowerPosition[]>(() => {
 const leaves = computed<LeafPosition[]>(() => {
   if (isMobile.value) {
     return [
-      { variant: 1, size: 28, top: '110px', left: '5%', delay: 200 },
-      { variant: 2, size: 24, bottom: '30%', right: '5%', delay: 350 },
+      { variant: 1, size: 56, top: '80px', left: '6%', delay: 200, rotation: -16 },
+      { variant: 2, size: 56, bottom: '4%', right: '6%', delay: 350, rotation: 22 },
     ]
   }
   if (isTablet.value) {
     return [
-      { variant: 1, size: 30, top: '90px', left: '32%', delay: 200 },
-      { variant: 2, size: 26, top: '90px', right: '30%', delay: 350 },
-      { variant: 3, size: 28, top: '45%', left: '0.5%', delay: 400 },
-      { variant: 4, size: 22, top: '48%', right: '0.5%', delay: 250 },
+      { variant: 1, size: 60, top: '88px', left: '26%', delay: 200, rotation: -14 },
+      { variant: 2, size: 56, top: '88px', right: '24%', delay: 350, rotation: 18 },
+      { variant: 3, size: 52, top: '42%', left: '0.5%', delay: 400, rotation: -8 },
+      { variant: 4, size: 52, top: '44%', right: '0.5%', delay: 250, rotation: 12 },
     ]
   }
   return [
-    { variant: 1, size: 30, top: '105px', left: '32%', delay: 200 },
-    { variant: 2, size: 26, top: '105px', right: '30%', delay: 350 },
-    { variant: 3, size: 28, top: '45%', left: '0.5%', delay: 400 },
-    { variant: 4, size: 22, top: '48%', right: '0.5%', delay: 250 },
-    { variant: 5, size: 26, bottom: '2%', left: '30%', delay: 300 },
-    { variant: 1, size: 24, bottom: '2%', right: '32%', delay: 450 },
+    { variant: 1, size: 64, top: '96px', left: '30%', delay: 200, rotation: -16 },
+    { variant: 2, size: 58, top: '96px', right: '28%', delay: 350, rotation: 20 },
+    { variant: 3, size: 52, top: '44%', left: '0.5%', delay: 400, rotation: -10 },
+    { variant: 4, size: 56, top: '46%', right: '0.5%', delay: 250, rotation: 12 },
+    { variant: 5, size: 64, bottom: '4%', left: '28%', delay: 300, rotation: 28 },
+    { variant: 1, size: 60, bottom: '4%', right: '30%', delay: 450, rotation: -22 },
   ]
 })
 
@@ -123,6 +124,7 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
         :variant="leaf.variant"
         :size="leaf.size"
         :animation-delay="leaf.delay"
+        :rotation="leaf.rotation"
       />
     </div>
     <div class="text-center z-10 max-w-5xl px-6 py-24 md:py-32 gap-2">
