@@ -167,6 +167,15 @@ p {
   }
 }
 
+@keyframes flowerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes petalIn {
   0% {
     opacity: 0;

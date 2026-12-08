@@ -4,8 +4,8 @@ import { useI18n } from 'vue-i18n'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
-import HibiscusFlower from './HibiscusFlower.vue'
 import PetalLeaf from './PetalLeaf.vue'
+import RotatingFlower from './RotatingFlower.vue'
 
 interface FlowerPosition {
   variant: 1 | 2 | 3 | 4
@@ -107,7 +107,7 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
       class="absolute pointer-events-none opacity-85 dark:opacity-75"
       :style="getPosition(flower)"
     >
-      <HibiscusFlower
+      <RotatingFlower
         :variant="flower.variant"
         :size="flower.size"
         :animation-delay="flower.delay"
