@@ -7,6 +7,7 @@ type CardVariant = 'default' | 'muted' | 'dashed' | 'solid'
 type CardPadding = 'none' | 'sm' | 'md' | 'lg'
 type CardRadius = 'none' | 'sm' | 'md' | 'lg' | 'full'
 type CardElement = 'div' | 'section' | 'article' | 'aside'
+type CardHoverEffect = 'lift' | 'calm'
 
 interface BaseCardProps {
   variant?: CardVariant
@@ -14,6 +15,8 @@ interface BaseCardProps {
   radius?: CardRadius
   element?: CardElement
   hoverable?: boolean
+  hoverEffect?: CardHoverEffect
+  hoverTint?: string
   bordered?: boolean
 }
 
@@ -23,6 +26,8 @@ const props = withDefaults(defineProps<BaseCardProps>(), {
   radius: 'md',
   element: 'div',
   hoverable: false,
+  hoverEffect: 'lift',
+  hoverTint: undefined,
   bordered: true,
 })
 
@@ -78,11 +83,16 @@ const borderClasses = computed<string>(() => {
   return 'border border-zinc-200 dark:border-zinc-700'
 })
 
-const hoverClasses = computed<string>(() =>
-  props.hoverable
-    ? 'transition-[opacity,transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg'
-    : '',
-)
+const hoverClasses = computed<string>(() => {
+  if (!props.hoverable) return ''
+  if (props.hoverEffect === 'calm') {
+    const tint =
+      props.hoverTint ??
+      'motion-safe:hover:border-musgo-300 motion-safe:hover:bg-musgo-50 dark:motion-safe:hover:border-musgo-700 dark:motion-safe:hover:bg-musgo-900/30'
+    return `transition-[opacity,translate,background-color,border-color] ease-out ${tint}`
+  }
+  return 'transition-[opacity,transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg'
+})
 
 const combinedClasses = computed<string>(() =>
   [

@@ -39,6 +39,19 @@ const socialLinks = computed<SocialLink[]>(() => [
     icon: 'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22',
   },
 ])
+
+// Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
+// Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
+const cardRevealTransitionDelay = (offset: number): string => {
+  const delay = `${offset}s`
+  return `${delay}, ${delay}, 0s, 0s`
+}
+
+// Calm BaseButton primary transitions property order: background-color, opacity, translate.
+const buttonRevealTransitionDelay = (offset: number): string => {
+  const delay = `${offset}s`
+  return `0s, ${delay}, ${delay}`
+}
 </script>
 
 <template>
@@ -56,9 +69,10 @@ const socialLinks = computed<SocialLink[]>(() => [
           variant="muted"
           radius="md"
           hoverable
+          hover-effect="calm"
           padding="sm"
-          class="transition-[opacity,transform,box-shadow] duration-200"
-          :style="{ transitionDelay: `${0.4 + index * 0.15}s` }"
+          class="group duration-200"
+          :style="{ transitionDelay: cardRevealTransitionDelay(0.4 + index * 0.15) }"
           :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
         >
           <a
@@ -75,7 +89,7 @@ const socialLinks = computed<SocialLink[]>(() => [
             <BaseTypography as="body" class="flex-1 text-left font-medium">
               {{ link.label }}
             </BaseTypography>
-            <BaseIcon class="text-zinc-400" size="md" decorative>
+            <BaseIcon class="text-zinc-400 transition-transform motion-safe:group-hover:translate-x-1" size="md" decorative>
               <path d="M5 12h14M12 5l7 7-7 7" />
             </BaseIcon>
           </a>
@@ -86,8 +100,9 @@ const socialLinks = computed<SocialLink[]>(() => [
           download
           variant="primary"
           size="lg"
-          class="w-full transition-[opacity,transform,box-shadow] duration-200"
-          :style="{ transitionDelay: `${0.4 + socialLinks.length * 0.15}s` }"
+          hover-effect="calm"
+          class="w-full duration-200"
+          :style="{ transitionDelay: buttonRevealTransitionDelay(0.4 + socialLinks.length * 0.15) }"
           :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
         >
           <BaseIcon size="lg" decorative>
