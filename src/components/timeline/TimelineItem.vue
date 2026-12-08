@@ -23,6 +23,7 @@ const isConfidential = computed<boolean>(
 )
 const animationDelay = computed<number>(() => 0.2 + props.index * 0.15)
 const isLast = computed<boolean>(() => props.index >= props.totalItems - 1)
+const isAccentDot = computed<boolean>(() => props.item.isCurrent || props.index === 0)
 </script>
 
 <template>
@@ -36,9 +37,10 @@ const isLast = computed<boolean>(() => props.index >= props.totalItems - 1)
         <div
           class="w-4 h-4 rounded-full bg-white dark:bg-zinc-800 border-2 transition-[border-color,box-shadow] duration-200 z-10"
           :class="[
-            item.isCurrent
-              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_#fafaf9] dark:shadow-[0_0_0_3px_#09090b] motion-safe:animate-pulse'
+            isAccentDot
+              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_#ffffff] dark:shadow-[0_0_0_3px_#18181b]'
               : 'border-musgo-500 dark:border-musgo-400',
+            item.isCurrent ? 'motion-safe:animate-pulse' : '',
           ]"
         />
         <div
