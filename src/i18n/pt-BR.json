@@ -17,8 +17,28 @@
   "about": {
     "label": "Sobre",
     "title": "Construindo a web com propósito",
-    "description": "Sou engenheira full stack com 7 anos de experiência — 4 anos em desenvolvimento full stack, 2 anos em front-end e 1 ano em back-end. Construo sistemas acessíveis, performáticos e internacionalizados, e uso desenvolvimento assistido por IA para entregar mais rápido sem comprometer a qualidade.",
-    "yearsExperience": "Anos de experiência",
+    "description": "Sou Samantha, Engenheira Full Stack Sênior com mais de {years} anos de experiência — 4 anos em desenvolvimento full stack com ownership de funcionalidades de ponta a ponta, 2 anos em front-end e 1 ano em back-end. Minha especialidade principal é conectar arquiteturas de backend altamente escaláveis a experiências de usuário excepcionais.",
+    "ai": "Não uso IA apenas como assistente de código — estudo e experimento com ela a fundo. Já construí, testei e validei diversas arquiteturas de agentes, de configurações multiagente a skills customizadas, e uso MCP e loop engineering sempre que faz sentido.",
+    "stats": {
+      "years": "Anos de experiência",
+      "companies": "Empresas",
+      "technologies": "Tecnologias",
+      "fullStack": "Anos em full stack"
+    },
+    "languages": {
+      "portuguese": "Português",
+      "portugueseLevel": "Nativo",
+      "english": "Inglês",
+      "englishLevel": "C1"
+    },
+    "location": "Localização",
+    "education": {
+      "label": "Formação",
+      "masters": "Mestrado em Engenharia de Sistemas e Informação",
+      "mastersSchool": "Universidade Federal Fluminense · 2026–2028 (previsto)",
+      "bachelors": "Bacharelado em Sistemas de Informação",
+      "bachelorsSchool": "Universidade Federal Fluminense · 2017–2021"
+    },
     "highlights": {
       "a11y": "Acessibilidade Web",
       "i18n": "Internacionalização",

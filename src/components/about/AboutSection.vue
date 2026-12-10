@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { experience, skills } from '../../data/experience'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseSection from '../ui/BaseSection.vue'
@@ -8,6 +10,15 @@ import BaseTypography from '../ui/BaseTypography.vue'
 interface Highlight {
   key: string
   icon: string
+}
+
+interface Stat {
+  key: string
+  value: string
+  icon: string[]
+  label?: string
+  compact?: boolean
+  wide?: boolean
 }
 
 defineOptions({ inheritAttrs: false })
@@ -23,6 +34,83 @@ const highlights: Highlight[] = [
   },
   { key: 'performance', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
 ]
+
+const globeIcon = [
+  'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',
+  'M2 12h20',
+  'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
+]
+
+const locationIcon = [
+  'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z',
+  'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+]
+
+const graduationCapIcon = [
+  'M22 10 12 5 2 10l10 5 10-5Z',
+  'M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5',
+  'M22 10v6',
+]
+
+// Years since the earliest role start date, rounded down (e.g. Apr 2019 → 7 in late 2026).
+const yearsOfExperience = computed<number>(() => {
+  const earliestStart = experience.map((item) => item.startDate).sort()[0]
+  if (!earliestStart) return 0
+  const [year = 0, month = 1] = earliestStart.split('-').map(Number)
+  const start = new Date(year, month - 1, 1)
+  const now = new Date()
+  const months =
+    (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth())
+  return Math.max(0, Math.floor(months / 12))
+})
+
+const stats = computed<Stat[]>(() => {
+  const technologyCount = new Set(Object.values(skills).flat()).size
+  const technologies =
+    technologyCount < 10
+      ? `${technologyCount}`
+      : `${Math.floor(technologyCount / 10) * 10}+`
+
+  return [
+    {
+      key: 'years',
+      value: `${yearsOfExperience.value}+`,
+      icon: [
+        'M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',
+        'M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z',
+      ],
+    },
+    {
+      key: 'technologies',
+      value: technologies,
+      icon: [
+        'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z',
+        'm22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65',
+        'm22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65',
+      ],
+    },
+    {
+      key: 'portuguese',
+      value: t('about.languages.portugueseLevel'),
+      label: 'about.languages.portuguese',
+      icon: globeIcon,
+    },
+    {
+      key: 'english',
+      value: t('about.languages.englishLevel'),
+      label: 'about.languages.english',
+      icon: globeIcon,
+    },
+    {
+      key: 'location',
+      value: t('hero.location'),
+      label: 'about.location',
+      icon: locationIcon,
+      compact: true,
+      wide: true,
+    },
+  ]
+})
 </script>
 
 <template>
@@ -38,13 +126,18 @@ const highlights: Highlight[] = [
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
         :style="{ transitionDelay: '0.15s' }"
       >
-        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <div>
-            <BaseTypography as="large-body" variant="muted" class="mb-8 leading-relaxed">
-              {{ t('about.description') }}
-            </BaseTypography>
+        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-stretch">
+          <div class="flex flex-col">
+            <div class="mb-12 space-y-6">
+              <BaseTypography as="large-body" variant="muted" class="leading-relaxed">
+                {{ t('about.description', { years: yearsOfExperience }) }}
+              </BaseTypography>
+              <BaseTypography as="large-body" variant="muted" class="leading-relaxed">
+                {{ t('about.ai') }}
+              </BaseTypography>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4">
               <BaseCard
                 v-for="(item, index) in highlights"
                 :key="item.key"
@@ -61,7 +154,7 @@ const highlights: Highlight[] = [
                       <path :d="item.icon" />
                     </BaseIcon>
                   </div>
-                  <BaseTypography as="small-body" variant="muted" class="font-medium">
+                  <BaseTypography as="small-body" variant="muted" class="font-medium min-w-0 break-words">
                     {{ t(`about.highlights.${item.key}`) }}
                   </BaseTypography>
                 </div>
@@ -69,24 +162,92 @@ const highlights: Highlight[] = [
             </div>
           </div>
 
-          <div class="hidden md:flex relative justify-center items-center aspect-square max-w-md mx-auto">
+          <div class="relative flex flex-col">
             <div
-              class="absolute w-4/5 h-4/5 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,transform] duration-700 ease-out"
-              :class="isVisible ? 'opacity-60 scale-100' : 'opacity-0 scale-90'"
-              style="background: linear-gradient(135deg, #f0f5f1 0%, #fdf2f2 100%);"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 hidden rounded-[3rem] bg-gradient-to-br from-musgo-50 to-pink-50 blur-3xl transition-[opacity,transform] duration-700 ease-out md:block dark:from-musgo-900/40 dark:to-pink-900/20"
+              :class="isVisible ? 'opacity-60 scale-100 dark:opacity-50' : 'opacity-0 scale-90'"
             />
-            <div
-              class="absolute w-3/5 h-3/5 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[opacity,transform] duration-700 delay-200 ease-out"
-              :class="isVisible ? 'opacity-60 scale-100' : 'opacity-0 scale-90'"
-              style="background: linear-gradient(135deg, #fdf2f2 0%, #f0f5f1 100%);"
-            />
-            <div class="absolute text-center z-10">
-              <BaseTypography as="span" variant="primary" class="text-7xl block tabular-nums">
-                7+
-              </BaseTypography>
-              <BaseTypography as="small-body" variant="muted" class="mt-2 block">
-                {{ t('about.yearsExperience') }}
-              </BaseTypography>
+
+            <div class="relative z-10 grid grid-cols-2 gap-3 sm:gap-4">
+              <BaseCard
+                v-for="(stat, index) in stats"
+                :key="stat.key"
+                variant="muted"
+                padding="sm"
+                radius="sm"
+                class="transition-[opacity,transform] duration-300"
+                :class="[
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
+                  stat.wide ? 'col-span-2' : '',
+                ]"
+                :style="{ transitionDelay: `${0.2 + index * 0.1}s` }"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <BaseTypography
+                    as="span"
+                    variant="primary"
+                    class="block tabular-nums"
+                    :style="
+                      stat.compact
+                        ? { fontSize: '1.25rem', lineHeight: '1.2' }
+                        : { fontSize: '1.875rem', lineHeight: '1' }
+                    "
+                  >
+                    {{ stat.value }}
+                  </BaseTypography>
+                  <div class="w-9 h-9 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
+                    <BaseIcon size="sm" class="text-musgo-600 dark:text-musgo-400" decorative>
+                      <path v-for="(d, pathIndex) in stat.icon" :key="pathIndex" :d="d" />
+                    </BaseIcon>
+                  </div>
+                </div>
+                <BaseTypography as="small-body" variant="muted" class="mt-2 block">
+                  {{ t(stat.label ?? `about.stats.${stat.key}`) }}
+                </BaseTypography>
+              </BaseCard>
+            </div>
+
+            <div class="relative z-10 mt-auto pt-3 sm:pt-4">
+              <BaseCard
+                variant="muted"
+                padding="sm"
+                radius="sm"
+                class="transition-[opacity,transform] duration-300"
+                :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+                :style="{ transitionDelay: `${0.2 + stats.length * 0.1}s` }"
+              >
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
+                    <BaseIcon size="sm" class="text-musgo-600 dark:text-musgo-400" decorative>
+                      <path v-for="(d, pathIndex) in graduationCapIcon" :key="pathIndex" :d="d" />
+                    </BaseIcon>
+                  </div>
+                  <div class="min-w-0">
+                    <BaseTypography as="caption" variant="muted">
+                      {{ t('about.education.label') }}
+                    </BaseTypography>
+                    <div class="mt-2 space-y-2">
+                      <div>
+                        <BaseTypography as="small-body" class="font-medium">
+                          {{ t('about.education.masters') }}
+                        </BaseTypography>
+                        <BaseTypography as="small-body" variant="muted" class="block">
+                          {{ t('about.education.mastersSchool') }}
+                        </BaseTypography>
+                      </div>
+                      <div>
+                        <BaseTypography as="small-body" class="font-medium">
+                          {{ t('about.education.bachelors') }}
+                        </BaseTypography>
+                        <BaseTypography as="small-body" variant="muted" class="block">
+                          {{ t('about.education.bachelorsSchool') }}
+                        </BaseTypography>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </BaseCard>
             </div>
           </div>
         </div>

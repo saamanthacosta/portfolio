@@ -17,8 +17,28 @@
   "about": {
     "label": "About",
     "title": "Building the web with purpose",
-    "description": "I'm a full stack engineer with 7 years of experience — 4 years in full stack development, 2 years in front-end, and 1 year in back-end. I build accessible, performant, and internationalized systems, and I leverage AI-assisted development to ship faster without compromising quality.",
-    "yearsExperience": "Years experience",
+    "description": "I'm Samantha, a Senior Full Stack Engineer with over {years} years of experience — 4 years in full stack development owning features end-to-end, 2 years in front-end, and 1 year in back-end. My core specialty is bridging highly scalable backend architectures with exceptional UX.",
+    "ai": "I don't just use AI as a coding assistant — I study and experiment with it deeply. I've built, tested, and validated various agent architectures, from multi-agent setups to custom skills, and I use MCP and loop engineering whenever they make sense.",
+    "stats": {
+      "years": "Years of experience",
+      "companies": "Companies",
+      "technologies": "Technologies",
+      "fullStack": "Years in full stack"
+    },
+    "languages": {
+      "portuguese": "Portuguese",
+      "portugueseLevel": "Native",
+      "english": "English",
+      "englishLevel": "C1"
+    },
+    "location": "Location",
+    "education": {
+      "label": "Education",
+      "masters": "M.Sc. Systems and Information Engineering",
+      "mastersSchool": "Fluminense Federal University · 2026–2028 (expected)",
+      "bachelors": "B.S. Information Systems",
+      "bachelorsSchool": "Fluminense Federal University · 2017–2021"
+    },
     "highlights": {
       "a11y": "Web Accessibility",
       "i18n": "Internationalization",
