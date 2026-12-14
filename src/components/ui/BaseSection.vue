@@ -26,7 +26,6 @@ const root = ref<HTMLElement | null>(null)
 const isVisible = ref(false)
 
 onMounted(() => {
-  if (!root.value) return
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (entry && entry.isIntersecting) {
@@ -36,7 +35,7 @@ onMounted(() => {
     },
     { threshold: 0.1 },
   )
-  observer.observe(root.value)
+  observer.observe(root.value!)
 })
 
 const sectionClass =

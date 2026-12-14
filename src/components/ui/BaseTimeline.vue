@@ -33,7 +33,7 @@ const totalItems = computed<number>(() => experience.length)
     <template #default="{ isVisible }">
       <ol
         data-testid="experience-list"
-        class="relative space-y-6 transition-[opacity,transform] duration-500 ease-out"
+        class="relative list-none space-y-6 transition-[opacity,transform] duration-500 ease-out"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
         :aria-label="t('experience.ariaLabel')"
       >

@@ -52,16 +52,16 @@ const focusedOptionIndex = ref(0)
 
 const getOptionButtons = () =>
   Array.from(
-    menuRef.value?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') ?? [],
+    menuRef.value!.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]'),
   )
 
 const restoreTriggerFocus = () => {
-  containerRef.value?.querySelector<HTMLElement>('[aria-expanded]')?.focus()
+  containerRef.value!.querySelector<HTMLElement>('[aria-expanded]')!.focus()
 }
 
 const focusOption = (index: number) => {
   focusedOptionIndex.value = index
-  getOptionButtons()[index]?.focus()
+  getOptionButtons()[index]!.focus()
 }
 
 const closeDropdown = () => {
@@ -79,7 +79,7 @@ const toggleDropdown = (event: MouseEvent) => {
 
   if (isOpen.value) {
     const selectedIndex = options.value.findIndex((option) => option.value === theme.value)
-    focusedOptionIndex.value = selectedIndex >= 0 ? selectedIndex : 0
+    focusedOptionIndex.value = Math.max(0, selectedIndex)
 
     if (event.detail === 0) {
       void nextTick(() => focusOption(focusedOptionIndex.value))
@@ -107,8 +107,6 @@ const handleMenuKeydown = (event: KeyboardEvent) => {
     return
   }
 
-  if (optionButtons.length === 0) return
-
   const startIndex = currentIndex >= 0 ? currentIndex : focusedOptionIndex.value
   let nextIndex = startIndex
   if (event.key === 'ArrowDown') nextIndex = (startIndex + 1) % optionButtons.length
@@ -126,7 +124,7 @@ const handleMenuKeydown = (event: KeyboardEvent) => {
 
 const handleMenuFocusout = (event: FocusEvent) => {
   const nextTarget = event.relatedTarget as Node | null
-  if (!nextTarget || !containerRef.value?.contains(nextTarget)) {
+  if (!nextTarget || !containerRef.value!.contains(nextTarget)) {
     closeDropdown()
   }
 }

@@ -67,14 +67,16 @@ const categories: Category[] = [
   },
 ]
 
-const getCategory = (key: keyof Skills): Category | undefined =>
-  categories.find((c) => c.key === key)
+const categoriesByKey: Record<string, Category> = Object.fromEntries(
+  categories.map((category) => [category.key, category]),
+)
+
+const categoryMeta = (key: string): Category => categoriesByKey[key]!
 
 const getCategoryIndex = (key: keyof Skills) =>
   categories.findIndex((c) => c.key === key)
 
-const iconPathsFor = (key: keyof Skills): string[] =>
-  getCategory(key)?.iconPaths ?? []
+const iconPathsFor = (key: keyof Skills): string[] => categoryMeta(key).iconPaths
 
 // Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
 // Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
@@ -103,13 +105,13 @@ const revealTransitionDelay = (offset: number): string => {
           radius="md"
           hoverable
           hover-effect="calm"
-          :hover-tint="categories.find((c) => c.key === categoryKey)?.hover"
+          :hover-tint="categoryMeta(categoryKey).hover"
           class="duration-300"
           :style="{ transitionDelay: revealTransitionDelay(0.2 + getCategoryIndex(categoryKey) * 0.15) }"
           :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
         >
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-lg flex items-center justify-center" :class="categories.find((c) => c.key === categoryKey)?.color">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" :class="categoryMeta(categoryKey).color">
               <BaseIcon decorative>
                 <path v-for="(d, pathIndex) in iconPathsFor(categoryKey)" :key="pathIndex" :d="d" />
               </BaseIcon>

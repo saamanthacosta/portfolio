@@ -36,7 +36,7 @@ const closeMobileMenuAndRestoreFocus = () => {
   isMobileMenuOpen.value = false
   void nextTick(() => {
     requestAnimationFrame(() => {
-      navRef.value?.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')?.focus()
+      navRef.value!.querySelector<HTMLElement>('[aria-controls="mobile-menu"]')!.focus()
     })
   })
 }

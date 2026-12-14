@@ -40,8 +40,8 @@ const close = (): void => {
 }
 
 const focusItem = (index: number): void => {
-  const items = menuRef.value?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')
-  items?.[index]?.focus()
+  const items = menuRef.value!.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')
+  items[index]!.focus()
 }
 
 const toggle = async (event: MouseEvent): Promise<void> => {
@@ -58,7 +58,7 @@ const toggle = async (event: MouseEvent): Promise<void> => {
 const select = (locale: Locale): void => {
   setLocale(locale)
   close()
-  void nextTick(() => triggerRef.value?.$el?.focus())
+  void nextTick(() => triggerRef.value!.$el.focus())
 }
 
 const onMenuKeydown = (event: KeyboardEvent): void => {
@@ -86,7 +86,7 @@ const onMenuKeydown = (event: KeyboardEvent): void => {
     case 'Escape':
       event.preventDefault()
       close()
-      void nextTick(() => triggerRef.value?.$el?.focus())
+      void nextTick(() => triggerRef.value!.$el.focus())
       break
     case 'Tab':
       close()
@@ -106,17 +106,15 @@ const onTriggerKeydown = (event: KeyboardEvent): void => {
   }
 }
 
-const onDocumentClick = (event: MouseEvent): void => {
-  if (!isOpen.value) return
-  const target = event.target as Node | null
-  if (target && !containerRef.value?.contains(target)) {
-    close()
-  }
+// Inside clicks are stopped by the trigger and the menu, so any document click
+// that reaches this handler is an outside click.
+const onDocumentClick = (): void => {
+  close()
 }
 
 const handleMenuFocusout = (event: FocusEvent): void => {
   const nextTarget = event.relatedTarget as Node | null
-  if (!nextTarget || !containerRef.value?.contains(nextTarget)) {
+  if (!nextTarget || !containerRef.value!.contains(nextTarget)) {
     close()
   }
 }
@@ -179,10 +177,10 @@ onBeforeUnmount(() => {
         >
           <button
             type="button"
-            role="menuitem"
+            role="menuitemradio"
             tabindex="-1"
             :data-testid="`language-option-${option.value.toLowerCase()}`"
-            :aria-selected="option.value === currentLocale"
+            :aria-checked="option.value === currentLocale"
             :aria-label="option.label"
             @click="select(option.value)"
             @mouseenter="activeIndex = index"

@@ -29,7 +29,7 @@ const testIdKey = computed<string>(() => toKebabCase(props.item.id))
 </script>
 
 <template>
-  <div
+  <li
     :data-testid="`experience-item-${testIdKey}`"
     class="relative transition-[opacity,transform] duration-500 ease-out"
     :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
@@ -126,5 +126,5 @@ const testIdKey = computed<string>(() => toKebabCase(props.item.id))
         </BaseCard>
       </div>
     </div>
-  </div>
+  </li>
 </template>

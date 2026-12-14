@@ -30,10 +30,7 @@ const applyTheme = (themeValue: Theme): void => {
 const cycleTheme = (): void => {
   const currentIndex = VALID_THEMES.indexOf(theme.value)
   const nextIndex = (currentIndex + 1) % VALID_THEMES.length
-  const next = VALID_THEMES[nextIndex]
-  if (next) {
-    setTheme(next)
-  }
+  setTheme(VALID_THEMES[nextIndex]!)
 }
 
 const getSystemTheme = (): 'light' | 'dark' =>

@@ -48,8 +48,5 @@ export const getLocale = (): Locale => {
 export const cycleLocale = (): void => {
   const currentIndex = VALID_LOCALES.indexOf(getLocale())
   const nextIndex = (currentIndex + 1) % VALID_LOCALES.length
-  const next = VALID_LOCALES[nextIndex]
-  if (next) {
-    setLocale(next)
-  }
+  setLocale(VALID_LOCALES[nextIndex]!)
 }

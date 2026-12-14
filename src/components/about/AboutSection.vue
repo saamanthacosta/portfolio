@@ -54,9 +54,9 @@ const graduationCapIcon = [
 
 // Years since the earliest role start date, rounded down (e.g. Apr 2019 → 7 in late 2026).
 const yearsOfExperience = computed<number>(() => {
-  const earliestStart = experience.map((item) => item.startDate).sort()[0]
-  if (!earliestStart) return 0
-  const [year = 0, month = 1] = earliestStart.split('-').map(Number)
+  const earliestStart = [...experience].map((item) => item.startDate).sort()[0]!
+  const year = Number(earliestStart.slice(0, 4))
+  const month = Number(earliestStart.slice(5, 7))
   const start = new Date(year, month - 1, 1)
   const now = new Date()
   const months =
