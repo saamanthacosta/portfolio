@@ -103,7 +103,7 @@ const variantClasses = computed<string>(() => {
     case 'primary':
       return 'text-musgo-600 dark:text-musgo-400'
     case 'accent':
-      return 'text-pink-600 dark:text-pink-400'
+      return 'text-pink-700 dark:text-pink-400'
     case 'inverse':
       return 'text-white'
     case 'default':

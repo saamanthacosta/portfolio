@@ -82,7 +82,7 @@ describe('BaseTypography', () => {
   it.each([
     ['muted', 'text-zinc-500'],
     ['primary', 'text-musgo-600'],
-    ['accent', 'text-pink-600'],
+    ['accent', 'text-pink-700'],
     ['inverse', 'text-white'],
   ] as const)('applies the %s variant', (variant, token) => {
     const { wrapper } = mountComponent(BaseTypography, { props: { variant } })
