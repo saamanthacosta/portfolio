@@ -161,3 +161,20 @@ npm run test                 # typecheck → testid coverage → unit coverage �
 ```
 
 E2E tests run against the built preview (`npm run build && npm run preview`) on `http://127.0.0.1:4173`.
+
+### CI: quality gates
+
+`.github/workflows/test.yml` runs the gates on every push to `main`, every pull request, and manual dispatch. A newer run on the same ref cancels the older one.
+
+The `quality` job (Ubuntu, Node 22, 15-minute timeout) runs the gates in this order, as separate steps, so the first failure fails the job:
+
+1. `npm run typecheck`
+2. `npm run test:testids:coverage`
+3. `npm run test:unit:coverage`
+4. `npm run test:e2e`
+
+There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
+
+`coverage/`, `playwright-report/`, and `test-results/` are uploaded as artifacts with `if: always()` and 7-day retention, so a failed run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
+
+GitHub Actions sets `CI=true`, which turns on Playwright's `forbidOnly` (a stray `.only` fails the run) and `retries: 2`, and disables `reuseExistingServer` so the job always builds a fresh preview.
