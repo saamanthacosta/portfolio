@@ -23,6 +23,27 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
+  it('renders the footer outside the main landmark', () => {
+    const { wrapper } = mountComponent(App)
+    expect(wrapper.get('[data-testid="footer-copyright"]').text()).toBe(
+      '© 2025 Samantha Costa. Built with Vue.js.',
+    )
+    const main = wrapper.get('[data-testid="app-main"]').element
+    expect((main.nextElementSibling as HTMLElement).getAttribute('data-testid')).toBe(
+      'footer-root',
+    )
+    expect(wrapper.find('[data-testid="app-main"] [data-testid="footer-root"]').exists()).toBe(
+      false,
+    )
+  })
+
+  it('renders the Portuguese footer copyright', () => {
+    const { wrapper } = mountComponent(App, { locale: 'pt-BR' })
+    expect(wrapper.get('[data-testid="footer-copyright"]').text()).toBe(
+      '© 2025 Samantha Costa. Feito com Vue.js.',
+    )
+  })
+
   it('renders the sections in order', () => {
     const { wrapper } = mountComponent(App)
     expect(sectionIds(wrapper)).toEqual([

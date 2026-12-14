@@ -116,10 +116,4 @@ const buttonRevealTransitionDelay = (offset: number): string => {
       </div>
     </template>
   </BaseSection>
-
-  <footer data-testid="footer-root" class="py-8 px-6 text-center border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
-    <BaseTypography as="small-body" variant="muted" data-testid="footer-copyright">
-      {{ t('footer.copyright') }}
-    </BaseTypography>
-  </footer>
 </template>

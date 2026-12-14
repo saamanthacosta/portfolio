@@ -84,21 +84,10 @@ describe('ContactSection', () => {
     expect(download.classes()).toContain('opacity-100')
   })
 
-  it('renders the footer copyright', () => {
-    const { wrapper } = mountComponent(ContactSection)
-    expect(wrapper.find('[data-testid="footer-root"]').exists()).toBe(true)
-    expect(wrapper.get('[data-testid="footer-copyright"]').text()).toBe(
-      '© 2025 Samantha Costa. Built with Vue.js.',
-    )
-  })
-
   it('renders the Portuguese copy', () => {
     const { wrapper } = mountComponent(ContactSection, { locale: 'pt-BR' })
     expect(wrapper.get('[data-testid="contact-download-cv"]').text()).toBe('Baixar CV')
     expect(wrapper.get('[data-testid="contact-link-email"]').text()).toBe('Email')
-    expect(wrapper.get('[data-testid="footer-copyright"]').text()).toBe(
-      '© 2025 Samantha Costa. Feito com Vue.js.',
-    )
     expect(wrapper.get('[data-testid="contact-title"]').text()).toBe('Vamos nos conectar')
   })
 

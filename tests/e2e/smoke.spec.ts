@@ -41,16 +41,23 @@ test('page renders every section with valid metadata and no runtime errors', asy
 
   await expect(page.getByTestId('app-main')).toHaveAttribute('id', 'main-content')
 
-  // Six sections in order, then the footer, all inside <main>.
+  // Six sections in order inside <main>; the footer is a page-level sibling.
   const order = await page.getByTestId('app-main').evaluate((main) =>
     Array.from(main.querySelectorAll('[data-testid]'))
       .map((element) => element.getAttribute('data-testid'))
-      .filter(
-        (id): id is string =>
-          id !== null && (id.endsWith('-section') || id === 'footer-root'),
-      ),
+      .filter((id): id is string => id !== null && id.endsWith('-section')),
   )
-  expect(order).toEqual([...sectionTestIds, 'footer-root'])
+  expect(order).toEqual([...sectionTestIds])
+
+  const footerPlacement = await page.evaluate(() => {
+    const main = document.querySelector('[data-testid="app-main"]')
+    const footer = document.querySelector('[data-testid="footer-root"]')
+    return {
+      sibling: main?.nextElementSibling?.getAttribute('data-testid') ?? null,
+      insideMain: footer?.closest('main') !== null,
+    }
+  })
+  expect(footerPlacement).toEqual({ sibling: 'footer-root', insideMain: false })
 
   const headers = [
     page.getByTestId('about-section'),
