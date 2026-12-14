@@ -13,7 +13,7 @@ const { t } = useI18n()
   <BaseSection
     id="projects"
     test-id="projects"
-    bg="raised"
+    bg="default"
     :label="t('projects.label')"
     :title="t('projects.title')"
     :subtitle="t('projects.description')"

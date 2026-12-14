@@ -56,6 +56,25 @@ describe('App', () => {
     ])
   })
 
+  it('alternates the section backgrounds', () => {
+    const { wrapper } = mountComponent(App)
+    const backgrounds = wrapper.findAll('main > section').map((section) => {
+      const classes = section.classes()
+      if (classes.includes('bg-white')) return 'raised'
+      if (classes.includes('bg-zinc-50')) return 'default'
+      return 'none'
+    })
+
+    expect(backgrounds).toEqual([
+      'default',
+      'raised',
+      'default',
+      'raised',
+      'default',
+      'raised',
+    ])
+  })
+
   it('renders the Portuguese skip link and document language', () => {
     const { wrapper } = mountComponent(App, { locale: 'pt-BR' })
     expect(wrapper.get('[data-testid="app-skip-link"]').text()).toBe('Pular para o conteúdo')

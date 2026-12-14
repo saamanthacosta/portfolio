@@ -90,7 +90,7 @@ const revealTransitionDelay = (offset: number): string => {
   <BaseSection
     id="skills"
     test-id="skills"
-    bg="default"
+    bg="raised"
     :label="t('skills.label')"
     :title="t('skills.title')"
   >
@@ -100,7 +100,7 @@ const revealTransitionDelay = (offset: number): string => {
           v-for="(categorySkills, categoryKey) in skills"
           :key="categoryKey"
           :data-testid="`skills-category-${categoryKey}`"
-          variant="default"
+          variant="muted"
           padding="md"
           radius="md"
           hoverable

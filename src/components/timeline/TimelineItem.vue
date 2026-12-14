@@ -41,7 +41,7 @@ const testIdKey = computed<string>(() => toKebabCase(props.item.id))
           class="w-4 h-4 rounded-full bg-white dark:bg-zinc-800 border-2 transition-[border-color,box-shadow] duration-200 z-10"
           :class="[
             isAccentDot
-              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_#ffffff] dark:shadow-[0_0_0_3px_#18181b]'
+              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_#fafaf9] dark:shadow-[0_0_0_3px_#09090b]'
               : 'border-musgo-500 dark:border-musgo-400',
             item.isCurrent ? 'motion-safe:animate-pulse' : '',
           ]"
