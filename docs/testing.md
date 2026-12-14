@@ -116,14 +116,48 @@ node scripts/check-testids.mjs --list # inventory only; always exits 0
 
 Dynamic patterns are printed with `${…}` replaced by `*` (e.g. `about-stat-*`). A non-template dynamic binding, a malformed id, or a duplicate static id makes the default run exit 1.
 
+### Feature coverage: `--require-coverage`
+
+`npm run test:testids:coverage` runs the same validation and then scans every `tests/e2e/**/*.ts` file for `getByTestId(...)` calls:
+
+- A spec argument must be a quoted string literal (exact id) or a template literal. Each `${…}` in a template becomes a `*` wildcard; a variable, concatenation, or extra expression is a violation.
+- **Every source static id must appear as an exact spec literal.** A loop that passes a variable (`getByTestId(id)`) does not count; inline the literal or build a list of locators.
+- **Every source dynamic pattern must be matched by at least one spec id/pattern**, where each `*` matches one or more `[a-z0-9-]` characters. A spec pattern is matched after replacing its own `*` with `x`, so `experience-item-${item.id}-tech` covers `experience-item-*-tech`.
+- **Every spec id must be known** — it must equal a source static id or match a source dynamic pattern.
+
+This keeps the checker honest about `BaseSection`'s `*-section` / `*-label` / `*-title` / `*-subtitle` patterns, `skills-badge-*-*`, and the conditional `experience-item-*` suffixes, even for nodes that are absent in some states.
+
+## E2E feature coverage
+
+Each user-facing flow has a dedicated Playwright spec. Run the whole suite with `npm run test:e2e` (builds the production preview, then runs both `desktop-chromium` 1440×900 and `mobile-chromium` 390×844).
+
+| Flow | Spec | What it proves |
+| --- | --- | --- |
+| Page shell, metadata, section order, all data-driven ids, no console/page errors, no horizontal overflow, reduced motion | `tests/e2e/smoke.spec.ts` | Title/meta/lang, six sections in order, experience/skills loops, animation on/off |
+| Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
+| Language switch and persistence | `tests/e2e/i18n.spec.ts` | English default, pt-BR copy + `<html lang>`, `localStorage`, reload, switch back |
+| Theme switch, persistence, keyboard menu, system mode | `tests/e2e/theme.spec.ts` | `body.dark`, trigger labels, `aria-checked`, storage, Arrow/Home/End/Escape, `prefers-color-scheme` changes |
+| Contact links, CV download, footer | `tests/e2e/contact.spec.ts` | Exact hrefs, `target`/`rel`, `download` without `target`, footer copy |
+| Responsive layout | `tests/e2e/responsive.spec.ts` | 390 / 820 / 1440 widths, nav breakpoint, no clipping in skills or experience |
+| WCAG AA in a real browser | `tests/e2e/a11y.spec.ts` | en/pt-BR × light/dark, full axe WCAG A/AA set with `color-contrast` enabled |
+
+Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserved for document-level state (`document.title`, `<html lang>`, `body.dark`, `localStorage`, `scrollWidth`, `document.getAnimations()`).
+
+## Accessibility: two layers
+
+- **Unit axe** (`tests/unit/helpers/a11y.ts`) runs `axe-core` on isolated component mounts in jsdom. Page-structure rules (`region`, `landmark-one-main`, `page-has-heading-one`, `html-has-lang`) are disabled because there is no page, and `color-contrast` is disabled because jsdom has no layout. Full `App.vue` mounts keep the page-structure rules on.
+- **E2E axe** (`tests/e2e/a11y.spec.ts`) runs `@axe-core/playwright` in a real browser against the production preview for all four locale/theme combinations. Nothing is disabled: the full WCAG A/AA rule set, including `color-contrast`, must pass. This is the layer that catches real color and layout violations.
+
 ## Running the suites
 
 ```sh
 npm run test:unit            # Vitest component/unit tests
-npm run test:unit:coverage   # Vitest with V8 coverage
+npm run test:unit:coverage   # Vitest with V8 coverage (100% per-file thresholds)
 npm run test:testids         # data-testid grammar + inventory
+npm run test:testids:coverage # grammar + e2e feature/testid coverage
 npm run test:e2e             # Playwright against the production preview build
 npm run test:e2e:ui          # Playwright interactive mode
+npm run test                 # typecheck → testid coverage → unit coverage → e2e
 ```
 
 E2E tests run against the built preview (`npm run build && npm run preview`) on `http://127.0.0.1:4173`.
