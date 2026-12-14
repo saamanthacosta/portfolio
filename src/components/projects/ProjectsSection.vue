@@ -12,6 +12,7 @@ const { t } = useI18n()
 <template>
   <BaseSection
     id="projects"
+    test-id="projects"
     bg="raised"
     :label="t('projects.label')"
     :title="t('projects.title')"
@@ -22,6 +23,7 @@ const { t } = useI18n()
         variant="dashed"
         padding="none"
         radius="lg"
+        data-testid="projects-empty-state"
         class="flex flex-col items-center justify-center min-h-[300px] relative overflow-hidden transition-[opacity,transform] duration-500 ease-out"
         :style="{ transitionDelay: '0.3s' }"
         :class="isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"

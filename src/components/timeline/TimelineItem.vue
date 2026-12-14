@@ -6,6 +6,7 @@ import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
 import type { ExperienceRecord } from '../../data/experience'
+import { toKebabCase } from '../../utils/testId'
 
 interface TimelineItemProps {
   item: ExperienceRecord
@@ -24,10 +25,12 @@ const isConfidential = computed<boolean>(
 const animationDelay = computed<number>(() => 0.2 + props.index * 0.15)
 const isLast = computed<boolean>(() => props.index >= props.totalItems - 1)
 const isAccentDot = computed<boolean>(() => props.item.isCurrent || props.index === 0)
+const testIdKey = computed<string>(() => toKebabCase(props.item.id))
 </script>
 
 <template>
   <div
+    :data-testid="`experience-item-${testIdKey}`"
     class="relative transition-[opacity,transform] duration-500 ease-out"
     :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
     :style="{ transitionDelay: `${animationDelay}s` }"
@@ -59,7 +62,7 @@ const isAccentDot = computed<boolean>(() => props.item.isCurrent || props.index 
           class="transition-[opacity,transform,box-shadow] duration-200"
         >
           <div class="flex items-center gap-2 mb-3 flex-wrap">
-            <BaseTypography as="mono" variant="muted">
+            <BaseTypography as="mono" variant="muted" :data-testid="`experience-item-${testIdKey}-period`">
               {{ t(`experience.items.${item.id}.period`) }}
             </BaseTypography>
             <BaseBadge
@@ -68,19 +71,20 @@ const isAccentDot = computed<boolean>(() => props.item.isCurrent || props.index 
               size="compact"
               shape="pill"
               class="ml-auto"
+              :data-testid="`experience-item-${testIdKey}-current`"
             >
               {{ t('experience.currentlyHere') }}
             </BaseBadge>
           </div>
 
-          <BaseTypography as="h3" class="mb-1">
+          <BaseTypography as="h3" class="mb-1" :data-testid="`experience-item-${testIdKey}-company`">
             {{ item.company }}
           </BaseTypography>
-          <BaseTypography as="body" variant="primary" class="mb-4 font-medium">
+          <BaseTypography as="body" variant="primary" class="mb-4 font-medium" :data-testid="`experience-item-${testIdKey}-role`">
             {{ item.role }}
           </BaseTypography>
 
-          <BaseTypography v-if="item.description" as="body" variant="muted" class="leading-relaxed mb-4">
+          <BaseTypography v-if="item.description" as="body" variant="muted" class="leading-relaxed mb-4" :data-testid="`experience-item-${testIdKey}-description`">
             {{ item.description }}
           </BaseTypography>
 
@@ -103,7 +107,7 @@ const isAccentDot = computed<boolean>(() => props.item.isCurrent || props.index 
             <span>{{ t('experience.confidential') }}</span>
           </BaseCard>
 
-          <div v-if="item.tech.length > 0" class="space-y-2">
+          <div v-if="item.tech.length > 0" class="space-y-2" :data-testid="`experience-item-${testIdKey}-tech`">
             <BaseTypography as="caption" variant="muted" class="text-[10px]">
               {{ t('experience.techStack') }}
             </BaseTypography>

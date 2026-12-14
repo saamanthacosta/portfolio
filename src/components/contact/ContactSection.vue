@@ -57,6 +57,7 @@ const buttonRevealTransitionDelay = (offset: number): string => {
 <template>
   <BaseSection
     id="contact"
+    test-id="contact"
     bg="raised"
     :label="t('contact.label')"
     :title="t('contact.title')"
@@ -79,6 +80,7 @@ const buttonRevealTransitionDelay = (offset: number): string => {
             :href="link.href"
             target="_blank"
             rel="noopener noreferrer"
+            :data-testid="`contact-link-${link.key}`"
             class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50"
           >
             <span class="w-12 h-12 flex items-center justify-center bg-musgo-100 dark:bg-musgo-900 rounded-xl text-musgo-600 dark:text-musgo-400 flex-shrink-0">
@@ -98,6 +100,7 @@ const buttonRevealTransitionDelay = (offset: number): string => {
           element="a"
           href="/SamanthaCostaCurriculum.pdf"
           download
+          data-testid="contact-download-cv"
           variant="primary"
           size="lg"
           hover-effect="calm"
@@ -114,8 +117,8 @@ const buttonRevealTransitionDelay = (offset: number): string => {
     </template>
   </BaseSection>
 
-  <footer class="py-8 px-6 text-center border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
-    <BaseTypography as="small-body" variant="muted">
+  <footer data-testid="footer-root" class="py-8 px-6 text-center border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+    <BaseTypography as="small-body" variant="muted" data-testid="footer-copyright">
       {{ t('footer.copyright') }}
     </BaseTypography>
   </footer>

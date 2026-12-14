@@ -10,6 +10,7 @@ interface BaseSectionProps {
   label?: string
   title?: string
   subtitle?: string
+  testId?: string
 }
 
 const props = withDefaults(defineProps<BaseSectionProps>(), {
@@ -18,6 +19,7 @@ const props = withDefaults(defineProps<BaseSectionProps>(), {
   label: undefined,
   title: undefined,
   subtitle: undefined,
+  testId: undefined,
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -47,6 +49,7 @@ const sectionClass =
   <section
     ref="root"
     :id="id"
+    :data-testid="testId ? `${testId}-section` : undefined"
     class="py-24 md:py-32"
     :class="sectionClass"
   >
@@ -61,6 +64,7 @@ const sectionClass =
           as="caption"
           variant="accent"
           class="mb-4 block"
+          :data-testid="testId ? `${testId}-label` : undefined"
         >
           {{ label }}
         </BaseTypography>
@@ -68,6 +72,7 @@ const sectionClass =
           v-if="title"
           as="h2"
           :class="subtitle ? 'mb-4' : undefined"
+          :data-testid="testId ? `${testId}-title` : undefined"
         >
           {{ title }}
         </BaseTypography>
@@ -75,6 +80,7 @@ const sectionClass =
           v-if="subtitle"
           as="large-body"
           variant="muted"
+          :data-testid="testId ? `${testId}-subtitle` : undefined"
         >
           {{ subtitle }}
         </BaseTypography>

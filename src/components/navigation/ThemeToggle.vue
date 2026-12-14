@@ -136,6 +136,7 @@ const handleMenuFocusout = (event: FocusEvent) => {
   <div ref="containerRef" class="relative" v-click-outside="closeDropdown">
     <BaseButton
       variant="icon"
+      data-testid="theme-toggle"
       :aria-label="label"
       :title="label"
       :aria-expanded="isOpen"
@@ -178,6 +179,7 @@ const handleMenuFocusout = (event: FocusEvent) => {
         v-if="isOpen"
         ref="menuRef"
         :id="menuId"
+        data-testid="theme-menu"
         role="menu"
         :aria-label="t('accessibility.themeOptions')"
         @click.stop
@@ -191,6 +193,7 @@ const handleMenuFocusout = (event: FocusEvent) => {
           :key="option.value"
           type="button"
           role="menuitemradio"
+          :data-testid="`theme-option-${option.value}`"
           :aria-checked="theme === option.value"
           :tabindex="focusedOptionIndex === index ? 0 : -1"
           @click="selectTheme(option.value)"

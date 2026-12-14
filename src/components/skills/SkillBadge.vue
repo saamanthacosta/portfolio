@@ -39,6 +39,7 @@ const hoverClasses = computed<string>(() => hoverClassesByCategory[props.categor
     variant="neutral"
     size="regular"
     shape="rounded"
+    :data-testid="`skills-badge-${category}-${label}`"
     :class="[hoverClasses, 'transition-colors duration-150 ease-out']"
   >
     {{ resolvedLabel }}

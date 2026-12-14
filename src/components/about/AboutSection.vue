@@ -116,6 +116,7 @@ const stats = computed<Stat[]>(() => {
 <template>
   <BaseSection
     id="about"
+    test-id="about"
     bg="raised"
     :label="t('about.label')"
     :title="t('about.title')"
@@ -129,10 +130,10 @@ const stats = computed<Stat[]>(() => {
         <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-stretch">
           <div class="flex flex-col">
             <div class="mb-12 space-y-6">
-              <BaseTypography as="large-body" variant="muted" class="leading-relaxed">
+              <BaseTypography as="large-body" variant="muted" class="leading-relaxed" data-testid="about-description">
                 {{ t('about.description', { years: yearsOfExperience }) }}
               </BaseTypography>
-              <BaseTypography as="large-body" variant="muted" class="leading-relaxed">
+              <BaseTypography as="large-body" variant="muted" class="leading-relaxed" data-testid="about-ai">
                 {{ t('about.ai') }}
               </BaseTypography>
             </div>
@@ -144,6 +145,7 @@ const stats = computed<Stat[]>(() => {
                 variant="muted"
                 padding="sm"
                 radius="sm"
+                :data-testid="`about-highlight-${item.key}`"
                 class="transition-[opacity,transform] duration-300"
                 :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
                 :style="{ transitionDelay: `${0.4 + index * 0.1}s` }"
@@ -176,6 +178,7 @@ const stats = computed<Stat[]>(() => {
                 variant="muted"
                 padding="sm"
                 radius="sm"
+                :data-testid="`about-stat-${stat.key}`"
                 class="transition-[opacity,transform] duration-300"
                 :class="[
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
@@ -213,6 +216,7 @@ const stats = computed<Stat[]>(() => {
                 variant="muted"
                 padding="sm"
                 radius="sm"
+                data-testid="about-education"
                 class="transition-[opacity,transform] duration-300"
                 :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
                 :style="{ transitionDelay: `${0.2 + stats.length * 0.1}s` }"
@@ -228,7 +232,7 @@ const stats = computed<Stat[]>(() => {
                       {{ t('about.education.label') }}
                     </BaseTypography>
                     <div class="mt-2 space-y-2">
-                      <div>
+                      <div data-testid="about-education-masters">
                         <BaseTypography as="small-body" class="font-medium">
                           {{ t('about.education.masters') }}
                         </BaseTypography>
@@ -236,7 +240,7 @@ const stats = computed<Stat[]>(() => {
                           {{ t('about.education.mastersSchool') }}
                         </BaseTypography>
                       </div>
-                      <div>
+                      <div data-testid="about-education-bachelors">
                         <BaseTypography as="small-body" class="font-medium">
                           {{ t('about.education.bachelors') }}
                         </BaseTypography>

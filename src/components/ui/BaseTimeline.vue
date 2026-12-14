@@ -25,12 +25,14 @@ const totalItems = computed<number>(() => experience.length)
 <template>
   <BaseSection
     id="experience"
+    test-id="experience"
     bg="raised"
     :label="t('experience.label')"
     :title="t('experience.title')"
   >
     <template #default="{ isVisible }">
       <ol
+        data-testid="experience-list"
         class="relative space-y-6 transition-[opacity,transform] duration-500 ease-out"
         :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
         :aria-label="t('experience.ariaLabel')"

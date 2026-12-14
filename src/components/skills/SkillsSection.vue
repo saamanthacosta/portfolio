@@ -87,6 +87,7 @@ const revealTransitionDelay = (offset: number): string => {
 <template>
   <BaseSection
     id="skills"
+    test-id="skills"
     bg="default"
     :label="t('skills.label')"
     :title="t('skills.title')"
@@ -96,6 +97,7 @@ const revealTransitionDelay = (offset: number): string => {
         <BaseCard
           v-for="(categorySkills, categoryKey) in skills"
           :key="categoryKey"
+          :data-testid="`skills-category-${categoryKey}`"
           variant="default"
           padding="md"
           radius="md"

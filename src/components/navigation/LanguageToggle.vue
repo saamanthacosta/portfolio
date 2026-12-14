@@ -139,6 +139,7 @@ onBeforeUnmount(() => {
     <BaseButton
       ref="triggerRef"
       variant="icon"
+      data-testid="language-toggle"
       :aria-label="triggerLabel"
       :title="triggerLabel"
       :aria-haspopup="'menu'"
@@ -163,6 +164,7 @@ onBeforeUnmount(() => {
         v-if="isOpen"
         id="language-menu"
         ref="menuRef"
+        data-testid="language-menu"
         role="menu"
         :aria-label="menuLabel"
         @click.stop
@@ -179,6 +181,7 @@ onBeforeUnmount(() => {
             type="button"
             role="menuitem"
             tabindex="-1"
+            :data-testid="`language-option-${option.value.toLowerCase()}`"
             :aria-selected="option.value === currentLocale"
             :aria-label="option.label"
             @click="select(option.value)"
