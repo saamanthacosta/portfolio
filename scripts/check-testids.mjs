@@ -11,11 +11,21 @@
  *   with `x` and the result is checked against the grammar. Plain strings,
  *   concatenation, and bare variables fail.
  *
+ * With `--require-coverage`, also scan `tests/e2e/**\/*.ts` for `getByTestId(...)`
+ * and prove every static id and dynamic pattern is exercised:
+ * - Spec arguments must be a quoted string literal (exact id) or a template
+ *   literal (each `${…}` becomes a `*` wildcard).
+ * - Every source static id must appear as an exact spec literal.
+ * - Every source dynamic pattern must be matched by at least one spec pattern,
+ *   where each `*` matches one or more `[a-z0-9-]` characters.
+ * - Every spec id must match a source static id or dynamic pattern.
+ *
  * Usage:
- *   node scripts/check-testids.mjs          # validate + print inventory (exit 1 on violations)
- *   node scripts/check-testids.mjs --list   # print inventory only (exit 0)
+ *   node scripts/check-testids.mjs                  # validate + print inventory (exit 1 on violations)
+ *   node scripts/check-testids.mjs --list           # print inventory only (exit 0)
+ *   node scripts/check-testids.mjs --require-coverage # validate + prove e2e coverage
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,6 +35,7 @@ const GRAMMAR = /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/
 
 const args = new Set(process.argv.slice(2))
 const listOnly = args.has('--list')
+const requireCoverage = args.has('--require-coverage')
 
 /** Recursively collect every `.vue` file under `dir`. */
 function collectVueFiles(dir) {
@@ -241,6 +252,206 @@ for (const scope of scopes) {
 }
 const inventory = lines.join('\n').trimEnd()
 
+// ---- E2E coverage ---------------------------------------------------------
+
+const E2E_DIR = join(ROOT, 'tests', 'e2e')
+
+/** Recursively collect every `.ts` file under `dir`. */
+function collectTsFiles(dir) {
+  const files = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      files.push(...collectTsFiles(full))
+    } else if (entry.isFile() && entry.name.endsWith('.ts')) {
+      files.push(full)
+    }
+  }
+  return files.sort()
+}
+
+function skipWhitespace(content, index) {
+  let i = index
+  while (i < content.length && /\s/.test(content[i])) i += 1
+  return i
+}
+
+/** Read a template literal starting at the opening backtick, replacing `${…}` with `*`. */
+function readTemplateLiteral(content, start) {
+  let i = start + 1
+  let body = ''
+  while (i < content.length) {
+    const ch = content[i]
+    if (ch === '\\') {
+      body += content.slice(i, i + 2)
+      i += 2
+      continue
+    }
+    if (ch === '`') {
+      return { pattern: body, end: i + 1 }
+    }
+    if (ch === '$' && content[i + 1] === '{') {
+      let depth = 1
+      let j = i + 2
+      let inString = null
+      while (j < content.length && depth > 0) {
+        const c = content[j]
+        if (inString) {
+          if (c === '\\') {
+            j += 2
+            continue
+          }
+          if (c === inString) inString = null
+        } else if (c === "'" || c === '"' || c === '`') {
+          inString = c
+        } else if (c === '{') {
+          depth += 1
+        } else if (c === '}') {
+          depth -= 1
+        }
+        j += 1
+      }
+      body += '*'
+      i = j
+      continue
+    }
+    body += ch
+    i += 1
+  }
+  return { pattern: body, end: i, unterminated: true }
+}
+
+/** Read a quoted string literal starting at the opening quote. */
+function readQuotedLiteral(content, start) {
+  const quote = content[start]
+  let i = start + 1
+  let value = ''
+  while (i < content.length) {
+    const ch = content[i]
+    if (ch === '\\') {
+      value += content[i + 1] ?? ''
+      i += 2
+      continue
+    }
+    if (ch === quote) {
+      return { pattern: value, end: i + 1 }
+    }
+    value += ch
+    i += 1
+  }
+  return { pattern: value, end: i, unterminated: true }
+}
+
+/**
+ * Find every `getByTestId(...)` call and parse its argument. Only a single
+ * quoted string literal or a single template literal is accepted.
+ */
+function extractGetByTestIdCalls(content, rel) {
+  const calls = []
+  const needle = 'getByTestId'
+  let searchFrom = 0
+  while (searchFrom < content.length) {
+    const at = content.indexOf(needle, searchFrom)
+    if (at === -1) break
+    searchFrom = at + needle.length
+
+    let i = skipWhitespace(content, searchFrom)
+    if (content[i] !== '(') continue
+    const openParen = i
+    i = skipWhitespace(content, i + 1)
+    const line = lineOf(content, at)
+    const location = `${rel}:${line}`
+
+    const first = content[i]
+    let parsed = null
+    if (first === "'" || first === '"' || first === '`') {
+      parsed = first === '`' ? readTemplateLiteral(content, i) : readQuotedLiteral(content, i)
+    }
+
+    if (!parsed) {
+      violations.push(
+        `${location}: getByTestId argument must be a quoted string literal or template literal`,
+      )
+      continue
+    }
+
+    let after = skipWhitespace(content, parsed.end)
+    if (parsed.unterminated) {
+      violations.push(`${location}: unterminated getByTestId string literal`)
+      continue
+    }
+    if (content[after] !== ')') {
+      violations.push(
+        `${location}: getByTestId argument must be a single literal (no concatenation or extra expressions)`,
+      )
+      continue
+    }
+
+    const pattern = parsed.pattern
+    calls.push({
+      pattern,
+      normalized: pattern.replace(/\*/g, 'x'),
+      literal: !pattern.includes('*'),
+      location,
+      openParen,
+    })
+    searchFrom = after + 1
+  }
+  return calls
+}
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const dynamicRegexFor = (pattern) =>
+  new RegExp(`^${pattern.split('*').map(escapeRegex).join('[a-z0-9-]+')}$`)
+
+let coverageReport = null
+
+if (requireCoverage && !listOnly) {
+  const specCalls = []
+  if (existsSync(E2E_DIR)) {
+    for (const file of collectTsFiles(E2E_DIR)) {
+      const rel = relative(ROOT, file)
+      const content = readFileSync(file, 'utf8')
+      specCalls.push(...extractGetByTestIdCalls(content, rel))
+    }
+  }
+
+  const coveredStatic = new Set()
+  const coveredDynamic = new Set()
+  const unknownIds = []
+
+  for (const call of specCalls) {
+    const matchesStatic = call.literal && staticValues.has(call.pattern)
+    if (matchesStatic) coveredStatic.add(call.pattern)
+
+    let matchesDynamic = false
+    for (const pattern of dynamicPatterns) {
+      if (dynamicRegexFor(pattern).test(call.normalized)) {
+        coveredDynamic.add(pattern)
+        matchesDynamic = true
+      }
+    }
+
+    if (!matchesStatic && !matchesDynamic) {
+      unknownIds.push(`${call.location}: unknown spec testid "${call.pattern}"`)
+    }
+  }
+
+  const missingStatic = [...staticValues.keys()].filter((id) => !coveredStatic.has(id)).sort()
+  const missingDynamic = [...dynamicPatterns].filter((p) => !coveredDynamic.has(p)).sort()
+
+  coverageReport = {
+    specCount: specCalls.length,
+    coveredStatic,
+    coveredDynamic,
+    unknownIds,
+    missingStatic,
+    missingDynamic,
+  }
+
+  for (const message of unknownIds) violations.push(message)
+}
+
 if (!listOnly && violations.length > 0) {
   console.error(`Testid check failed with ${violations.length} violation(s):`)
   for (const violation of violations) console.error(`  - ${violation}`)
@@ -249,7 +460,37 @@ if (!listOnly && violations.length > 0) {
 
 console.log(inventory)
 
+if (coverageReport) {
+  const lines = []
+  lines.push('')
+  lines.push(`E2E testid coverage (${coverageReport.specCount} getByTestId calls)`)
+  lines.push(
+    `  static ids covered: ${coverageReport.coveredStatic.size}/${staticValues.size}`,
+  )
+  lines.push(
+    `  dynamic patterns covered: ${coverageReport.coveredDynamic.size}/${dynamicPatterns.size}`,
+  )
+  if (coverageReport.missingStatic.length > 0) {
+    lines.push(`  missing static ids: ${coverageReport.missingStatic.join(', ')}`)
+  }
+  if (coverageReport.missingDynamic.length > 0) {
+    lines.push(`  missing dynamic patterns: ${coverageReport.missingDynamic.join(', ')}`)
+  }
+  if (coverageReport.unknownIds.length > 0) {
+    lines.push(`  unknown spec ids: ${coverageReport.unknownIds.length}`)
+  }
+  console.log(lines.join('\n'))
+}
+
 if (!listOnly && violations.length > 0) {
+  process.exit(1)
+}
+if (
+  coverageReport &&
+  (coverageReport.missingStatic.length > 0 ||
+    coverageReport.missingDynamic.length > 0 ||
+    coverageReport.unknownIds.length > 0)
+) {
   process.exit(1)
 }
 process.exit(0)
