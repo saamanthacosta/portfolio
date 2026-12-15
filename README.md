@@ -1,8 +1,78 @@
-# Vue 3 + Vite
+# Samantha Costa — Portfolio
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+The personal portfolio of Samantha Costa, a Full Stack Engineer. A single-page site with six
+sections, English and Brazilian Portuguese locales, and light and dark themes:
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+- `hero` — name, role, location and primary call to action
+- `about` — summary, highlights, stats, languages, location and education
+- `experience` — career timeline
+- `skills` — skills grouped by category
+- `projects` — selected work
+- `contact` — email, LinkedIn, GitHub and the CV download
+
+## Stack
+
+- Vue 3 single-file components with `<script setup>` and TypeScript
+- Vite for the dev server and production build
+- Tailwind CSS v4 for styling, with the design tokens in `src/assets/styles/base.css`
+- `vue-i18n` for the English and pt-BR copy
+- Vitest with `@vue/test-utils`, `axe-core` and Playwright for tests
+
+## Project structure
+
+```
+src/App.vue                      # page shell, skip link, section order
+src/main.ts                      # app bootstrap
+src/components/
+  navigation/                    # header, language and theme menus
+  hero/                          # hero section, decorative leaves and flowers
+  about/                         # summary, highlight cards, stats
+  timeline/                      # experience timeline item
+  skills/                        # skill categories and badges
+  projects/                      # selected projects
+  contact/                       # contact links and CV download
+  ui/                            # Base* primitives (Button, Card, Icon, …)
+src/data/experience.ts           # experience, skills and contact records
+src/i18n/en.json                 # English copy
+src/i18n/pt-BR.json              # Brazilian Portuguese copy
+src/assets/styles/base.css       # theme tokens, fonts, keyframes
+src/composables/                 # useTheme
+src/directives/                  # clickOutside
+src/utils/                       # testId helpers
+public/SamanthaCostaCurriculum.pdf
+tests/unit/                      # Vitest component/unit tests
+tests/e2e/                       # Playwright end-to-end tests
+scripts/check-testids.mjs        # data-testid grammar and coverage checker
+scripts/check-tabindex.mjs       # no-tabindex guard
+docs/testing.md                  # test conventions and CI gate list
+index.html                       # document shell and metadata
+.github/workflows/test.yml       # CI quality gates
+```
+
+## Editing content
+
+- **Experience, skills and contact** come from `src/data/experience.ts`. Each record `id` is also
+  its translation key (`experience.items.<id>`), and `skills` is grouped by category
+  (`frontend`, `backend`, `cloud`, `database`, `testing`, `ai`).
+- **All copy** lives in `src/i18n/en.json` and `src/i18n/pt-BR.json`. Both files must keep the same
+  key set; adding a string means adding it to both locales.
+- **The downloadable CV** is `public/SamanthaCostaCurriculum.pdf`, served at
+  `/SamanthaCostaCurriculum.pdf`. It is linked from `src/components/contact/ContactSection.vue` and
+  asserted by the `contact` end-to-end test, so a rename has to update both.
+- **Colors, fonts and keyframes** live in `src/assets/styles/base.css`; shared visual primitives
+  live in `src/components/ui/`.
+
+## Local workflow
+
+Requires Node 22 or newer (the same version CI pins).
+
+```sh
+npm install        # install dependencies
+npm run dev        # Vite dev server
+npm run typecheck  # vue-tsc --noEmit
+npm run build      # typecheck + production build into dist/
+npm run preview    # serve the production build
+```
 
 ## Testing
 
@@ -17,13 +87,14 @@ Run the suites:
 ```sh
 npm run test:unit             # Vitest component/unit tests
 npm run test:unit:coverage    # Vitest with V8 coverage (100% per-file thresholds)
+npm run test:tabindex         # no tabindex in src/**/*.vue or index.html
 npm run test:testids          # data-testid grammar + inventory
 npm run test:testids:coverage # grammar + e2e feature/testid coverage
 npm run test:e2e              # Playwright against the production preview build
 npm run test:e2e:ui           # Playwright interactive mode
-npm run test                  # typecheck → testid coverage → unit coverage → e2e
+npm run test                  # typecheck → tabindex → testid coverage → unit coverage → e2e
 ```
 
 ## CI
 
-`.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch: typecheck, testid coverage, unit coverage, then the Playwright suite. Coverage and Playwright reports are uploaded as artifacts on every run. See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
+`.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch: typecheck, no tabindex, testid coverage, unit coverage, then the Playwright suite. Coverage and Playwright reports are uploaded as artifacts on every run. See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
