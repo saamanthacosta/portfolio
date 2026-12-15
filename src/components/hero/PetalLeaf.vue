@@ -77,6 +77,8 @@ const stemPath = 'M58 42A9 60 0 0 1 58 162A3 57 0 0 0 58 48Z'
     :width="sizeValue"
     :height="sizeValue"
     viewBox="0 0 100 100"
+    aria-hidden="true"
+    focusable="false"
     class="pointer-events-none"
   >
     <g :transform="rotationTransform">

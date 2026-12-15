@@ -15,6 +15,8 @@ describe('PetalLeaf', () => {
     expect(svg.attributes('width')).toBe('80px')
     expect(svg.attributes('height')).toBe('80px')
     expect(svg.attributes('viewBox')).toBe('0 0 100 100')
+    expect(svg.attributes('aria-hidden')).toBe('true')
+    expect(svg.attributes('focusable')).toBe('false')
     expect(svg.classes()).toContain('pointer-events-none')
     expect(svg.text()).toBe('')
 
