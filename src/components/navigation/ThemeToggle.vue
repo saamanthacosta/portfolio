@@ -102,11 +102,6 @@ const handleMenuKeydown = (event: KeyboardEvent) => {
     return
   }
 
-  if (event.key === 'Tab') {
-    requestAnimationFrame(closeDropdown)
-    return
-  }
-
   const startIndex = currentIndex >= 0 ? currentIndex : focusedOptionIndex.value
   let nextIndex = startIndex
   if (event.key === 'ArrowDown') nextIndex = (startIndex + 1) % optionButtons.length
@@ -187,13 +182,12 @@ const handleMenuFocusout = (event: FocusEvent) => {
       >
 
         <button
-          v-for="(option, index) in options"
+          v-for="option in options"
           :key="option.value"
           type="button"
           role="menuitemradio"
           :data-testid="`theme-option-${option.value}`"
           :aria-checked="theme === option.value"
-          :tabindex="focusedOptionIndex === index ? 0 : -1"
           @click="selectTheme(option.value)"
           class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-100 cursor-pointer"
           :class="theme === option.value

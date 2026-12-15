@@ -18,7 +18,7 @@ describe('App', () => {
     const main = wrapper.get('[data-testid="app-main"]')
     expect(main.element.tagName).toBe('MAIN')
     expect(main.attributes('id')).toBe('main-content')
-    expect(main.attributes('tabindex')).toBe('-1')
+    expect(main.attributes('tabindex')).toBeUndefined()
     expect(wrapper.find('[data-testid="app-main"] #hero').exists()).toBe(true)
     expect(document.documentElement.lang).toBe('en')
   })

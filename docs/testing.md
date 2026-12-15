@@ -127,6 +127,23 @@ Dynamic patterns are printed with `${…}` replaced by `*` (e.g. `about-stat-*`)
 
 This keeps the checker honest about `BaseSection`'s `*-section` / `*-label` / `*-title` / `*-subtitle` patterns, `skills-badge-*-*`, and the conditional `experience-item-*` suffixes, even for nodes that are absent in some states.
 
+## No `tabindex`
+
+`src/**/*.vue` and `index.html` must not use `tabindex` — not as a static attribute, not as `:tabindex` / `v-bind:tabindex`. Every interactive control is a native `<a href>`, `<button>`, or `<input>`, so it is focusable without help.
+
+The skip link does not need a focusable container: it points at `#main-content`, and activating it makes the browser move the sequential focus navigation starting point to `<main>`. The next `Tab` therefore lands on the first real control inside main (`hero-cta`) without `<main>` carrying `tabindex="-1"`.
+
+The dropdown menus also rely on native buttons: all language/theme options are tabbable, `Tab` moves through them, and the existing focusout handlers close the menu when focus leaves. Do not reintroduce roving `tabindex` (`0`/`-1`).
+
+`scripts/check-tabindex.mjs` is a zero-dependency Node ESM guard:
+
+```sh
+npm run test:tabindex                  # inventory + exit 1 on any match
+node scripts/check-tabindex.mjs --list # inventory only; always exits 0
+```
+
+It prints `file:line: <source line>` for every match and is part of `npm run test` and CI.
+
 ## E2E feature coverage
 
 Each user-facing flow has a dedicated Playwright spec. Run the whole suite with `npm run test:e2e` (builds the production preview, then runs both `desktop-chromium` 1440×900 and `mobile-chromium` 390×844).
@@ -134,7 +151,8 @@ Each user-facing flow has a dedicated Playwright spec. Run the whole suite with 
 | Flow | Spec | What it proves |
 | --- | --- | --- |
 | Page shell, metadata, section order, all data-driven ids, no console/page errors, no horizontal overflow, reduced motion | `tests/e2e/smoke.spec.ts` | Title/meta/lang, six sections in order, experience/skills loops, animation on/off |
-| Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
+| Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, fragment navigation to `hero-cta`, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
+| Keyboard-only journey | `tests/e2e/keyboard.spec.ts` | Zero `[tabindex]` at load/with menus open, header tab order, menu Tab traversal, arrow keys, Escape/focusout, `Shift+Tab` reverse, skip link → `hero-cta` |
 | Language switch and persistence | `tests/e2e/i18n.spec.ts` | English default, pt-BR copy + `<html lang>`, `localStorage`, reload, switch back |
 | Theme switch, persistence, keyboard menu, system mode | `tests/e2e/theme.spec.ts` | `body.dark`, trigger labels, `aria-checked`, storage, Arrow/Home/End/Escape, `prefers-color-scheme` changes |
 | Contact links, CV download, footer | `tests/e2e/contact.spec.ts` | Exact hrefs, `target`/`rel`, `download` without `target`, footer copy |
@@ -153,11 +171,12 @@ Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserv
 ```sh
 npm run test:unit            # Vitest component/unit tests
 npm run test:unit:coverage   # Vitest with V8 coverage (100% per-file thresholds)
+npm run test:tabindex        # no tabindex in src/**/*.vue or index.html
 npm run test:testids         # data-testid grammar + inventory
 npm run test:testids:coverage # grammar + e2e feature/testid coverage
 npm run test:e2e             # Playwright against the production preview build
 npm run test:e2e:ui          # Playwright interactive mode
-npm run test                 # typecheck → testid coverage → unit coverage → e2e
+npm run test                 # typecheck → tabindex → testid coverage → unit coverage → e2e
 ```
 
 E2E tests run against the built preview (`npm run build && npm run preview`) on `http://127.0.0.1:4173`.
@@ -169,9 +188,10 @@ E2E tests run against the built preview (`npm run build && npm run preview`) on 
 The `quality` job (Ubuntu, Node 22, 15-minute timeout) runs the gates in this order, as separate steps, so the first failure fails the job:
 
 1. `npm run typecheck`
-2. `npm run test:testids:coverage`
-3. `npm run test:unit:coverage`
-4. `npm run test:e2e`
+2. `npm run test:tabindex`
+3. `npm run test:testids:coverage`
+4. `npm run test:unit:coverage`
+5. `npm run test:e2e`
 
 There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
 

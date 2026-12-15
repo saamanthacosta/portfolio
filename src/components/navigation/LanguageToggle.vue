@@ -88,9 +88,6 @@ const onMenuKeydown = (event: KeyboardEvent): void => {
       close()
       void nextTick(() => triggerRef.value!.$el.focus())
       break
-    case 'Tab':
-      close()
-      break
   }
 }
 
@@ -178,11 +175,11 @@ onBeforeUnmount(() => {
           <button
             type="button"
             role="menuitemradio"
-            tabindex="-1"
             :data-testid="`language-option-${option.value.toLowerCase()}`"
             :aria-checked="option.value === currentLocale"
             :aria-label="option.label"
             @click="select(option.value)"
+            @focus="activeIndex = index"
             @mouseenter="activeIndex = index"
             class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-[background-color,color] duration-100 cursor-pointer focus:outline-none focus-visible:bg-zinc-100 dark:focus-visible:bg-zinc-700"
             :class="option.value === currentLocale

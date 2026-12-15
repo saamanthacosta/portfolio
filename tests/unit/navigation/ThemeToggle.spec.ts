@@ -148,18 +148,22 @@ describe('ThemeToggle', () => {
     expect(document.activeElement).toBe(toggle.element)
   })
 
-  it('closes on Tab through requestAnimationFrame', async () => {
-    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
-      callback(0)
-      return 1
-    })
-    const { wrapper } = mountComponent(ThemeToggle)
+  it('leaves Tab to native traversal and closes on focusout', async () => {
+    const { wrapper } = mountComponent(ThemeToggle, { attachTo: document.body })
     const toggle = toggleOf(wrapper)
     await toggle.trigger('click')
-
-    await menuOf(wrapper).trigger('keydown', { key: 'Tab' })
     await nextTick()
 
+    for (const value of ['light', 'dark', 'system']) {
+      const option = optionOf(wrapper, value)
+      expect(option.element.tagName).toBe('BUTTON')
+      expect(option.attributes('tabindex')).toBeUndefined()
+    }
+
+    await menuOf(wrapper).trigger('keydown', { key: 'Tab' })
+    expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(true)
+
+    await menuOf(wrapper).trigger('focusout', { relatedTarget: document.body })
     expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(false)
   })
 

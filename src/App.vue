@@ -31,7 +31,7 @@ onMounted(() => {
     </a>
     <AppNav />
 
-    <main id="main-content" tabindex="-1" data-testid="app-main">
+    <main id="main-content" data-testid="app-main">
       <HeroSection />
       <AboutSection />
       <BaseTimeline />

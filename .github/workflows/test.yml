@@ -33,6 +33,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: No tabindex
+        run: npm run test:tabindex
+
       - name: Testid coverage
         run: npm run test:testids:coverage
 

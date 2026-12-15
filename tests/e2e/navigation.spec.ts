@@ -13,7 +13,8 @@ test('skip link is the first tab stop and hands focus to main content', async ({
   await expect(skipLink).toBeFocused()
 
   await page.keyboard.press('Enter')
-  await expect(page.getByTestId('app-main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByTestId('hero-cta')).toBeFocused()
 })
 
 test('navigation links, mobile menu, and hero CTA', async ({ page }, testInfo) => {

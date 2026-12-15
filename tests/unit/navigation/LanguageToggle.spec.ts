@@ -121,12 +121,21 @@ describe('LanguageToggle', () => {
     expect(document.activeElement).toBe(trigger.element)
   })
 
-  it('closes with Tab without refocusing', async () => {
+  it('leaves Tab to native traversal and closes on focusout', async () => {
     const { wrapper } = mountComponent(LanguageToggle, { attachTo: document.body })
     await triggerOf(wrapper).trigger('click')
     await nextTick()
 
+    for (const value of ['en', 'pt-br']) {
+      const option = optionOf(wrapper, value)
+      expect(option.element.tagName).toBe('BUTTON')
+      expect(option.attributes('tabindex')).toBeUndefined()
+    }
+
     await menuOf(wrapper).trigger('keydown', { key: 'Tab' })
+    expect(wrapper.find('[data-testid="language-menu"]').exists()).toBe(true)
+
+    await menuOf(wrapper).trigger('focusout', { relatedTarget: document.body })
     expect(wrapper.find('[data-testid="language-menu"]').exists()).toBe(false)
   })
 
