@@ -213,7 +213,7 @@ binary once per machine (`npx playwright install chromium`); if it is missing, t
 hint instead of only a stack trace. `git commit --no-verify` and `git push --no-verify` bypass the
 hooks and are emergency-only: CI runs the same gates on every push and pull request.
 
-### CI: lint, unit tests, and Playwright
+### CI: tests and GitHub Pages deploy
 
 `.github/workflows/test.yml` runs the gates on every push to `main`, every pull request, and manual dispatch. A newer run on the same ref cancels the older one.
 
@@ -223,7 +223,12 @@ Three jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 
 - `unit-tests` (10-minute timeout) runs `npm run test:unit:coverage`. It does not install Playwright browsers and owns the `coverage` artifact upload.
 - `playwright` (15-minute timeout) installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run test:e2e`, and owns the `playwright-report` and `test-results` artifact uploads.
 
-There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
+Then, only when all three pass and only on `main` (`push` or `workflow_dispatch`), the pipeline publishes:
+
+- `build` (10-minute timeout) has `needs: [lint, unit-tests, playwright]` and runs `npm run build` with `BASE_PATH=/portfolio/`, then `actions/configure-pages@v5` and `actions/upload-pages-artifact@v3` with `path: dist`. Pull requests and non-`main` dispatches skip it.
+- `deploy` (10-minute timeout) has `needs: build` and publishes the artifact with `actions/deploy-pages@v4` to the `github-pages` environment. It uses job-level `pages: write` / `id-token: write` permissions and a job-level `concurrency: { group: pages, cancel-in-progress: false }` so surviving deploys serialize.
+
+Because `build` uses plain `needs` (no `always()`), a failed, cancelled, or skipped test job skips the build and deploy, so a failing Playwright job blocks deploy as surely as a failing unit or lint job. Playwright still builds its own preview in `webServer` (`npm run build && npm run preview`); the `build` job is what produces the Pages artifact.
 
 `coverage/` (from `unit-tests`), `playwright-report/`, and `test-results/` (from `playwright`) are uploaded as artifacts with `if: always()` and 7-day retention, so a failed or threshold-failing run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
 

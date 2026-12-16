@@ -47,7 +47,7 @@ scripts/check-testids.mjs        # data-testid grammar and coverage checker
 scripts/check-tabindex.mjs       # no-tabindex guard
 docs/testing.md                  # test conventions and CI gate list
 index.html                       # document shell and metadata
-.github/workflows/test.yml       # CI: lint, unit tests, Playwright
+.github/workflows/test.yml       # CI: lint, unit, Playwright, then Pages deploy
 ```
 
 ## Editing content
@@ -120,6 +120,6 @@ machine (`npx playwright install chromium`); if it is missing the pre-push hook 
 
 ## CI
 
-`.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch as three parallel jobs: `lint` (typecheck, no tabindex, testid coverage), `unit-tests` (unit coverage, uploading the `coverage` artifact), and `playwright` (the E2E suite, uploading the `playwright-report` and `test-results` artifacts). See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
+`.github/workflows/test.yml` owns both the tests and the deploy. On every push to `main`, every pull request, and manual dispatch, three test jobs run in parallel: `lint` (typecheck, no tabindex, testid coverage), `unit-tests` (unit coverage, uploading the `coverage` artifact), and `playwright` (the E2E suite, uploading the `playwright-report` and `test-results` artifacts). See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
 
-`.github/workflows/deploy.yml` builds the site with `BASE_PATH=/portfolio/` and deploys `dist/` to GitHub Pages on every push to `main` (or manual dispatch). The repository's Pages source must be set to **GitHub Actions**.
+Only when all three pass does the pipeline publish: `build` needs all three jobs and runs only on `main` (push or manual dispatch), building with `BASE_PATH=/portfolio/`; `deploy` then publishes `dist/` to GitHub Pages via `actions/deploy-pages@v4` in the `github-pages` environment. Pull requests and manual dispatches on other branches run the tests but never deploy. The repository's Pages source must be set to **GitHub Actions**.
