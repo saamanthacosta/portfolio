@@ -1,4 +1,5 @@
-import { createI18n, type I18n } from 'vue-i18n'
+import { createI18n, useI18n as useVueI18n } from 'vue-i18n'
+import type { MessageKey } from './messages'
 import en from './en.json'
 import ptBR from './pt-BR.json'
 
@@ -22,9 +23,15 @@ const getDefaultLocale = (): Locale => {
   return 'en'
 }
 
-export const i18n: I18n = createI18n({
+const setDocumentLang = (locale: Locale): void => {
+  document.documentElement.setAttribute('lang', locale === 'pt-BR' ? 'pt-BR' : 'en')
+}
+
+const defaultLocale = getDefaultLocale()
+
+export const i18n = createI18n({
   legacy: false,
-  locale: getDefaultLocale(),
+  locale: defaultLocale,
   fallbackLocale: 'en',
   messages: {
     en,
@@ -32,16 +39,23 @@ export const i18n: I18n = createI18n({
   },
 })
 
-const currentLocaleRef = (i18n.global.locale as unknown as { value: Locale })
+setDocumentLang(defaultLocale)
+
+export const useI18n = (): { t: (key: MessageKey, named?: Record<string, unknown>) => string } => {
+  const { t } = useVueI18n()
+  return {
+    t: (key, named) => t(key, named ?? {}),
+  }
+}
 
 export const setLocale = (locale: Locale): void => {
-  currentLocaleRef.value = locale
+  i18n.global.locale.value = locale
   localStorage.setItem(STORAGE_KEY, locale)
-  document.documentElement.setAttribute('lang', locale === 'pt-BR' ? 'pt-BR' : 'en')
+  setDocumentLang(locale)
 }
 
 export const getLocale = (): Locale => {
-  const current = currentLocaleRef.value
+  const current = i18n.global.locale.value
   return isLocale(current) ? current : 'en'
 }
 

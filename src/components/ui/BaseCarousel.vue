@@ -6,7 +6,7 @@ export interface CarouselSlide {
 
 <script setup lang="ts" generic="T extends CarouselSlide">
 import { computed, onUnmounted, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
 import BaseButton from './BaseButton.vue'
 import BaseIcon from './BaseIcon.vue'
 

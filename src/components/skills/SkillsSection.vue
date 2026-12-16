@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
 import { skills } from '../../data/experience'
 import type { Skills } from '../../data/experience'
 import { CARD_REVEAL_PROPERTIES, revealClasses, staggeredRevealDelay } from '../../utils/reveal'

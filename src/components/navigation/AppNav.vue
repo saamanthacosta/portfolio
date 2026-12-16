@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
+import type en from '../../i18n/en.json'
 import BaseButton from '../ui/BaseButton.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import LanguageToggle from './LanguageToggle.vue'
 
 interface NavItem {
-  key: string
+  key: keyof typeof en.nav
   href: string
 }
 

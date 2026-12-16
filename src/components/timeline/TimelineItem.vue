@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
 import BaseBadge from '../ui/BaseBadge.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
-import type { ExperienceRecord } from '../../data/experience'
+import type { LocalizedExperienceRecord } from '../../data/experience'
 import { revealClasses, revealDelay } from '../../utils/reveal'
 import { toKebabCase } from '../../utils/testId'
 
 interface TimelineItemProps {
-  item: ExperienceRecord
+  item: LocalizedExperienceRecord
   index: number
   isVisible: boolean
   totalItems: number

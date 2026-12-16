@@ -20,7 +20,6 @@ describe('App', () => {
     expect(main.attributes('id')).toBe('main-content')
     expect(main.attributes('tabindex')).toBeUndefined()
     expect(wrapper.find('[data-testid="app-main"] #hero').exists()).toBe(true)
-    expect(document.documentElement.lang).toBe('en')
   })
 
   it('renders the footer outside the main landmark', () => {
@@ -75,10 +74,9 @@ describe('App', () => {
     ])
   })
 
-  it('renders the Portuguese skip link and document language', () => {
+  it('renders the Portuguese skip link', () => {
     const { wrapper } = mountComponent(App, { locale: 'pt-BR' })
     expect(wrapper.get('[data-testid="app-skip-link"]').text()).toBe('Pular para o conteúdo')
-    expect(document.documentElement.lang).toBe('pt-BR')
   })
 
   it('has no a11y violations', async () => {

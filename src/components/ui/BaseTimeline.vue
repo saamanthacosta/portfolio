@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
 import BaseSection from './BaseSection.vue'
 import TimelineItem from '../timeline/TimelineItem.vue'
-import type { ExperienceRecord } from '../../data/experience'
+import type { LocalizedExperienceRecord } from '../../data/experience'
 import { experience } from '../../data/experience'
 import { revealClasses } from '../../utils/reveal'
 
@@ -11,7 +11,7 @@ defineOptions({ inheritAttrs: false })
 
 const { t } = useI18n()
 
-const items = computed<ExperienceRecord[]>(() =>
+const items = computed<LocalizedExperienceRecord[]>(() =>
   experience.map((item) => ({
     ...item,
     company: t(item.company),

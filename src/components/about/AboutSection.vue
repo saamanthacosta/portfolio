@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
+import type en from '../../i18n/en.json'
+import type { MessageKey } from '../../i18n/messages'
 import { experience, skills } from '../../data/experience'
 import { revealClasses, revealDelay } from '../../utils/reveal'
 import BaseCard from '../ui/BaseCard.vue'
@@ -9,7 +11,7 @@ import BaseSection from '../ui/BaseSection.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
 
 interface Highlight {
-  key: string
+  key: keyof typeof en.about.highlights
   icon: string
 }
 
@@ -17,7 +19,7 @@ interface Stat {
   key: string
   value: string
   icon: string[]
-  label?: string
+  label: MessageKey
   compact?: boolean
   wide?: boolean
 }
@@ -76,6 +78,7 @@ const stats = computed<Stat[]>(() => {
     {
       key: 'years',
       value: `${yearsOfExperience.value}+`,
+      label: 'about.stats.years',
       icon: [
         'M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',
         'M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z',
@@ -84,6 +87,7 @@ const stats = computed<Stat[]>(() => {
     {
       key: 'technologies',
       value: technologies,
+      label: 'about.stats.technologies',
       icon: [
         'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z',
         'm22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65',
@@ -204,7 +208,7 @@ const stats = computed<Stat[]>(() => {
                   </div>
                 </div>
                 <BaseTypography as="small-body" variant="muted" class="mt-2 block">
-                  {{ t(stat.label ?? `about.stats.${stat.key}`) }}
+                  {{ t(stat.label) }}
                 </BaseTypography>
               </BaseCard>
             </div>

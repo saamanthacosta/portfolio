@@ -1,3 +1,5 @@
+import type { MessageKey } from '../i18n/messages'
+
 const roadmapPoster = new URL('../assets/roadmap_use_example_poster.jpg', import.meta.url).href
 const roadmapVideo = new URL('../assets/roadmap_use_example.mp4', import.meta.url).href
 
@@ -6,7 +8,7 @@ export type ProjectMediaItem =
       id: string
       type: 'image'
       src: string
-      alt: string
+      alt: MessageKey
     }
   | {
       id: string
@@ -17,8 +19,8 @@ export type ProjectMediaItem =
 
 export interface ProjectRecord {
   id: string
-  name: string
-  description: string
+  name: MessageKey
+  description: MessageKey
   tech: string[]
   liveUrl: string
   repoUrl: string

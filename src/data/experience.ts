@@ -1,21 +1,36 @@
+import type en from '../i18n/en.json'
+import type { MessageKey } from '../i18n/messages'
+
+export type ExperienceItemId = keyof typeof en.experience.items
+export type SkillKey = keyof typeof en.skills.items
+
 export interface ExperienceRecord {
-  id: string
-  company: string
-  role: string
+  id: ExperienceItemId
+  company: MessageKey
+  role: MessageKey
   startDate: string
   endDate: string | null
-  description: string | null
+  description: MessageKey | null
   tech: string[]
   isCurrent: boolean
 }
 
+export type LocalizedExperienceRecord = Omit<
+  ExperienceRecord,
+  'company' | 'role' | 'description'
+> & {
+  company: string
+  role: string
+  description: string | null
+}
+
 export interface Skills {
-  frontend: string[]
-  backend: string[]
-  cloud: string[]
-  database: string[]
-  testing: string[]
-  ai: string[]
+  frontend: SkillKey[]
+  backend: SkillKey[]
+  cloud: SkillKey[]
+  database: SkillKey[]
+  testing: SkillKey[]
+  ai: SkillKey[]
 }
 
 export interface Contact {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useTheme, type Theme } from '../../composables/useTheme'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseDropdown from '../ui/BaseDropdown.vue'

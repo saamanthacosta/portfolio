@@ -35,7 +35,8 @@ describe('i18n, locale persistence', () => {
     setBrowserLanguage('en-US')
     const mod = await loadI18n()
     expect(mod.getLocale()).toBe('pt-BR')
-    expect((mod.i18n.global.locale as unknown as { value: string }).value).toBe('pt-BR')
+    expect(mod.i18n.global.locale.value).toBe('pt-BR')
+    expect(document.documentElement.lang).toBe('pt-BR')
   })
 
   it('falls back to the browser language when the stored locale is invalid', async () => {
@@ -43,23 +44,29 @@ describe('i18n, locale persistence', () => {
     setBrowserLanguage('pt-BR')
     const mod = await loadI18n()
     expect(mod.getLocale()).toBe('pt-BR')
+    expect(document.documentElement.lang).toBe('pt-BR')
   })
 
   it('falls back to the browser language when storage is empty', async () => {
     setBrowserLanguage('pt-BR')
     const mod = await loadI18n()
     expect(mod.getLocale()).toBe('pt-BR')
+    expect(document.documentElement.lang).toBe('pt-BR')
   })
 
   it('defaults to English for other or absent browser languages', async () => {
+    document.documentElement.setAttribute('lang', 'fr')
     setBrowserLanguage('de-DE')
     const german = await loadI18n()
     expect(german.getLocale()).toBe('en')
+    expect(document.documentElement.lang).toBe('en')
 
+    document.documentElement.setAttribute('lang', 'fr')
     localStorage.setItem('portfolio-locale', 'xx')
     setBrowserLanguage('en-US')
     const fallback = await loadI18n()
     expect(fallback.getLocale()).toBe('en')
+    expect(document.documentElement.lang).toBe('en')
   })
 
   it('persists the locale and updates the html lang attribute', async () => {
@@ -78,7 +85,7 @@ describe('i18n, locale persistence', () => {
 
   it('falls back to English when the current locale is unknown', async () => {
     const mod = await loadI18n()
-    ;(mod.i18n.global.locale as unknown as { value: string }).value = 'xx'
+    Reflect.set(mod.i18n.global.locale, 'value', 'xx')
     expect(mod.getLocale()).toBe('en')
   })
 

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseDropdown from '../ui/BaseDropdown.vue'
-import { getLocale, setLocale, type Locale } from '../../i18n'
+import { getLocale, setLocale, useI18n, type Locale } from '../../i18n'
 
 defineOptions({ inheritAttrs: false })
 

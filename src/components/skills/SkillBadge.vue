@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { useI18n } from '../../i18n'
+import type { SkillKey } from '../../data/experience'
 import BaseBadge from '../ui/BaseBadge.vue'
 
 interface SkillBadgeProps {
-  label: string
+  label: SkillKey
   category?: string
 }
 

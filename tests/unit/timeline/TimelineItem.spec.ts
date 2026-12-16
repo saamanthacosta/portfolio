@@ -1,13 +1,15 @@
 import { defineComponent } from 'vue'
 import { describe, expect, it } from 'vitest'
 import TimelineItem from '@/components/timeline/TimelineItem.vue'
-import type { ExperienceRecord } from '@/data/experience'
+import type { LocalizedExperienceRecord } from '@/data/experience'
 import { mountComponent } from '../helpers/mount'
 import { expectNoA11yViolations } from '../helpers/a11y'
 
 type Wrapper = ReturnType<typeof mountComponent>['wrapper']
 
-const makeItem = (overrides: Partial<ExperienceRecord> = {}): ExperienceRecord => ({
+const makeItem = (
+  overrides: Partial<LocalizedExperienceRecord> = {},
+): LocalizedExperienceRecord => ({
   id: 'dosable',
   company: 'Dosable',
   role: 'Full Stack Engineer',
@@ -20,7 +22,7 @@ const makeItem = (overrides: Partial<ExperienceRecord> = {}): ExperienceRecord =
 })
 
 const mountItem = (
-  overrides: Partial<ExperienceRecord> = {},
+  overrides: Partial<LocalizedExperienceRecord> = {},
   props: { index?: number; totalItems?: number; isVisible?: boolean } = {},
 ) =>
   mountComponent(TimelineItem, {

@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
 import { useTheme } from './composables/useTheme'
-import { getLocale } from './i18n'
+import { useI18n } from './i18n'
 
 import AppNav from './components/navigation/AppNav.vue'
 import HeroSection from './components/hero/HeroSection.vue'
@@ -12,12 +11,9 @@ import SkillsSection from './components/skills/SkillsSection.vue'
 import ContactSection from './components/contact/ContactSection.vue'
 import BaseTypography from './components/ui/BaseTypography.vue'
 
-useTheme()
+const { t } = useI18n()
 
-onMounted(() => {
-  const locale = getLocale()
-  document.documentElement.setAttribute('lang', locale === 'pt-BR' ? 'pt-BR' : 'en')
-})
+useTheme()
 </script>
 
 <template>
@@ -27,7 +23,7 @@ onMounted(() => {
       data-testid="app-skip-link"
       class="sr-only focus:not-sr-only fixed top-4 left-4 z-50 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-zinc-900 shadow-lg focus:outline-none focus:ring-2 focus:ring-musgo-500 dark:bg-zinc-800 dark:text-zinc-50"
     >
-      {{ $t('accessibility.skipToContent') }}
+      {{ t('accessibility.skipToContent') }}
     </a>
     <AppNav />
 
@@ -45,7 +41,7 @@ onMounted(() => {
       class="py-8 px-6 text-center border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950"
     >
       <BaseTypography as="small-body" variant="muted" data-testid="footer-copyright">
-        {{ $t('footer.copyright') }}
+        {{ t('footer.copyright') }}
       </BaseTypography>
     </footer>
   </div>
