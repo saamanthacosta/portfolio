@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Samantha Costa - Full Stack Engineer portfolio. Creating accessible, delightful web experiences." />
     <meta name="theme-color" content="#5a8a5f" />
+    <script>
+      ;(function () {
+        var stored = null
+        try {
+          stored = localStorage.getItem('portfolio-theme')
+        } catch (error) {
+          stored = null
+        }
+        var isDark
+        if (stored === 'dark') {
+          isDark = true
+        } else if (stored === 'light') {
+          isDark = false
+        } else {
+          isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        }
+        document.documentElement.classList.toggle('dark', isDark)
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,4 +1,4 @@
-import { ref, onMounted, type Ref } from 'vue'
+import { ref, onMounted, onUnmounted, type Ref } from 'vue'
 
 export type Theme = 'light' | 'dark' | 'system'
 
@@ -10,41 +10,59 @@ const isTheme = (value: string | null): value is Theme =>
 
 const theme: Ref<Theme> = ref('system')
 
+let systemMediaQuery: MediaQueryList | undefined
+let activeConsumers = 0
+
+const applyTheme = (themeValue: Theme): void => {
+  const root = document.documentElement
+  const isDark =
+    themeValue === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : themeValue === 'dark'
+
+  root.classList.toggle('dark', isDark)
+}
+
+const handleSystemChange = (): void => {
+  if (theme.value === 'system') {
+    applyTheme('system')
+  }
+}
+
+const attachSystemListener = (): void => {
+  if (activeConsumers === 0) {
+    systemMediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    systemMediaQuery.addEventListener('change', handleSystemChange)
+  }
+  activeConsumers += 1
+}
+
+const detachSystemListener = (): void => {
+  activeConsumers -= 1
+  if (activeConsumers === 0) {
+    systemMediaQuery!.removeEventListener('change', handleSystemChange)
+    systemMediaQuery = undefined
+  }
+}
+
 const setTheme = (newTheme: Theme): void => {
   theme.value = newTheme
-  localStorage.setItem(STORAGE_KEY, newTheme)
+  try {
+    localStorage.setItem(STORAGE_KEY, newTheme)
+  } catch {
+    // Storage may be unavailable (private mode, quota); keep the in-memory theme.
+  }
   applyTheme(newTheme)
 }
 
-const applyTheme = (themeValue: Theme): void => {
-  const body = document.body
-
-  if (themeValue === 'system') {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    body.classList.toggle('dark', prefersDark)
-  } else {
-    body.classList.toggle('dark', themeValue === 'dark')
-  }
-}
-
-const cycleTheme = (): void => {
-  const currentIndex = VALID_THEMES.indexOf(theme.value)
-  const nextIndex = (currentIndex + 1) % VALID_THEMES.length
-  setTheme(VALID_THEMES[nextIndex]!)
-}
-
-const getSystemTheme = (): 'light' | 'dark' =>
-  window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-
-const isDark = (): boolean => {
-  if (theme.value === 'system') {
-    return getSystemTheme() === 'dark'
-  }
-  return theme.value === 'dark'
-}
-
 const initTheme = (): void => {
-  const stored = localStorage.getItem(STORAGE_KEY)
+  let stored: string | null = null
+  try {
+    stored = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    // Storage may be unavailable (private mode, blocked cookies); fall back to system.
+  }
+
   theme.value = isTheme(stored) ? stored : 'system'
   applyTheme(theme.value)
 }
@@ -52,22 +70,15 @@ const initTheme = (): void => {
 export function useTheme() {
   onMounted(() => {
     initTheme()
+    attachSystemListener()
+  })
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    mediaQuery.addEventListener('change', () => {
-      if (theme.value === 'system') {
-        applyTheme('system')
-      }
-    })
+  onUnmounted(() => {
+    detachSystemListener()
   })
 
   return {
     theme,
     setTheme,
-    cycleTheme,
-    isDark,
-    getSystemTheme,
   }
 }
-
-export type ThemeApi = ReturnType<typeof useTheme>

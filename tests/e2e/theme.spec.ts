@@ -1,7 +1,45 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const isDark = (page: Page) =>
-  page.evaluate(() => document.body.classList.contains('dark'))
+  page.evaluate(() => document.documentElement.classList.contains('dark'))
+
+const blockAppScripts = async (page: Page): Promise<void> => {
+  await page.route(/\.js$/, (route) => route.abort())
+}
+
+interface FirstPaintSnapshot {
+  mounted: boolean
+  htmlDark: boolean
+  backgroundColor: string
+  color: string
+  headingColor: string
+  selectionColor: string
+  colorScheme: string
+}
+
+const takeFirstPaintSnapshot = (page: Page): Promise<FirstPaintSnapshot> =>
+  page.evaluate(() => {
+    const heading = document.createElement('h1')
+    heading.textContent = 'Probe heading'
+    const link = document.createElement('a')
+    link.href = '#probe-link'
+    link.textContent = 'Probe link'
+    link.style.cssText = 'position: fixed; top: 0; left: 0; padding: 16px; z-index: 9999'
+    document.body.append(heading, link)
+
+    const bodyStyle = getComputedStyle(document.body)
+    const rootStyle = getComputedStyle(document.documentElement)
+
+    return {
+      mounted: (document.getElementById('app')?.childElementCount ?? 0) > 0,
+      htmlDark: document.documentElement.classList.contains('dark'),
+      backgroundColor: bodyStyle.backgroundColor,
+      color: bodyStyle.color,
+      headingColor: getComputedStyle(heading).color,
+      selectionColor: getComputedStyle(heading, '::selection').backgroundColor,
+      colorScheme: rootStyle.colorScheme,
+    }
+  })
 
 test('selects light and dark themes and persists the choice', async ({ page }) => {
   await page.goto('/')
@@ -89,4 +127,89 @@ test('system mode follows prefers-color-scheme changes', async ({ page }) => {
 
   await page.emulateMedia({ colorScheme: 'light' })
   await expect.poll(() => isDark(page)).toBe(false)
+})
+
+test('first paint is dark for a stored dark theme before Vue mounts', async ({
+  context,
+  page,
+}) => {
+  await context.addInitScript(() => {
+    localStorage.setItem('portfolio-theme', 'dark')
+  })
+  await page.emulateMedia({ colorScheme: 'light' })
+  await blockAppScripts(page)
+  await page.goto('/')
+
+  const snapshot = await takeFirstPaintSnapshot(page)
+  expect(snapshot.mounted).toBe(false)
+  expect(snapshot.htmlDark).toBe(true)
+  expect(snapshot.backgroundColor).toBe('rgb(24, 24, 27)')
+  expect(snapshot.color).toBe('rgb(212, 212, 216)')
+  expect(snapshot.headingColor).toBe('rgb(228, 228, 231)')
+  expect(snapshot.selectionColor).toBe('rgb(61, 93, 66)')
+  expect(snapshot.colorScheme).toBe('dark')
+
+  await page.mouse.move(8, 8)
+  const linkHoverColor = await page.evaluate(() => {
+    const link = document.querySelector('a[href="#probe-link"]')
+    return link === null ? null : getComputedStyle(link).color
+  })
+  expect(linkHoverColor).toBe('rgb(168, 195, 170)')
+})
+
+test('first paint is dark for system dark when no theme is stored', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await blockAppScripts(page)
+  await page.goto('/')
+
+  const snapshot = await takeFirstPaintSnapshot(page)
+  expect(snapshot.mounted).toBe(false)
+  expect(snapshot.htmlDark).toBe(true)
+  expect(snapshot.backgroundColor).toBe('rgb(24, 24, 27)')
+  expect(snapshot.color).toBe('rgb(212, 212, 216)')
+  expect(snapshot.headingColor).toBe('rgb(228, 228, 231)')
+  expect(snapshot.selectionColor).toBe('rgb(61, 93, 66)')
+  expect(snapshot.colorScheme).toBe('dark')
+})
+
+test('first paint stays light for a stored light theme under system dark', async ({
+  context,
+  page,
+}) => {
+  await context.addInitScript(() => {
+    localStorage.setItem('portfolio-theme', 'light')
+  })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await blockAppScripts(page)
+  await page.goto('/')
+
+  const snapshot = await takeFirstPaintSnapshot(page)
+  expect(snapshot.mounted).toBe(false)
+  expect(snapshot.htmlDark).toBe(false)
+  expect(snapshot.backgroundColor).toBe('rgb(244, 244, 245)')
+  expect(snapshot.colorScheme).toBe('light')
+})
+
+test('first paint falls back to system dark when reading storage throws', async ({
+  context,
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await context.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new Error('storage blocked')
+    }
+  })
+  await blockAppScripts(page)
+  await page.goto('/')
+
+  const snapshot = await takeFirstPaintSnapshot(page)
+  expect(snapshot.mounted).toBe(false)
+  expect(snapshot.htmlDark).toBe(true)
+  expect(snapshot.backgroundColor).toBe('rgb(24, 24, 27)')
+  expect(snapshot.colorScheme).toBe('dark')
+  expect(errors).toEqual([])
 })

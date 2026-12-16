@@ -42,6 +42,10 @@ html {
   color-scheme: light;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   font-family: var(--font-body);
   color: #52525b;
@@ -51,10 +55,9 @@ body {
 }
 
 /* Dark Theme */
-body.dark {
+html.dark body {
   color: #d4d4d8;
   background-color: #18181b;
-  color-scheme: dark;
 }
 
 ::selection {
@@ -62,7 +65,7 @@ body.dark {
   color: #fff;
 }
 
-body.dark ::selection {
+html.dark ::selection {
   background-color: #3d5d42;
   color: #fff;
 }
@@ -76,12 +79,12 @@ h6 {
   color: #27272a;
 }
 
-body.dark h1,
-body.dark h2,
-body.dark h3,
-body.dark h4,
-body.dark h5,
-body.dark h6 {
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
   color: #e4e4e7;
 }
 
@@ -121,7 +124,7 @@ p {
     color: #3d5d42;
   }
 
-  body.dark a:hover {
+  html.dark a:hover {
     color: #a8c3aa;
   }
 }

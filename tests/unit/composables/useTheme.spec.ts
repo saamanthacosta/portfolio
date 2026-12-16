@@ -3,9 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useTheme, type Theme } from '@/composables/useTheme'
 import { mountComponent } from '../helpers/mount'
 
+type Wrapper = ReturnType<typeof mountComponent>['wrapper']
+
 interface ControlledMatchMedia {
   mql: { matches: boolean }
+  matchMediaSpy: ReturnType<typeof vi.fn>
   setMatches: (matches: boolean) => void
+  listenerCount: () => number
 }
 
 const createControlledMatchMedia = (initial: boolean): ControlledMatchMedia => {
@@ -33,14 +37,17 @@ const createControlledMatchMedia = (initial: boolean): ControlledMatchMedia => {
     dispatchEvent: () => true,
   }
 
-  vi.stubGlobal('matchMedia', () => mql as unknown as MediaQueryList)
+  const matchMediaSpy = vi.fn(() => mql as unknown as MediaQueryList)
+  vi.stubGlobal('matchMedia', matchMediaSpy)
 
   return {
     mql,
+    matchMediaSpy,
     setMatches: (matches: boolean) => {
       state.matches = matches
       listeners.forEach((listener) => listener({ matches } as MediaQueryListEvent))
     },
+    listenerCount: () => listeners.size,
   }
 }
 
@@ -54,28 +61,38 @@ const Host = defineComponent({
 interface ThemeVm {
   theme: Theme
   setTheme: (theme: Theme) => void
-  cycleTheme: () => void
-  isDark: () => boolean
-  getSystemTheme: () => 'light' | 'dark'
 }
+
+const tracked: Wrapper[] = []
 
 const mountTheme = () => {
   const { wrapper } = mountComponent(Host)
+  tracked.push(wrapper)
   return { wrapper, vm: wrapper.vm as unknown as ThemeVm }
+}
+
+const unmount = (wrapper: Wrapper): void => {
+  const index = tracked.indexOf(wrapper)
+  if (index !== -1) {
+    tracked.splice(index, 1)
+  }
+  wrapper.unmount()
 }
 
 describe('useTheme', () => {
   afterEach(() => {
+    tracked.splice(0).forEach((wrapper) => wrapper.unmount())
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
     localStorage.clear()
-    document.body.classList.remove('dark')
+    document.documentElement.classList.remove('dark')
   })
 
   it('defaults to system when nothing is stored', () => {
     createControlledMatchMedia(false)
     const { vm } = mountTheme()
     expect(vm.theme).toBe('system')
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
   it('restores a stored light theme', () => {
@@ -83,7 +100,7 @@ describe('useTheme', () => {
     createControlledMatchMedia(true)
     const { vm } = mountTheme()
     expect(vm.theme).toBe('light')
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
   it('restores a stored dark theme', () => {
@@ -91,7 +108,7 @@ describe('useTheme', () => {
     createControlledMatchMedia(false)
     const { vm } = mountTheme()
     expect(vm.theme).toBe('dark')
-    expect(document.body.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 
   it('restores a stored system theme and follows the media query', () => {
@@ -99,7 +116,7 @@ describe('useTheme', () => {
     createControlledMatchMedia(true)
     const { vm } = mountTheme()
     expect(vm.theme).toBe('system')
-    expect(document.body.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 
   it('falls back to system for an invalid stored theme', () => {
@@ -107,20 +124,52 @@ describe('useTheme', () => {
     createControlledMatchMedia(false)
     const { vm } = mountTheme()
     expect(vm.theme).toBe('system')
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
-  it('setTheme applies the body class and persists the choice', () => {
+  it('falls back to system when reading storage throws', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+    createControlledMatchMedia(false)
+
+    const { vm } = mountTheme()
+
+    expect(vm.theme).toBe('system')
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+  })
+
+  it('setTheme applies the root class and persists the choice', () => {
     createControlledMatchMedia(false)
     const { vm } = mountTheme()
 
     vm.setTheme('dark')
-    expect(document.body.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('portfolio-theme')).toBe('dark')
 
     vm.setTheme('light')
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
     expect(localStorage.getItem('portfolio-theme')).toBe('light')
+  })
+
+  it('applies the theme and updates the ref when writing storage throws', () => {
+    const originalSetItem = Storage.prototype.setItem
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+      this: Storage,
+      key: string,
+      value: string,
+    ) {
+      if (key === 'portfolio-theme') {
+        throw new Error('quota exceeded')
+      }
+      originalSetItem.call(this, key, value)
+    })
+    createControlledMatchMedia(false)
+    const { vm } = mountTheme()
+
+    expect(() => vm.setTheme('dark')).not.toThrow()
+    expect(vm.theme).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 
   it('follows media query changes only while in system mode', () => {
@@ -128,55 +177,71 @@ describe('useTheme', () => {
     const { vm } = mountTheme()
 
     media.setMatches(true)
-    expect(document.body.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
 
     media.setMatches(false)
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
 
     vm.setTheme('light')
     media.setMatches(true)
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
-  it('cycles light → dark → system → light', () => {
-    localStorage.setItem('portfolio-theme', 'light')
+  it('shares one media listener across consumers and re-applies once per change', () => {
+    const media = createControlledMatchMedia(false)
+    const { vm: first } = mountTheme()
+    const { vm: second } = mountTheme()
+
+    expect(first.theme).toBe('system')
+    expect(second.theme).toBe('system')
+    expect(media.listenerCount()).toBe(1)
+
+    media.matchMediaSpy.mockClear()
+    media.setMatches(true)
+
+    expect(media.matchMediaSpy).toHaveBeenCalledTimes(1)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+  })
+
+  it('removes the listener with the last consumer and re-attaches on a later mount', () => {
+    const media = createControlledMatchMedia(false)
+    const { wrapper } = mountTheme()
+    expect(media.listenerCount()).toBe(1)
+
+    unmount(wrapper)
+    expect(media.listenerCount()).toBe(0)
+
+    media.setMatches(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+
+    mountTheme()
+    expect(media.listenerCount()).toBe(1)
+
+    media.setMatches(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+  })
+
+  it('keeps one listener while one of two consumers unmounts', () => {
+    const media = createControlledMatchMedia(false)
+    const { wrapper: first } = mountTheme()
+    mountTheme()
+
+    unmount(first)
+
+    expect(media.listenerCount()).toBe(1)
+    media.setMatches(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+  })
+
+  it('leaves the same root class after repeated initialization', () => {
+    localStorage.setItem('portfolio-theme', 'dark')
     createControlledMatchMedia(false)
-    const { vm } = mountTheme()
 
-    vm.cycleTheme()
+    mountTheme()
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+    const { vm } = mountTheme()
     expect(vm.theme).toBe('dark')
-    expect(localStorage.getItem('portfolio-theme')).toBe('dark')
-
-    vm.cycleTheme()
-    expect(vm.theme).toBe('system')
-    expect(localStorage.getItem('portfolio-theme')).toBe('system')
-
-    vm.cycleTheme()
-    expect(vm.theme).toBe('light')
-    expect(localStorage.getItem('portfolio-theme')).toBe('light')
-  })
-
-  it('reports isDark for every mode', () => {
-    const media = createControlledMatchMedia(true)
-    const { vm } = mountTheme()
-    expect(vm.isDark()).toBe(true)
-
-    media.setMatches(false)
-    expect(vm.isDark()).toBe(false)
-
-    vm.setTheme('dark')
-    expect(vm.isDark()).toBe(true)
-
-    vm.setTheme('light')
-    expect(vm.isDark()).toBe(false)
-  })
-
-  it('returns the system theme for both matches values', () => {
-    const media = createControlledMatchMedia(true)
-    const { vm } = mountTheme()
-    expect(vm.getSystemTheme()).toBe('dark')
-
-    media.setMatches(false)
-    expect(vm.getSystemTheme()).toBe('light')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
   })
 })

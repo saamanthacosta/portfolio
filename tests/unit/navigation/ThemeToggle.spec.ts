@@ -80,18 +80,18 @@ describe('ThemeToggle', () => {
     await select('light')
     expect(toggle.attributes('aria-label')).toBe('Light mode')
     expect(toggle.find('circle').exists()).toBe(true)
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
 
     await select('dark')
     expect(toggle.attributes('aria-label')).toBe('Dark mode')
     expect(toggle.find('path').exists()).toBe(true)
-    expect(document.body.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('portfolio-theme')).toBe('dark')
 
     await select('system')
     expect(toggle.attributes('aria-label')).toBe('System mode')
     expect(toggle.find('rect').exists()).toBe(true)
-    expect(document.body.classList.contains('dark')).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 
   it('closes after selecting and restores trigger focus', async () => {

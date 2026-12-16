@@ -172,12 +172,12 @@ Each user-facing flow has a dedicated Playwright spec. Run the whole suite with 
 | Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, fragment navigation to `hero-cta`, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
 | Keyboard-only journey | `tests/e2e/keyboard.spec.ts` | Zero `[tabindex]` at load/with menus open, header tab order, menu Tab traversal, arrow keys, Escape/focusout, `Shift+Tab` reverse, skip link → `hero-cta` |
 | Language switch and persistence | `tests/e2e/i18n.spec.ts` | English default, pt-BR copy + `<html lang>`, `localStorage`, reload, switch back |
-| Theme switch, persistence, keyboard menu, system mode | `tests/e2e/theme.spec.ts` | `body.dark`, trigger labels, `aria-checked`, storage, Arrow/Home/End/Escape, `prefers-color-scheme` changes |
+| Theme switch, persistence, keyboard menu, system mode, first paint | `tests/e2e/theme.spec.ts` | `html.dark`, first-paint dark/light styles with JS blocked, trigger labels, `aria-checked`, storage, Arrow/Home/End/Escape, `prefers-color-scheme` changes |
 | Contact links, CV download, footer | `tests/e2e/contact.spec.ts` | Exact hrefs, `target`/`rel`, `download` without `target`, footer copy |
 | Responsive layout | `tests/e2e/responsive.spec.ts` | 390 / 820 / 1440 widths, nav breakpoint, no clipping in skills or experience |
 | WCAG AA in a real browser | `tests/e2e/a11y.spec.ts` | en/pt-BR × light/dark, full axe WCAG A/AA set with `color-contrast` enabled |
 
-Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserved for document-level state (`document.title`, `<html lang>`, `body.dark`, `localStorage`, `scrollWidth`, `document.getAnimations()`).
+Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserved for document-level state (`document.title`, `<html lang>`, `html.dark` / `document.documentElement.classList`, `localStorage`, `scrollWidth`, `document.getAnimations()`).
 
 ## Accessibility: two layers
 

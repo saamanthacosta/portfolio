@@ -109,5 +109,6 @@ afterEach(() => {
   localStorage.clear()
   document.body.innerHTML = ''
   document.body.className = ''
+  document.documentElement.classList.remove('dark')
   document.documentElement.lang = 'en'
 })
