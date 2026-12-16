@@ -40,6 +40,8 @@ const socialLinks = computed<SocialLink[]>(() => [
   },
 ])
 
+const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
+
 // Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
 // Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
 const cardRevealTransitionDelay = (offset: number): string => {
@@ -98,7 +100,7 @@ const buttonRevealTransitionDelay = (offset: number): string => {
         </BaseCard>
         <BaseButton
           element="a"
-          href="/SamanthaCostaCurriculum.pdf"
+          :href="cvHref"
           download
           data-testid="contact-download-cv"
           variant="primary"

@@ -98,3 +98,5 @@ npm run test                  # typecheck → tabindex → testid coverage → u
 ## CI
 
 `.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch: typecheck, no tabindex, testid coverage, unit coverage, then the Playwright suite. Coverage and Playwright reports are uploaded as artifacts on every run. See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
+
+`.github/workflows/deploy.yml` builds the site with `BASE_PATH=/portfolio/` and deploys `dist/` to GitHub Pages on every push to `main` (or manual dispatch). The repository's Pages source must be set to **GitHub Actions**.
