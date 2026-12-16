@@ -1,11 +1,31 @@
 import { defineComponent } from 'vue'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { animate } from 'animejs'
 import TimelineItem from '@/components/timeline/TimelineItem.vue'
+import BaseCard from '@/components/ui/BaseCard.vue'
 import type { LocalizedExperienceRecord } from '@/data/experience'
 import { mountComponent } from '../helpers/mount'
 import { expectNoA11yViolations } from '../helpers/a11y'
 
+vi.mock('animejs', () => ({
+  animate: vi.fn(() => ({ cancel: vi.fn(), revert: vi.fn() })),
+}))
+
 type Wrapper = ReturnType<typeof mountComponent>['wrapper']
+
+/** Enable the pointer hover capability the composable checks for. */
+const stubHoverMatchMedia = (): void => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(hover: hover)',
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }))
+}
 
 const makeItem = (
   overrides: Partial<LocalizedExperienceRecord> = {},
@@ -23,13 +43,12 @@ const makeItem = (
 
 const mountItem = (
   overrides: Partial<LocalizedExperienceRecord> = {},
-  props: { index?: number; totalItems?: number; isVisible?: boolean } = {},
+  props: { index?: number; totalItems?: number } = {},
 ) =>
   mountComponent(TimelineItem, {
     props: {
       item: makeItem(overrides),
       index: props.index ?? 0,
-      isVisible: props.isVisible ?? true,
       totalItems: props.totalItems ?? 3,
     },
   })
@@ -39,13 +58,28 @@ const connector = (wrapper: Wrapper) =>
   wrapper.find('[data-testid="experience-item-dosable-connector"]')
 
 describe('TimelineItem', () => {
+  afterEach(() => {
+    vi.clearAllMocks()
+    vi.unstubAllGlobals()
+  })
+
   it('renders the first item with the accent dot and gradient connector', () => {
     const { wrapper } = mountItem()
     expect(dot(wrapper).classes()).toContain('border-pink-500')
     expect(dot(wrapper).classes()).not.toContain('motion-safe:animate-pulse')
     expect(connector(wrapper).exists()).toBe(true)
     expect(connector(wrapper).classes()).toContain('from-pink-500')
-    expect(wrapper.attributes('style')).toContain('transition-delay: 0.2s')
+  })
+
+  it('exposes the scroll timeline hooks and no CSS reveal', () => {
+    const { wrapper } = mountItem()
+
+    expect(wrapper.attributes('data-timeline-card')).toBeDefined()
+    expect(dot(wrapper).attributes('data-timeline-dot')).toBeDefined()
+    expect(connector(wrapper).attributes('data-timeline-line')).toBeDefined()
+    expect(connector(wrapper).classes()).toContain('origin-top')
+    expect(wrapper.classes()).not.toContain('transition-[opacity,transform]')
+    expect(wrapper.attributes('style')).toBeUndefined()
   })
 
   it('anchors the connector to the dot bottom and the next item gap', () => {
@@ -65,12 +99,12 @@ describe('TimelineItem', () => {
     expect(dot(wrapper).classes()).not.toContain('border-pink-500')
     expect(connector(wrapper).classes()).toContain('bg-musgo-500')
     expect(connector(wrapper).classes()).not.toContain('from-pink-500')
-    expect(wrapper.attributes('style')).toContain('transition-delay: 0.35s')
   })
 
   it('omits the connector on the last item', () => {
     const { wrapper } = mountItem({}, { index: 2, totalItems: 3 })
     expect(connector(wrapper).exists()).toBe(false)
+    expect(wrapper.find('[data-timeline-line]').exists()).toBe(false)
     expect(wrapper.findAll('div').filter((node) => node.classes().includes('pb-10'))).toHaveLength(0)
   })
 
@@ -100,7 +134,7 @@ describe('TimelineItem', () => {
   it('renders the Portuguese period and tech label', () => {
     const { wrapper } = mountComponent(TimelineItem, {
       locale: 'pt-BR',
-      props: { item: makeItem(), index: 0, isVisible: true, totalItems: 1 },
+      props: { item: makeItem(), index: 0, totalItems: 1 },
     })
     expect(wrapper.get('[data-testid="experience-item-dosable-period"]').text()).toBe(
       'Fevereiro 2025 — Atual',
@@ -141,10 +175,40 @@ describe('TimelineItem', () => {
     expect(wrapper.find('[data-testid="experience-item-dosable-tech"]').exists()).toBe(false)
   })
 
-  it('renders hidden reveal classes when not visible', () => {
-    const { wrapper } = mountItem({}, { isVisible: false })
-    expect(wrapper.classes()).toContain('opacity-0')
-    expect(wrapper.classes()).toContain('translate-y-4')
+  it('animates the card wrapper on pointer enter and leave instead of CSS hover', async () => {
+    stubHoverMatchMedia()
+    const { wrapper } = mountItem()
+    const card = wrapper.getComponent(BaseCard)
+    const cardWrapper = card.element.parentElement as HTMLElement
+
+    expect(card.props('hoverable')).toBe(false)
+    expect(cardWrapper.classList.contains('rounded-2xl')).toBe(true)
+    for (const className of [
+      'motion-safe:hover:-translate-y-1',
+      'hover:shadow-lg',
+      'transition-[opacity,transform,box-shadow]',
+    ]) {
+      expect(card.classes()).not.toContain(className)
+      expect(cardWrapper.className).not.toContain(className)
+    }
+
+    await cardWrapper.dispatchEvent(new MouseEvent('mouseenter'))
+    expect(animate).toHaveBeenCalledTimes(1)
+    expect(animate).toHaveBeenLastCalledWith(cardWrapper, {
+      translateY: -4,
+      boxShadow: '0 16px 32px -16px rgba(0, 0, 0, 0.3)',
+      duration: 300,
+      ease: 'outCubic',
+    })
+
+    await cardWrapper.dispatchEvent(new MouseEvent('mouseleave'))
+    expect(animate).toHaveBeenCalledTimes(2)
+    expect(animate).toHaveBeenLastCalledWith(cardWrapper, {
+      translateY: 0,
+      boxShadow: '0 0px 0px 0px rgba(0, 0, 0, 0)',
+      duration: 300,
+      ease: 'outCubic',
+    })
   })
 
   it('has no a11y violations', async () => {
@@ -152,7 +216,7 @@ describe('TimelineItem', () => {
       components: { TimelineItem },
       props: { item: { type: Object, required: true } },
       template:
-        '<ol class="list-none"><TimelineItem :item="item" :index="0" :is-visible="true" :total-items="1" /></ol>',
+        '<ol class="list-none"><TimelineItem :item="item" :index="0" :total-items="1" /></ol>',
     })
     const { wrapper } = mountComponent(Host, { props: { item: makeItem() } })
     await expectNoA11yViolations(wrapper.element)

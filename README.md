@@ -16,6 +16,7 @@ sections, English and Brazilian Portuguese locales, and light and dark themes:
 - Vite for the dev server and production build
 - Tailwind CSS v4 for styling, with the design tokens in `src/assets/styles/base.css`
 - `vue-i18n` for the English and pt-BR copy
+- anime.js for the scroll-driven journey timeline and card hover animation
 - Vitest with `@vue/test-utils`, `axe-core` and Playwright for tests
 
 ## Project structure
@@ -37,7 +38,7 @@ src/data/projects.ts             # projects rendered by the Projects carousel
 src/i18n/en.json                 # English copy
 src/i18n/pt-BR.json              # Brazilian Portuguese copy
 src/assets/styles/base.css       # theme tokens, fonts, keyframes
-src/composables/                 # useTheme
+src/composables/                 # useTheme, useAnimeHover, useTimelineScrollAnimation
 src/directives/                  # clickOutside
 src/utils/                       # testId helpers
 public/SamanthaCostaCurriculum.pdf

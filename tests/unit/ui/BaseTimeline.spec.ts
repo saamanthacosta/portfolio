@@ -1,10 +1,41 @@
 import { describe, expect, it, vi } from 'vitest'
+import { createTimeline, onScroll } from 'animejs'
 import BaseTimeline from '@/components/ui/BaseTimeline.vue'
 import TimelineItem from '@/components/timeline/TimelineItem.vue'
 import { experience } from '@/data/experience'
 import { mountComponent } from '../helpers/mount'
-import { mockIntersectionObserver } from '../helpers/observer'
 import { expectNoA11yViolations } from '../helpers/a11y'
+
+const mocks = vi.hoisted(() => {
+  const timeline = {
+    add: vi.fn(),
+    seek: vi.fn(),
+    revert: vi.fn(),
+    duration: 1300,
+  }
+  timeline.add.mockReturnValue(timeline)
+  return { timeline, observer: { revert: vi.fn() } }
+})
+
+vi.mock('animejs', () => ({
+  animate: vi.fn(() => ({ cancel: vi.fn(), revert: vi.fn() })),
+  createTimeline: vi.fn(() => mocks.timeline),
+  onScroll: vi.fn(() => mocks.observer),
+  stagger: vi.fn((value: number, params?: Record<string, number>) => ({ value, params })),
+}))
+
+const stubReducedMotion = (): void => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }))
+}
 
 describe('BaseTimeline', () => {
   it('renders every experience record with translated copy', () => {
@@ -53,19 +84,33 @@ describe('BaseTimeline', () => {
     vi.resetModules()
   })
 
-  it('reveals the list only after intersecting', async () => {
-    const observer = mockIntersectionObserver()
+  it('drives the list with a scroll-linked timeline', () => {
+    const { wrapper } = mountComponent(BaseTimeline)
+    const list = wrapper.get('[data-testid="experience-list"]').element
+
+    expect(onScroll).toHaveBeenCalledWith({
+      target: list,
+      sync: true,
+      enter: 'end start',
+      leave: 'end end',
+    })
+    expect(createTimeline).toHaveBeenCalledTimes(1)
+
+    wrapper.unmount()
+
+    expect(mocks.timeline.revert).toHaveBeenCalledTimes(1)
+    expect(mocks.observer.revert).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves the list static when reduced motion is preferred', () => {
+    stubReducedMotion()
     const { wrapper } = mountComponent(BaseTimeline)
     const list = wrapper.get('[data-testid="experience-list"]')
 
-    expect(list.classes()).toContain('opacity-0')
-    expect(list.classes()).toContain('translate-y-8')
-
-    await observer.intersect()
-
-    expect(list.classes()).toContain('opacity-100')
-    expect(list.classes()).toContain('translate-y-0')
+    expect(createTimeline).not.toHaveBeenCalled()
+    expect(onScroll).not.toHaveBeenCalled()
     expect(list.classes()).not.toContain('opacity-0')
+    expect(wrapper.get('[data-testid="experience-item-dosable"]').attributes('style')).toBeUndefined()
   })
 
   it('has no a11y violations', async () => {

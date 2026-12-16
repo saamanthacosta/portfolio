@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from '../../i18n'
 import BaseSection from './BaseSection.vue'
 import TimelineItem from '../timeline/TimelineItem.vue'
 import type { LocalizedExperienceRecord } from '../../data/experience'
 import { experience } from '../../data/experience'
-import { revealClasses } from '../../utils/reveal'
+import { useTimelineScrollAnimation } from '../../composables/useTimelineScrollAnimation'
 
 defineOptions({ inheritAttrs: false })
 
@@ -21,6 +21,9 @@ const items = computed<LocalizedExperienceRecord[]>(() =>
 )
 
 const totalItems = computed<number>(() => experience.length)
+
+const list = ref<HTMLElement | null>(null)
+useTimelineScrollAnimation(list)
 </script>
 
 <template>
@@ -31,22 +34,19 @@ const totalItems = computed<number>(() => experience.length)
     :label="t('experience.label')"
     :title="t('experience.title')"
   >
-    <template #default="{ isVisible }">
-      <ol
-        data-testid="experience-list"
-        class="relative list-none space-y-6 transition-[opacity,transform] duration-500 ease-out"
-        :class="revealClasses(isVisible)"
-        :aria-label="t('experience.ariaLabel')"
-      >
-        <TimelineItem
-          v-for="(item, index) in items"
-          :key="item.id"
-          :item="item"
-          :index="index"
-          :is-visible="isVisible"
-          :total-items="totalItems"
-        />
-      </ol>
-    </template>
+    <ol
+      ref="list"
+      data-testid="experience-list"
+      class="relative list-none space-y-6"
+      :aria-label="t('experience.ariaLabel')"
+    >
+      <TimelineItem
+        v-for="(item, index) in items"
+        :key="item.id"
+        :item="item"
+        :index="index"
+        :total-items="totalItems"
+      />
+    </ol>
   </BaseSection>
 </template>

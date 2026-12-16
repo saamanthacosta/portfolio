@@ -14,8 +14,8 @@ const box = async (locator: Locator, label: string) => {
 const revealExperience = async (page: Page) => {
   await page.getByTestId('experience-section').scrollIntoViewIfNeeded()
   const last = experience[experience.length - 1]!
-  // Reveal transitions end on `opacity: 1`; waiting for it also settles the
-  // translated bounding boxes used by the geometry assertions below.
+  // Reduced-motion runs skip the scroll timeline, so the items are static and
+  // already at full opacity; waiting also settles their bounding boxes.
   await expect(page.getByTestId(`experience-item-${toKebabCase(last.id)}`)).toHaveCSS(
     'opacity',
     '1',
@@ -81,4 +81,36 @@ test('timeline segments connect each dot to the next without gaps', async ({ pag
   }
 
   await expect(page.getByTestId(`experience-item-${lastKey}-connector`)).toHaveCount(0)
+})
+
+test.describe('scroll-driven reveal', () => {
+  test.use({ reducedMotion: 'no-preference' })
+
+  test('scrubs connectors, dots and cards as the section scrolls', async ({ page }) => {
+    await page.goto('/')
+
+    const firstKey = toKebabCase(experience[0]!.id)
+    const lastKey = toKebabCase(experience[experience.length - 1]!.id)
+    const lastConnectorKey = toKebabCase(experience[experience.length - 2]!.id)
+    const firstConnector = page.getByTestId(`experience-item-${firstKey}-connector`)
+    const lastConnector = page.getByTestId(`experience-item-${lastConnectorKey}-connector`)
+    const lastDot = page.getByTestId(`experience-item-${lastKey}-dot`)
+    const lastCard = page.getByTestId(`experience-item-${lastKey}`)
+
+    // At the top of the page the timeline is parked at its start. The first
+    // dot is the current role's pulsing accent, so read a later dot instead.
+    await expect(firstConnector).toHaveCSS('transform', 'matrix(1, 0, 0, 0, 0, 0)')
+    await expect(lastDot).toHaveCSS('opacity', '0')
+    await expect(lastCard).toHaveCSS('opacity', '0')
+
+    // Scrolling the list through the viewport scrubs it to the end state.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+
+    await expect(firstConnector).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    await expect(lastConnector).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    await expect(lastDot).toHaveCSS('opacity', '1')
+    await expect(lastDot).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    await expect(lastCard).toHaveCSS('opacity', '1')
+    await expect(lastCard).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+  })
 })
