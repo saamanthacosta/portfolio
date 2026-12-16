@@ -515,7 +515,7 @@
     - `docs/testing.md` documents the three parallel jobs, their commands and timeouts, and artifact ownership (`coverage/` → `unit-tests`; `playwright-report/`, `test-results/` → `quality`), matching `.github/workflows/test.yml`.
     - `package.json` and `vitest.config.ts` are unchanged, and `npm run test:unit:coverage` passes locally and writes `coverage/`.
 
-- [ ] **22. Split CI Playwright into its own job and retire quality**
+- [x] **22. Split CI Playwright into its own job and retire quality**
   - Scope:
     - Edit `.github/workflows/test.yml`: add a `jobs.playwright` job after `unit-tests` (lines 40–64) with `name: Playwright`, `runs-on: ubuntu-latest`, `timeout-minutes: 15`, and no `needs:`. Its steps, in order: `actions/checkout@v4`; `actions/setup-node@v4` with `node-version: 22` and `cache: npm`; `- run: npm ci`; `- run: npx playwright install --with-deps chromium`; `- name: End-to-end tests` / `run: npm run test:e2e`; `- name: Upload Playwright report` (`if: always()`, `actions/upload-artifact@v4`, `name: playwright-report`, `path: playwright-report/`, `retention-days: 7`, `if-no-files-found: ignore`); and `- name: Upload Playwright test results` (same upload options with `name: test-results`, `path: test-results/`). Move these steps and upload blocks verbatim from the current `quality` job (lines 80–101).
     - Edit `.github/workflows/test.yml`: delete the entire `quality` job (lines 66–101) once its E2E step and Playwright uploads live in `playwright`; the resulting workflow has exactly three jobs — `lint` (lines 17–38), `unit-tests` (lines 40–64), and `playwright` — with no `needs:` between them, so they run in parallel.

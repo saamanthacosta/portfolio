@@ -63,8 +63,8 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  quality:
-    name: Quality gates
+  playwright:
+    name: Playwright
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

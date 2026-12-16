@@ -46,7 +46,7 @@ scripts/check-testids.mjs        # data-testid grammar and coverage checker
 scripts/check-tabindex.mjs       # no-tabindex guard
 docs/testing.md                  # test conventions and CI gate list
 index.html                       # document shell and metadata
-.github/workflows/test.yml       # CI quality gates
+.github/workflows/test.yml       # CI: lint, unit tests, Playwright
 ```
 
 ## Editing content
@@ -97,6 +97,6 @@ npm run test                  # typecheck → tabindex → testid coverage → u
 
 ## CI
 
-`.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch: typecheck, no tabindex, testid coverage, unit coverage, then the Playwright suite. Coverage and Playwright reports are uploaded as artifacts on every run. See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
+`.github/workflows/test.yml` runs the same gates on every push to `main`, every pull request, and manual dispatch as three parallel jobs: `lint` (typecheck, no tabindex, testid coverage), `unit-tests` (unit coverage, uploading the `coverage` artifact), and `playwright` (the E2E suite, uploading the `playwright-report` and `test-results` artifacts). See [docs/testing.md](docs/testing.md) for the test conventions and the full gate list.
 
 `.github/workflows/deploy.yml` builds the site with `BASE_PATH=/portfolio/` and deploys `dist/` to GitHub Pages on every push to `main` (or manual dispatch). The repository's Pages source must be set to **GitHub Actions**.

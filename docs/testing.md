@@ -181,7 +181,7 @@ npm run test                 # typecheck → tabindex → testid coverage → un
 
 E2E tests run against the built preview (`npm run build && npm run preview`) on `http://127.0.0.1:4173`.
 
-### CI: quality gates
+### CI: lint, unit tests, and Playwright
 
 `.github/workflows/test.yml` runs the gates on every push to `main`, every pull request, and manual dispatch. A newer run on the same ref cancels the older one.
 
@@ -189,10 +189,10 @@ Three jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 
 
 - `lint` (10-minute timeout) runs the static gates as separate steps in order, so the first failure fails the job: `npm run typecheck` → `npm run test:tabindex` → `npm run test:testids:coverage`. It does not install Playwright browsers and uploads no artifacts.
 - `unit-tests` (10-minute timeout) runs `npm run test:unit:coverage`. It does not install Playwright browsers and owns the `coverage` artifact upload.
-- `quality` (15-minute timeout) temporarily installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run test:e2e`, and owns the `playwright-report` and `test-results` artifact uploads.
+- `playwright` (15-minute timeout) installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run test:e2e`, and owns the `playwright-report` and `test-results` artifact uploads.
 
 There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
 
-`coverage/` (from `unit-tests`), `playwright-report/`, and `test-results/` (from `quality`) are uploaded as artifacts with `if: always()` and 7-day retention, so a failed or threshold-failing run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
+`coverage/` (from `unit-tests`), `playwright-report/`, and `test-results/` (from `playwright`) are uploaded as artifacts with `if: always()` and 7-day retention, so a failed or threshold-failing run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
 
 GitHub Actions sets `CI=true`, which turns on Playwright's `forbidOnly` (a stray `.only` fails the run) and `retries: 2`, and disables `reuseExistingServer` so the job always builds a fresh preview.
