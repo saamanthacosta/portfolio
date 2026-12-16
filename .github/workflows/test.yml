@@ -37,6 +37,32 @@ jobs:
       - name: Testid coverage
         run: npm run test:testids:coverage
 
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests with coverage
+        run: npm run test:unit:coverage
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
   quality:
     name: Quality gates
     runs-on: ubuntu-latest
@@ -53,20 +79,8 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - name: Unit tests with coverage
-        run: npm run test:unit:coverage
-
       - name: End-to-end tests
         run: npm run test:e2e
-
-      - name: Upload coverage
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage/
-          retention-days: 7
-          if-no-files-found: ignore
 
       - name: Upload Playwright report
         if: always()

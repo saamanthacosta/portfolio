@@ -84,7 +84,7 @@ Renders `language-option-en` and `language-option-pt-br` (never `language-option
 
 Parts that only render in some states keep their id on the conditional node, so the id is absent when the node is absent:
 
-- `experience-item-<id>-current` — only when the role has `isCurrent: true` (no role is current today).
+- `experience-item-<id>-current` — only when the role has `isCurrent: true` (`dosable` is current today).
 - `experience-item-<id>-description` — only when the role has a description (all five records today).
 - `experience-item-<id>-tech` — only when `tech.length > 0` (`dosable` has `tech: []`, so it is absent).
 - `nav-mobile`, `nav-mobile-link-<key>` — only while the mobile menu is open.
@@ -185,13 +185,14 @@ E2E tests run against the built preview (`npm run build && npm run preview`) on 
 
 `.github/workflows/test.yml` runs the gates on every push to `main`, every pull request, and manual dispatch. A newer run on the same ref cancels the older one.
 
-Two jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 22 and `npm ci`:
+Three jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 22 and `npm ci`:
 
 - `lint` (10-minute timeout) runs the static gates as separate steps in order, so the first failure fails the job: `npm run typecheck` → `npm run test:tabindex` → `npm run test:testids:coverage`. It does not install Playwright browsers and uploads no artifacts.
-- `quality` (15-minute timeout) temporarily runs `npm run test:unit:coverage` → `npm run test:e2e`, and still installs Chromium (`npx playwright install --with-deps chromium`) and owns all three artifact uploads.
+- `unit-tests` (10-minute timeout) runs `npm run test:unit:coverage`. It does not install Playwright browsers and owns the `coverage` artifact upload.
+- `quality` (15-minute timeout) temporarily installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run test:e2e`, and owns the `playwright-report` and `test-results` artifact uploads.
 
 There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
 
-`coverage/`, `playwright-report/`, and `test-results/` are uploaded as artifacts with `if: always()` and 7-day retention, so a failed run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
+`coverage/` (from `unit-tests`), `playwright-report/`, and `test-results/` (from `quality`) are uploaded as artifacts with `if: always()` and 7-day retention, so a failed or threshold-failing run still keeps its diagnostics. A run that produced no artifacts does not fail on the upload step.
 
 GitHub Actions sets `CI=true`, which turns on Playwright's `forbidOnly` (a stray `.only` fails the run) and `retries: 2`, and disables `reuseExistingServer` so the job always builds a fresh preview.
