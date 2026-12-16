@@ -94,6 +94,17 @@ describe('LanguageToggle', () => {
     expect(wrapper.find('[data-testid="language-menu"]').exists()).toBe(false)
   })
 
+  it('keeps the menu open on trigger Tab after keyboard open so Tab enters the first option', async () => {
+    const { wrapper } = mountComponent(LanguageToggle, { attachTo: document.body })
+    const trigger = triggerOf(wrapper)
+
+    await trigger.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.find('[data-testid="language-menu"]').exists()).toBe(true)
+
+    await trigger.trigger('keydown', { key: 'Tab' })
+    expect(wrapper.find('[data-testid="language-menu"]').exists()).toBe(true)
+  })
+
   it('navigates the menu with the keyboard', async () => {
     const { wrapper } = mountComponent(LanguageToggle, { attachTo: document.body })
     const trigger = triggerOf(wrapper)

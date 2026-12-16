@@ -148,6 +148,16 @@ describe('ThemeToggle', () => {
     expect(document.activeElement).toBe(toggle.element)
   })
 
+  it('closes when Tab is pressed on the trigger', async () => {
+    const { wrapper } = mountComponent(ThemeToggle, { attachTo: document.body })
+    const toggle = toggleOf(wrapper)
+    await toggle.trigger('click')
+    expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(true)
+
+    await toggle.trigger('keydown', { key: 'Tab' })
+    expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(false)
+  })
+
   it('leaves Tab to native traversal and closes on focusout', async () => {
     const { wrapper } = mountComponent(ThemeToggle, { attachTo: document.body })
     const toggle = toggleOf(wrapper)
