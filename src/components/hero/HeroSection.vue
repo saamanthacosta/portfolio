@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '../../i18n'
+import { useTypewriter } from '../../composables/useTypewriter'
+import { yearsOfExperience } from '../../utils/experience'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
@@ -98,6 +100,33 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
   if (config.right) pos.right = config.right
   return pos
 }
+
+const years = computed(() => yearsOfExperience())
+
+const introSegments = computed<{ text: string; highlight: boolean }[]>(() => [
+  { text: t('hero.intro.prefix'), highlight: false },
+  { text: t('hero.intro.role'), highlight: true },
+  { text: t('hero.intro.middle', { years: years.value }), highlight: false },
+  { text: t('hero.intro.impact'), highlight: true },
+  { text: t('hero.intro.suffix'), highlight: false },
+])
+
+const introText = computed(() => introSegments.value.map((segment) => segment.text).join(''))
+const { visibleLength, isComplete } = useTypewriter(introText)
+
+const displayedSegments = computed(() => {
+  let offset = 0
+  return introSegments.value.map((segment) => {
+    const start = offset
+    offset += segment.text.length
+    const visible = Math.min(Math.max(visibleLength.value - start, 0), segment.text.length)
+    return {
+      text: segment.text.slice(0, visible),
+      isHighlight: segment.highlight,
+      active: segment.highlight && isComplete.value,
+    }
+  })
+})
 </script>
 
 <template>
@@ -128,26 +157,27 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
         :rotation="leaf.rotation"
       />
     </div>
-    <div class="text-center z-10 max-w-5xl px-6 py-24 md:py-32 gap-2">
-      <span data-testid="hero-tag" class="inline-block bg-musgo-100 dark:bg-musgo-900 text-musgo-700 dark:text-musgo-300 px-4 py-2 rounded-full text-sm font-semibold">
-        {{ t('hero.tag') }}
-      </span>
-
+    <div class="relative text-center z-10 max-w-3xl px-6 pt-24 pb-44 md:pt-32 md:pb-52">
       <BaseTypography as="h1" align="center" data-testid="hero-title" class="mt-6 flex flex-col md:flex-row gap-2">
         <span class="block">{{ t('hero.name') }}</span>
         <span class="block text-pink-600 dark:text-pink-400">{{ t('hero.lastName') }}</span>
       </BaseTypography>
 
-      <BaseTypography as="large-body" align="center" variant="muted" data-testid="hero-role" class="mt-4 md:mt-2 font-medium">
-        {{ t('hero.role') }}
+      <BaseTypography as="large-body" align="center" variant="muted" data-testid="hero-intro" aria-hidden="true" class="mt-4 md:mt-2 font-medium min-h-[6rem] md:min-h-[3.5rem]">
+        <span
+          v-for="(segment, index) in displayedSegments"
+          :key="index"
+          :class="{ 'hero-highlight': segment.isHighlight, 'hero-highlight-visible': segment.active }"
+        >{{ segment.text }}</span>
       </BaseTypography>
+      <span class="sr-only" data-testid="hero-intro-full">{{ introText }}</span>
 
       <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location">
         {{ t('hero.location') }}
       </BaseTypography>
 
       <BaseButton
-       class="mt-8"
+        class="mt-8"
         element="a"
         href="#about"
         data-testid="hero-cta"
@@ -160,5 +190,17 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
         </BaseIcon>
       </BaseButton>
     </div>
+
+    <a
+      href="#projects"
+      data-testid="hero-scroll-cue"
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center rounded-full p-2 text-zinc-500 transition-colors hover:text-musgo-600 dark:text-zinc-400 dark:hover:text-musgo-300"
+    >
+      <span class="sr-only">{{ t('hero.scrollCue') }}</span>
+      <BaseIcon size="lg" decorative>
+        <rect x="7" y="2" width="10" height="18" rx="5" />
+        <path d="M12 6v2" class="animate-scroll-wheel" />
+      </BaseIcon>
+    </a>
   </section>
 </template>

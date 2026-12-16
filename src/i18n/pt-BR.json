@@ -7,12 +7,18 @@
     "contact": "Contato"
   },
   "hero": {
-    "tag": "Engenheira Full Stack",
     "name": "Samantha",
     "lastName": "Costa",
-    "role": "Criando experiências acessíveis e encantadoras",
+    "location": "Rio de Janeiro, Brasil",
     "cta": "Ver minha jornada",
-    "location": "Rio de Janeiro, Brasil"
+    "intro": {
+      "prefix": "Oi, eu sou a Samantha, uma ",
+      "role": "Engenheira Full Stack",
+      "middle": " com mais de {years} anos de experiência ",
+      "impact": "criando experiências acessíveis e encantadoras",
+      "suffix": "."
+    },
+    "scrollCue": "Role para ver mais"
   },
   "about": {
     "label": "Sobre",

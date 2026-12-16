@@ -191,6 +191,31 @@ for (const locale of locales) {
     await page.getByTestId('hero-cta').click()
     await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#about')
     await expectAnchorGeometry(page, 'about')
+
+    const cue = page.getByTestId('hero-scroll-cue')
+    await expect(cue).toHaveAttribute('href', '#projects')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await cue.click()
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#projects')
+
+    const cueY1 = await page.evaluate(
+      () => new Promise<number>((resolve) => requestAnimationFrame(() => resolve(window.scrollY))),
+    )
+    const cueY2 = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          let frames = 0
+          const tick = () => {
+            frames += 1
+            if (frames >= 5) resolve(window.scrollY)
+            else requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        }),
+    )
+    expect(cueY1).toBeGreaterThan(0)
+    expect(cueY2).toBe(cueY1)
+    await expectAnchorGeometry(page, 'projects')
   })
 
   test(`navigation links scroll smoothly and end at the aligned offset (${locale})`, async ({
@@ -226,5 +251,15 @@ for (const locale of locales) {
     ).toBeGreaterThan(1)
 
     await expectAnchorGeometry(page, 'experience')
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    const cue = page.getByTestId('hero-scroll-cue')
+    await expect(cue).toHaveAttribute('href', '#projects')
+    const cueSampling = sampleScrollUntilSettled(page)
+    await cue.click()
+    const cueSamples = await cueSampling
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#projects')
+    expect(new Set(cueSamples).size).toBeGreaterThan(1)
+    await expectAnchorGeometry(page, 'projects')
   })
 }

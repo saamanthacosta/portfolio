@@ -3,7 +3,7 @@
 The personal portfolio of Samantha Costa, a Full Stack Engineer. A single-page site with six
 sections, English and Brazilian Portuguese locales, and light and dark themes:
 
-- `hero` — name, role, location and primary call to action
+- `hero` — name, typed intro, location, primary call to action and scroll cue
 - `projects` — selected work carousel
 - `about` — summary, highlights, stats, languages, location and education
 - `experience` — career timeline
@@ -38,9 +38,9 @@ src/data/projects.ts             # projects rendered by the Projects carousel
 src/i18n/en.json                 # English copy
 src/i18n/pt-BR.json              # Brazilian Portuguese copy
 src/assets/styles/base.css       # theme tokens, fonts, keyframes
-src/composables/                 # useTheme, useAnimeHover, useTimelineScrollAnimation
+src/composables/                 # useTheme, useAnimeHover, useTimelineScrollAnimation, useTypewriter
 src/directives/                  # clickOutside
-src/utils/                       # testId helpers
+src/utils/                       # testId helpers and experience helpers
 public/SamanthaCostaCurriculum.pdf
 tests/unit/                      # Vitest component/unit tests
 tests/e2e/                       # Playwright end-to-end tests

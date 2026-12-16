@@ -3,8 +3,9 @@ import { computed } from 'vue'
 import { useI18n } from '../../i18n'
 import type en from '../../i18n/en.json'
 import type { MessageKey } from '../../i18n/messages'
-import { experience, skills } from '../../data/experience'
+import { skills } from '../../data/experience'
 import { revealClasses, revealDelay } from '../../utils/reveal'
+import { yearsOfExperience as countYearsOfExperience } from '../../utils/experience'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseIconBox from '../ui/BaseIconBox.vue'
@@ -57,16 +58,7 @@ const graduationCapIcon = [
 ]
 
 // Years since the earliest role start date, rounded down (e.g. Apr 2019 → 7 in late 2026).
-const yearsOfExperience = computed<number>(() => {
-  const earliestStart = [...experience].map((item) => item.startDate).sort()[0]!
-  const year = Number(earliestStart.slice(0, 4))
-  const month = Number(earliestStart.slice(5, 7))
-  const start = new Date(year, month - 1, 1)
-  const now = new Date()
-  const months =
-    (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth())
-  return Math.max(0, Math.floor(months / 12))
-})
+const yearsOfExperience = computed<number>(() => countYearsOfExperience())
 
 const stats = computed<Stat[]>(() => {
   const technologyCount = new Set(Object.values(skills).flat()).size

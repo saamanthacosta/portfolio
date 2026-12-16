@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test'
 import { experience, skills } from '../../src/data/experience'
 import { toKebabCase } from '../../src/utils/testId'
+import { yearsOfExperience } from '../../src/utils/experience'
 import en from '../../src/i18n/en.json' with { type: 'json' }
+
+const composeIntro = (messages: typeof en, years: number): string =>
+  messages.hero.intro.prefix +
+  messages.hero.intro.role +
+  messages.hero.intro.middle.replace('{years}', String(years)) +
+  messages.hero.intro.impact +
+  messages.hero.intro.suffix
 
 const sectionTestIds = [
   'hero-section',
@@ -83,12 +91,14 @@ test('page renders every section with valid metadata and no runtime errors', asy
 
   await expect(page.getByTestId('footer-root')).toBeVisible()
 
-  // Hero copy and CTA.
-  await expect(page.getByTestId('hero-tag')).toHaveText(en.hero.tag)
+  // Hero copy, typed intro, and CTA.
+  const intro = composeIntro(en, yearsOfExperience())
+  await expect(page.getByTestId('hero-intro')).toHaveText(intro)
+  await expect(page.getByTestId('hero-intro-full')).toHaveText(intro)
   await expect(page.getByTestId('hero-title')).toBeVisible()
-  await expect(page.getByTestId('hero-role')).toBeVisible()
   await expect(page.getByTestId('hero-location')).toBeVisible()
   await expect(page.getByTestId('hero-cta')).toBeVisible()
+  await expect(page.getByTestId('hero-scroll-cue')).toBeVisible()
 
   // About intro, highlights, stats, and education.
   await expect(page.getByTestId('about-description')).toBeVisible()
@@ -227,4 +237,30 @@ test('decorative animations only run when motion is allowed', async ({ page }) =
       ),
     )
     .toBe(true)
+})
+
+test.describe('hero typing with motion allowed', () => {
+  test.use({ reducedMotion: 'no-preference' })
+
+  test('types the intro before revealing the highlights', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const intro = page.getByTestId('hero-intro')
+    const fullIntro = composeIntro(en, yearsOfExperience())
+    const initial = (await intro.textContent()) ?? ''
+
+    expect(fullIntro.startsWith(initial)).toBe(true)
+    expect(initial.length).toBeLessThan(fullIntro.length)
+
+    const highlights = intro.locator('.hero-highlight')
+    await expect(highlights).toHaveCount(2)
+    await expect(highlights.nth(0)).not.toHaveClass(/hero-highlight-visible/)
+    await expect(highlights.nth(1)).not.toHaveClass(/hero-highlight-visible/)
+
+    await expect
+      .poll(async () => (await intro.textContent()) ?? '', { timeout: 10_000 })
+      .toBe(fullIntro)
+    await expect(highlights.nth(0)).toHaveClass(/hero-highlight-visible/)
+    await expect(highlights.nth(1)).toHaveClass(/hero-highlight-visible/)
+    await expect(page.getByTestId('hero-intro-full')).toHaveText(fullIntro)
+  })
 })

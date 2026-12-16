@@ -28,7 +28,7 @@ Shared primitives (`BaseSection`, `BaseCarousel`) receive a `test-id="<scope>"` 
 
 `section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`, `carousel`, `slide`, `prev`, `next`, `autoplay`, `dot`, `tech`, `live`, `repo`.
 
-The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
+The hero owns `hero-intro` (the animated sentence), `hero-intro-full` (the full sentence for screen readers) and `hero-scroll-cue` (the anchor to `#projects`). The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
 
 ### Key
 
@@ -58,7 +58,7 @@ The compound `education` element also carries the degree keys (`about-education-
 ```html
 <a href="#main-content" data-testid="app-skip-link">…</a>
 <main id="main-content" data-testid="app-main">…</main>
-<span data-testid="hero-tag">…</span>
+<span data-testid="hero-intro">…</span>
 ```
 
 ### Dynamic (template literal required)

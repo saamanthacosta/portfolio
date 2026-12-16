@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { nextTick, type WritableComputedRef } from 'vue'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HeroSection from '@/components/hero/HeroSection.vue'
 import PetalLeaf from '@/components/hero/PetalLeaf.vue'
 import RotatingFlower from '@/components/hero/RotatingFlower.vue'
@@ -16,16 +17,51 @@ const setWidth = (width: number): void => {
 const containerStyle = (component: { element: Element }): CSSStyleDeclaration =>
   (component.element.parentElement as HTMLElement).style
 
+const stubReducedMotion = (reducedMotion: boolean): void => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(prefers-reduced-motion: reduce)' && reducedMotion,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }))
+}
+
+const englishIntro =
+  "Hi, I'm Samantha, a Full Stack Engineer with over 7 years of experience crafting accessible, delightful experiences."
+const portugueseIntro =
+  'Oi, eu sou a Samantha, uma Engenheira Full Stack com mais de 7 anos de experiência criando experiências acessíveis e encantadoras.'
+
+type Wrapper = ReturnType<typeof mountComponent>['wrapper']
+
 describe('HeroSection', () => {
   const originalWidth = window.innerWidth
+  const tracked: Wrapper[] = []
+
+  const mountHero = (options?: { locale?: 'en' | 'pt-BR' }) => {
+    const result = mountComponent(HeroSection, options)
+    tracked.push(result.wrapper)
+    return result
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 14))
+  })
 
   afterEach(() => {
+    tracked.splice(0).forEach((wrapper) => wrapper.unmount())
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
     setWidth(originalWidth)
   })
 
   it('renders the mobile layout below 768px', async () => {
     setWidth(375)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     await wrapper.vm.$nextTick()
 
     const flowers = wrapper.findAllComponents(RotatingFlower)
@@ -60,7 +96,7 @@ describe('HeroSection', () => {
 
   it('renders the tablet layout between 768 and 1023px', async () => {
     setWidth(800)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     await wrapper.vm.$nextTick()
 
     const flowers = wrapper.findAllComponents(RotatingFlower)
@@ -77,7 +113,7 @@ describe('HeroSection', () => {
 
   it('renders the desktop layout at 1024px and above', async () => {
     setWidth(1440)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     await wrapper.vm.$nextTick()
 
     const flowers = wrapper.findAllComponents(RotatingFlower)
@@ -94,7 +130,7 @@ describe('HeroSection', () => {
 
   it('recomputes the layout on resize', async () => {
     setWidth(375)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     await wrapper.vm.$nextTick()
     expect(wrapper.findAllComponents(PetalLeaf)).toHaveLength(2)
 
@@ -108,7 +144,7 @@ describe('HeroSection', () => {
 
   it('positions every decoration with the configured edges', () => {
     setWidth(1440)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     const edges = new Set<string>()
 
     const collect = (component: { element: Element }): void => {
@@ -125,15 +161,61 @@ describe('HeroSection', () => {
     expect([...edges].sort()).toEqual(['bottom', 'left', 'right', 'top'])
   })
 
-  it('renders the translated hero content and CTA', () => {
-    const { wrapper } = mountComponent(HeroSection)
-    expect(wrapper.get('[data-testid="hero-tag"]').text()).toBe('Full Stack Engineer')
+  it('renders the translated hero content, typed intro, and scroll cue', async () => {
+    const { wrapper } = mountHero()
+    expect(wrapper.findAll('[data-testid]').map((element) => element.attributes('data-testid'))).toEqual([
+      'hero-section',
+      'hero-title',
+      'hero-intro',
+      'hero-intro-full',
+      'hero-location',
+      'hero-cta',
+      'hero-scroll-cue',
+    ])
     expect(wrapper.get('[data-testid="hero-title"]').text()).toContain('Samantha')
-    expect(wrapper.get('[data-testid="hero-role"]').text()).toBe(
-      'Crafting accessible, delightful experiences',
-    )
     expect(wrapper.get('[data-testid="hero-location"]').text()).toBe('Rio de Janeiro, Brazil')
-    for (const id of ['hero-title', 'hero-role', 'hero-location']) {
+
+    const intro = wrapper.get('[data-testid="hero-intro"]')
+    expect(intro.element.tagName).toBe('P')
+    expect(intro.attributes('aria-hidden')).toBe('true')
+    expect(intro.classes()).toContain('text-center')
+
+    const full = wrapper.get('[data-testid="hero-intro-full"]')
+    expect(full.element.tagName).toBe('SPAN')
+    expect(full.classes()).toContain('sr-only')
+    expect(full.text()).toBe(englishIntro)
+
+    const initial = intro.text()
+    expect(initial.length).toBeLessThan(englishIntro.length)
+    expect(englishIntro.startsWith(initial)).toBe(true)
+
+    const highlights = intro.findAll('.hero-highlight')
+    expect(highlights).toHaveLength(2)
+    for (const highlight of highlights) {
+      expect(highlight.classes()).toContain('hero-highlight')
+      expect(highlight.classes()).not.toContain('hero-highlight-visible')
+    }
+
+    vi.advanceTimersByTime(30 * 10)
+    await nextTick()
+    const partial = intro.text()
+    expect(partial).toBe(englishIntro.slice(0, 10))
+    expect(englishIntro.startsWith(partial)).toBe(true)
+    expect(partial.length).toBeLessThan(englishIntro.length)
+    for (const highlight of highlights) {
+      expect(highlight.classes()).not.toContain('hero-highlight-visible')
+    }
+
+    vi.advanceTimersByTime(30 * (englishIntro.length - 10))
+    await nextTick()
+    expect(intro.text()).toBe(englishIntro)
+    for (const highlight of highlights) {
+      expect(highlight.classes()).toContain('hero-highlight')
+      expect(highlight.classes()).toContain('hero-highlight-visible')
+    }
+    expect(full.text()).toBe(englishIntro)
+
+    for (const id of ['hero-title', 'hero-intro', 'hero-location']) {
       expect(wrapper.get(`[data-testid="${id}"]`).classes()).toContain('text-center')
     }
 
@@ -141,18 +223,88 @@ describe('HeroSection', () => {
     expect(cta.element.tagName).toBe('A')
     expect(cta.attributes('href')).toBe('#about')
     expect(cta.text()).toBe('View my journey')
+
+    const cue = wrapper.get('[data-testid="hero-scroll-cue"]')
+    expect(cue.element.tagName).toBe('A')
+    expect(cue.attributes('href')).toBe('#projects')
+    expect(cue.get('.sr-only').text()).toBe('Scroll to see more')
+    expect(cue.classes()).toEqual(
+      expect.arrayContaining(['absolute', 'bottom-8', 'left-1/2', '-translate-x-1/2', 'z-10']),
+    )
+
+    const icon = cue.get('svg')
+    expect(icon.attributes('aria-hidden')).toBe('true')
+    const rect = icon.get('rect')
+    expect(rect.attributes()).toMatchObject({
+      x: '7',
+      y: '2',
+      width: '10',
+      height: '18',
+      rx: '5',
+    })
+    const wheel = icon.get('path.animate-scroll-wheel')
+    expect(wheel.attributes('d')).toBe('M12 6v2')
   })
 
-  it('renders the Portuguese content', () => {
-    const { wrapper } = mountComponent(HeroSection, { locale: 'pt-BR' })
-    expect(wrapper.get('[data-testid="hero-tag"]').text()).toBe('Engenheira Full Stack')
+  it('renders the Portuguese content', async () => {
+    const { wrapper } = mountHero({ locale: 'pt-BR' })
+    const intro = wrapper.get('[data-testid="hero-intro"]')
+    expect(wrapper.get('[data-testid="hero-intro-full"]').text()).toBe(portugueseIntro)
+
+    vi.advanceTimersByTime(30 * portugueseIntro.length)
+    await nextTick()
+
+    expect(intro.text()).toBe(portugueseIntro)
+    const highlights = intro.findAll('.hero-highlight')
+    expect(highlights).toHaveLength(2)
+    for (const highlight of highlights) {
+      expect(highlight.classes()).toContain('hero-highlight-visible')
+    }
     expect(wrapper.get('[data-testid="hero-location"]').text()).toBe('Rio de Janeiro, Brasil')
     expect(wrapper.get('[data-testid="hero-cta"]').text()).toBe('Ver minha jornada')
+    expect(wrapper.get('[data-testid="hero-scroll-cue"]').get('.sr-only').text()).toBe(
+      'Role para ver mais',
+    )
+  })
+
+  it('restarts the typing when the locale changes', async () => {
+    const { wrapper, i18n } = mountHero()
+
+    vi.advanceTimersByTime(30 * 5)
+    await nextTick()
+    expect(wrapper.get('[data-testid="hero-intro"]').text()).toBe(englishIntro.slice(0, 5))
+
+    ;(i18n.global.locale as WritableComputedRef<string>).value = 'pt-BR'
+    await nextTick()
+
+    const intro = wrapper.get('[data-testid="hero-intro"]')
+    expect(intro.text()).toBe('')
+    expect(wrapper.get('[data-testid="hero-intro-full"]').text()).toBe(portugueseIntro)
+
+    vi.advanceTimersByTime(30 * portugueseIntro.length)
+    await nextTick()
+    expect(intro.text()).toBe(portugueseIntro)
+  })
+
+  it('renders the intro complete and highlighted under reduced motion', async () => {
+    stubReducedMotion(true)
+    const { wrapper } = mountHero()
+    await nextTick()
+
+    const intro = wrapper.get('[data-testid="hero-intro"]')
+    expect(intro.text()).toBe(englishIntro)
+    const highlights = intro.findAll('.hero-highlight')
+    expect(highlights).toHaveLength(2)
+    for (const highlight of highlights) {
+      expect(highlight.classes()).toContain('hero-highlight-visible')
+    }
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it('has no a11y violations', async () => {
+    vi.useRealTimers()
     setWidth(1440)
-    const { wrapper } = mountComponent(HeroSection)
+    const { wrapper } = mountHero()
     await expectNoA11yViolations(wrapper.element)
   })
 })

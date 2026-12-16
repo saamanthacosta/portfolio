@@ -7,12 +7,18 @@
     "contact": "Contact"
   },
   "hero": {
-    "tag": "Full Stack Engineer",
     "name": "Samantha",
     "lastName": "Costa",
-    "role": "Crafting accessible, delightful experiences",
+    "location": "Rio de Janeiro, Brazil",
     "cta": "View my journey",
-    "location": "Rio de Janeiro, Brazil"
+    "intro": {
+      "prefix": "Hi, I'm Samantha, a ",
+      "role": "Full Stack Engineer",
+      "middle": " with over {years} years of experience ",
+      "impact": "crafting accessible, delightful experiences",
+      "suffix": "."
+    },
+    "scrollCue": "Scroll to see more"
   },
   "about": {
     "label": "About",
