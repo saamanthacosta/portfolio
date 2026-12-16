@@ -50,7 +50,7 @@ const sectionClass =
     ref="root"
     :id="id"
     :data-testid="testId ? `${testId}-section` : undefined"
-    class="py-24 md:py-32"
+    class="section-anchor py-24 md:py-32"
     :class="sectionClass"
   >
     <div class="max-w-5xl mx-auto px-6">

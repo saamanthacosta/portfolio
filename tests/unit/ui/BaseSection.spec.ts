@@ -89,6 +89,14 @@ describe('BaseSection', () => {
     expect(section.classes()).toContain('bg-zinc-50')
   })
 
+  it('marks the section as an anchor target with a navbar-relative offset', () => {
+    const { wrapper } = mountComponent(BaseSection, { props: { id: 'about' } })
+    const section = wrapper.get('section')
+    expect(section.classes()).toContain('section-anchor')
+    expect(section.classes()).toContain('py-24')
+    expect(section.classes()).toContain('md:py-32')
+  })
+
   it('reveals the header when the section intersects', async () => {
     const { wrapper } = mountComponent(BaseSection, {
       props: { title: 'Title' },

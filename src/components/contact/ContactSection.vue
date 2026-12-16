@@ -60,7 +60,7 @@ const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
     :title="t('contact.title')"
   >
     <template #default="{ isVisible }">
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-4 pb-22 md:pb-26">
         <BaseCard
           v-for="(link, index) in socialLinks"
           :key="link.key"

@@ -46,6 +46,22 @@ html.dark {
   color-scheme: dark;
 }
 
+/*
+ * In-page anchor offset for sections: the fixed navbar is 4.75rem tall
+ * (py-4 + min-h-11) and html scroll-padding-top is 5rem, while sections carry
+ * their own py-24 / md:py-32 top padding. A negative scroll-margin cancels
+ * most of that padding so the section label lands ~36px below the navbar.
+ */
+.section-anchor {
+  scroll-margin-top: -4rem;
+}
+
+@media (min-width: 768px) {
+  .section-anchor {
+    scroll-margin-top: -6rem;
+  }
+}
+
 body {
   font-family: var(--font-body);
   color: #52525b;
