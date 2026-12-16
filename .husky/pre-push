@@ -1,0 +1,10 @@
+# Husky pre-push: every gate the CI runs, fail-fast.
+# Bypass only in an emergency with: git push --no-verify
+
+npm run lint || { echo "husky: lint failed — fix before pushing (git push --no-verify skips hooks only in emergencies)"; exit 1; }
+
+npm run typecheck || { echo "husky: typecheck failed — fix before pushing (git push --no-verify skips hooks only in emergencies)"; exit 1; }
+
+npm run test:unit:coverage || { echo "husky: test:unit:coverage failed — fix before pushing (git push --no-verify skips hooks only in emergencies)"; exit 1; }
+
+npm run test:e2e || { echo "husky: test:e2e failed — if Chromium is missing run 'npx playwright install chromium' and retry (git push --no-verify skips hooks only in emergencies)"; exit 1; }

@@ -187,6 +187,7 @@ Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserv
 ## Running the suites
 
 ```sh
+npm run lint                 # static gates: no tabindex + testid coverage
 npm run test:unit            # Vitest component/unit tests
 npm run test:unit:coverage   # Vitest with V8 coverage (100% per-file thresholds)
 npm run test:tabindex        # no tabindex in src/**/*.vue or index.html
@@ -198,6 +199,19 @@ npm run test                 # typecheck → tabindex → testid coverage → un
 ```
 
 E2E tests run against the built preview (`npm run build && npm run preview`) on `http://127.0.0.1:4173`.
+
+### Git hooks
+
+Husky installs two hooks through the `prepare` script (`npm install` / `npm ci` runs it), with
+`core.hooksPath` pointing at `.husky/_`. The hooks themselves are committed:
+
+- `.husky/pre-commit` — `npm run lint` → `npm run typecheck` → `npm run test:unit:coverage`.
+- `.husky/pre-push` — the same three gates, then `npm run test:e2e`.
+
+Both run fail-fast and print the name of the failing gate. The Playwright gate needs the browser
+binary once per machine (`npx playwright install chromium`); if it is missing, the hook prints that
+hint instead of only a stack trace. `git commit --no-verify` and `git push --no-verify` bypass the
+hooks and are emergency-only: CI runs the same gates on every push and pull request.
 
 ### CI: lint, unit tests, and Playwright
 

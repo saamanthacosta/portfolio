@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "vue-tsc --noEmit",
+    "lint": "npm run test:tabindex && npm run test:testids:coverage",
+    "prepare": "husky",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:unit": "vitest run",
@@ -32,6 +34,7 @@
     "@vue/test-utils": "^2.6.0",
     "autoprefixer": "^10.5.2",
     "axe-core": "^4.14.1",
+    "husky": "^9.1.7",
     "jsdom": "^31.1.0",
     "postcss": "^8.5.16",
     "tailwindcss": "^4.3.2",

@@ -71,12 +71,17 @@ index.html                       # document shell and metadata
 Requires Node 22 or newer (the same version CI pins).
 
 ```sh
-npm install        # install dependencies
+npm install        # install dependencies and the Husky Git hooks (via prepare)
 npm run dev        # Vite dev server
 npm run typecheck  # vue-tsc --noEmit
 npm run build      # typecheck + production build into dist/
 npm run preview    # serve the production build
 ```
+
+`npm install` runs the `prepare` script, which installs Husky and points `core.hooksPath` at
+`.husky/_`. The committed `.husky/pre-commit` and `.husky/pre-push` hooks are then active for this
+clone; a fresh `npm ci` installs them too. Hook scripts live in the repo and are the only Husky files
+tracked — `.husky/_/` is generated and ignores itself.
 
 ## Testing
 
@@ -89,6 +94,7 @@ npx playwright install chromium
 Run the suites:
 
 ```sh
+npm run lint                  # static gates: no tabindex + testid coverage
 npm run test:unit             # Vitest component/unit tests
 npm run test:unit:coverage    # Vitest with V8 coverage (100% per-file thresholds)
 npm run test:tabindex         # no tabindex in src/**/*.vue or index.html
@@ -98,6 +104,19 @@ npm run test:e2e              # Playwright against the production preview build
 npm run test:e2e:ui           # Playwright interactive mode
 npm run test                  # typecheck → tabindex → testid coverage → unit coverage → e2e
 ```
+
+### Git hooks
+
+The Husky hooks run the same gates before code leaves your machine:
+
+- **On commit** (`.husky/pre-commit`): `npm run lint`, then `npm run typecheck`, then
+  `npm run test:unit:coverage`.
+- **On push** (`.husky/pre-push`): the same three gates plus `npm run test:e2e`.
+
+Both hooks stop at the first failing gate and name it. Playwright needs its browser binary once per
+machine (`npx playwright install chromium`); if it is missing the pre-push hook prints that hint.
+`git commit --no-verify` and `git push --no-verify` skip the hooks and are meant for emergencies only
+— CI runs the same gates regardless.
 
 ## CI
 

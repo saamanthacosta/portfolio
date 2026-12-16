@@ -1,0 +1,8 @@
+# Husky pre-commit: static gates and unit coverage, fail-fast.
+# Bypass only in an emergency with: git commit --no-verify
+
+npm run lint || { echo "husky: lint failed — fix before committing (git commit --no-verify skips hooks only in emergencies)"; exit 1; }
+
+npm run typecheck || { echo "husky: typecheck failed — fix before committing (git commit --no-verify skips hooks only in emergencies)"; exit 1; }
+
+npm run test:unit:coverage || { echo "husky: test:unit:coverage failed — fix before committing (git commit --no-verify skips hooks only in emergencies)"; exit 1; }
