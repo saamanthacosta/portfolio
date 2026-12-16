@@ -41,12 +41,16 @@ describe('AppNav', () => {
     expect(nav.findAll('a')).toHaveLength(5)
 
     const expected = [
+      ['projects', 'Projects', '#projects'],
       ['about', 'About', '#about'],
       ['experience', 'Experience', '#experience'],
       ['skills', 'Skills', '#skills'],
-      ['projects', 'Projects', '#projects'],
       ['contact', 'Contact', '#contact'],
     ] as const
+
+    expect(nav.findAll('a').map((link) => link.attributes('data-testid'))).toEqual(
+      expected.map(([key]) => `nav-link-${key}`),
+    )
 
     expected.forEach(([key, label, href]) => {
       const link = nav.get(`[data-testid="nav-link-${key}"]`)
@@ -79,6 +83,13 @@ describe('AppNav', () => {
     const menu = wrapper.get('[data-testid="nav-mobile"]')
     expect(menu.attributes('aria-label')).toBe('Mobile navigation')
     expect(menu.findAll('a')).toHaveLength(5)
+    expect(menu.findAll('a').map((link) => link.attributes('href'))).toEqual([
+      '#projects',
+      '#about',
+      '#experience',
+      '#skills',
+      '#contact',
+    ])
     expect(wrapper.get('[data-testid="nav-mobile-link-about"]').text()).toBe('About')
 
     await toggle.trigger('click')

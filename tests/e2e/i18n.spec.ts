@@ -10,6 +10,14 @@ const copyTargets = (page: Page) =>
     [page.getByTestId('experience-title'), 'experience.title'],
     [page.getByTestId('skills-title'), 'skills.title'],
     [page.getByTestId('projects-title'), 'projects.title'],
+    [page.getByTestId('projects-subtitle'), 'projects.description'],
+    [page.getByTestId('projects-item-roadmap-name'), 'projects.items.roadmap.name'],
+    [
+      page.getByTestId('projects-item-roadmap-description'),
+      'projects.items.roadmap.description',
+    ],
+    [page.getByTestId('projects-item-roadmap-live'), 'projects.viewLive'],
+    [page.getByTestId('projects-item-roadmap-repo'), 'projects.viewCode'],
     [page.getByTestId('contact-title'), 'contact.title'],
     [page.getByTestId('footer-copyright'), 'footer.copyright'],
   ] as const

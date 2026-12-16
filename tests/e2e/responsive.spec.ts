@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { experience, skills } from '../../src/data/experience'
+import { projects } from '../../src/data/projects'
 import { toKebabCase } from '../../src/utils/testId'
 
 const expectNoClipping = async (
@@ -66,6 +67,14 @@ const checkLayout = async (page: Page, width: number): Promise<void> => {
     await item.scrollIntoViewIfNeeded()
     await expect(item).toBeVisible()
     await expectNoClipping(item, width, `experience-item-${key}`)
+  }
+
+  for (const project of projects) {
+    const key = toKebabCase(project.id)
+    const item = page.getByTestId(`projects-item-${key}`)
+    await item.scrollIntoViewIfNeeded()
+    await expect(item).toBeVisible()
+    await expectNoClipping(item, width, `projects-item-${key}`)
   }
 }
 

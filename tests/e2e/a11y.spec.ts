@@ -41,6 +41,9 @@ for (const combination of combinations) {
     await page.getByTestId('hero-section').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('hero-title')).toBeVisible()
 
+    await page.getByTestId('projects-section').scrollIntoViewIfNeeded()
+    await expect(page.getByTestId('projects-item-roadmap')).toHaveCSS('opacity', '1')
+
     await page.getByTestId('about-section').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('about-stat-location')).toHaveCSS('opacity', '1')
 
@@ -49,9 +52,6 @@ for (const combination of combinations) {
 
     await page.getByTestId('skills-section').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('skills-category-frontend')).toHaveCSS('opacity', '1')
-
-    await page.getByTestId('projects-section').scrollIntoViewIfNeeded()
-    await expect(page.getByTestId('projects-empty-state')).toHaveCSS('opacity', '1')
 
     await page.getByTestId('contact-section').scrollIntoViewIfNeeded()
     await expect(page.getByTestId('contact-download-cv')).toHaveCSS('opacity', '1')

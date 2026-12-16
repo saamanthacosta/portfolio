@@ -5,10 +5,10 @@ import en from '../../src/i18n/en.json' with { type: 'json' }
 
 const sectionTestIds = [
   'hero-section',
+  'projects-section',
   'about-section',
   'experience-section',
   'skills-section',
-  'projects-section',
   'contact-section',
 ] as const
 
@@ -60,6 +60,10 @@ test('page renders every section with valid metadata and no runtime errors', asy
   expect(footerPlacement).toEqual({ sibling: 'footer-root', insideMain: false })
 
   const headers = [
+    page.getByTestId('projects-section'),
+    page.getByTestId('projects-label'),
+    page.getByTestId('projects-title'),
+    page.getByTestId('projects-subtitle'),
     page.getByTestId('about-section'),
     page.getByTestId('about-label'),
     page.getByTestId('about-title'),
@@ -69,10 +73,6 @@ test('page renders every section with valid metadata and no runtime errors', asy
     page.getByTestId('skills-section'),
     page.getByTestId('skills-label'),
     page.getByTestId('skills-title'),
-    page.getByTestId('projects-section'),
-    page.getByTestId('projects-label'),
-    page.getByTestId('projects-title'),
-    page.getByTestId('projects-subtitle'),
     page.getByTestId('contact-section'),
     page.getByTestId('contact-label'),
     page.getByTestId('contact-title'),
@@ -139,7 +139,48 @@ test('page renders every section with valid metadata and no runtime errors', asy
     }
   }
 
-  await expect(page.getByTestId('projects-empty-state')).toBeVisible()
+  // Projects: carousel region with the single roadmap slide and its actions.
+  await expect(page.getByTestId('projects-carousel')).toBeVisible()
+  await expect(page.getByTestId('projects-carousel-slide-roadmap')).toBeVisible()
+  await expect(page.getByTestId('projects-item-roadmap')).toBeVisible()
+  await expect(page.getByTestId('projects-item-roadmap-name')).toHaveText(
+    en.projects.items.roadmap.name,
+  )
+  await expect(page.getByTestId('projects-item-roadmap-description')).toHaveText(
+    en.projects.items.roadmap.description,
+  )
+  await expect(page.getByTestId('projects-item-roadmap-tech')).toBeVisible()
+
+  const live = page.getByTestId('projects-item-roadmap-live')
+  await expect(live).toHaveAttribute('href', 'https://saamanthacosta.github.io/roadmap/')
+  await expect(live).toHaveAttribute('target', '_blank')
+  await expect(live).toHaveAttribute('rel', 'noopener noreferrer')
+  await expect(live).toHaveText(en.projects.viewLive)
+
+  const repo = page.getByTestId('projects-item-roadmap-repo')
+  await expect(repo).toHaveAttribute('href', 'https://github.com/saamanthacosta/roadmap')
+  await expect(repo).toHaveAttribute('target', '_blank')
+  await expect(repo).toHaveAttribute('rel', 'noopener noreferrer')
+  await expect(repo).toHaveText(en.projects.viewCode)
+
+  // Single project: fallback and carousel controls are not rendered.
+  await expect(page.getByTestId('projects-empty-state')).toHaveCount(0)
+  await expect(page.getByTestId('projects-carousel-prev')).toHaveCount(0)
+  await expect(page.getByTestId('projects-carousel-next')).toHaveCount(0)
+  await expect(page.getByTestId('projects-carousel-autoplay')).toHaveCount(0)
+  await expect(page.getByTestId('projects-carousel-dot-roadmap')).toHaveCount(0)
+
+  // The demo video is deferred until the visitor scrolls away from the hero.
+  const projectCard = page.getByTestId('projects-item-roadmap')
+  await expect(projectCard.locator('video')).toHaveCount(0)
+  await page.getByTestId('hero-section').evaluate((element) => {
+    window.scrollTo(0, element.getBoundingClientRect().height)
+  })
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0)
+  await expect(projectCard.locator('video')).toHaveCount(1)
+  await expect(projectCard.locator('video')).toHaveAttribute('src', /roadmap_use_example/)
 
   // No horizontal scrollbar.
   expect(

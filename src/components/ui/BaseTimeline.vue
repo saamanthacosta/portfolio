@@ -26,7 +26,7 @@ const totalItems = computed<number>(() => experience.length)
   <BaseSection
     id="experience"
     test-id="experience"
-    bg="default"
+    bg="raised"
     :label="t('experience.label')"
     :title="t('experience.title')"
   >

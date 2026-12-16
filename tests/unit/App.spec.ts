@@ -48,10 +48,10 @@ describe('App', () => {
     const { wrapper } = mountComponent(App)
     expect(sectionIds(wrapper)).toEqual([
       'hero',
+      'projects',
       'about',
       'experience',
       'skills',
-      'projects',
       'contact',
     ])
   })

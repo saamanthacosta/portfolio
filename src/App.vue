@@ -5,10 +5,10 @@ import { getLocale } from './i18n'
 
 import AppNav from './components/navigation/AppNav.vue'
 import HeroSection from './components/hero/HeroSection.vue'
+import ProjectsSection from './components/projects/ProjectsSection.vue'
 import AboutSection from './components/about/AboutSection.vue'
 import BaseTimeline from './components/ui/BaseTimeline.vue'
 import SkillsSection from './components/skills/SkillsSection.vue'
-import ProjectsSection from './components/projects/ProjectsSection.vue'
 import ContactSection from './components/contact/ContactSection.vue'
 import BaseTypography from './components/ui/BaseTypography.vue'
 
@@ -33,10 +33,10 @@ onMounted(() => {
 
     <main id="main-content" data-testid="app-main">
       <HeroSection />
+      <ProjectsSection />
       <AboutSection />
       <BaseTimeline />
       <SkillsSection />
-      <ProjectsSection />
       <ContactSection />
     </main>
 

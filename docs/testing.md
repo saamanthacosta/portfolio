@@ -18,15 +18,15 @@ Every test id follows:
 
 `scope` is the section id or the owning component/feature:
 
-`app`, `nav`, `hero`, `about`, `experience`, `skills`, `projects`, `contact`, `footer`, `theme`, `language`.
+`app`, `nav`, `hero`, `about`, `experience`, `skills`, `projects`, `carousel`, `contact`, `footer`, `theme`, `language`.
 
-Shared primitives (`BaseSection`) receive a `test-id="<scope>"` prop and derive `-section` / `-label` / `-title` / `-subtitle` from it, so the rendered ids always use the section's scope rather than the primitive's.
+Shared primitives (`BaseSection`, `BaseCarousel`) receive a `test-id="<scope>"` prop and derive their ids from it: `BaseSection` emits `-section` / `-label` / `-title` / `-subtitle`, and `BaseCarousel` emits `-carousel` / `-carousel-prev` / `-carousel-next` / `-carousel-autoplay` / `-carousel-slide-<id>` / `-carousel-dot-<id>`. The rendered ids always use the caller's scope rather than the primitive's.
 
 ### Element
 
 `element` is the semantic role of the node:
 
-`section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`.
+`section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`, `carousel`, `slide`, `prev`, `next`, `autoplay`, `dot`, `tech`, `live`, `repo`.
 
 The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
 
@@ -45,6 +45,9 @@ The compound `education` element also carries the degree keys (`about-education-
 | option value | `light`, `dark`, `system` | `theme-option-light`, … |
 | locale code (lowercased) | `en`, `pt-BR` | `language-option-en`, `language-option-pt-br` |
 | experience item suffix | period / company / role / description / current / tech | `experience-item-dosable-period`, `experience-item-object-edge-company`, … |
+| project `item.id` | `roadmap` | `projects-item-roadmap`, `projects-carousel-slide-roadmap`, `projects-carousel-dot-roadmap` |
+| project item suffix | name / description / tech / live / repo | `projects-item-roadmap-name`, `projects-item-roadmap-description`, `projects-item-roadmap-tech`, `projects-item-roadmap-live`, `projects-item-roadmap-repo` |
+| carousel control suffix | prev / next / autoplay | `projects-carousel-prev`, `projects-carousel-next`, `projects-carousel-autoplay` |
 
 `toKebabCase` in `src/utils/testId.ts` converts camelCase/PascalCase data keys (e.g. `primeupTrainee` → `primeup-trainee`) and leaves existing kebab-case keys unchanged.
 
@@ -66,6 +69,18 @@ Dynamic bindings must be a template literal so the checker can derive the prefix
 <a v-for="item in navItems" :data-testid="`nav-link-${item.key}`">…</a>
 <div v-for="stat in stats" :data-testid="`about-stat-${stat.key}`">…</div>
 <BaseBadge :data-testid="`skills-badge-${category}-${label}`">…</BaseBadge>
+<BaseCard :data-testid="`projects-item-${item.id}`">…</BaseCard>
+<BaseButton :data-testid="`projects-item-${item.id}-live`">…</BaseButton>
+```
+
+`BaseCarousel` derives its own ids from the caller's `test-id`, so the `roadmap` slide renders `projects-carousel-slide-roadmap` and `projects-carousel-dot-roadmap`:
+
+```html
+<BaseCarousel :items="projects" :label="t('projects.title')" test-id="projects">
+  <template #default="{ item }">
+    <BaseCard :data-testid="`projects-item-${item.id}`">…</BaseCard>
+  </template>
+</BaseCarousel>
 ```
 
 A plain string, string concatenation, or a bare variable fails `scripts/check-testids.mjs`.
@@ -90,6 +105,9 @@ Parts that only render in some states keep their id on the conditional node, so 
 - `nav-mobile`, `nav-mobile-link-<key>` — only while the mobile menu is open.
 - `theme-menu` / `theme-option-<value>`, `language-menu` / `language-option-<locale>` — only while the dropdown is open.
 - `about-education-masters` / `about-education-bachelors` — always rendered inside the education card.
+- `projects-carousel-prev` / `projects-carousel-next` / `projects-carousel-autoplay` / `projects-carousel-dot-<id>` — only when the carousel has more than one slide. With the single `roadmap` project these controls are absent (and covered by `toHaveCount(0)` assertions in `tests/e2e/smoke.spec.ts`), while the slide still renders inside the region.
+- `projects-item-<id>-*` — one card per project record; adding a record to `src/data/projects.ts` renders another slide and card.
+- `projects-empty-state` — only when `src/data/projects.ts` exports an empty `projects` array; the E2E suite asserts it is absent with `toHaveCount(0)` and the unit suite covers the fallback with a mocked empty list.
 
 ### Derived section ids
 

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const navItems = ['about', 'experience', 'skills', 'projects', 'contact'] as const
+const navItems = ['projects', 'about', 'experience', 'skills', 'contact'] as const
 
 test('keyboard-only journey works without any tabindex', async ({ page }, testInfo) => {
   const isMobile = testInfo.project.name === 'mobile-chromium'

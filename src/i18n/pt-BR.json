@@ -158,8 +158,16 @@
   },
   "projects": {
     "label": "Projetos",
-    "title": "Em breve",
-    "description": "Estou preparando alguns projetos para mostrar. Fique de olho!"
+    "title": "Trabalhos selecionados",
+    "description": "Algumas coisas que venho construindo.",
+    "items": {
+      "roadmap": {
+        "name": "Study Roadmap Generator",
+        "description": "Uma interface de chat em que você descreve um tema de estudo e um LLM transmite um roadmap validado que você pode explorar como um grafo interativo, com cartões de estudo clicáveis e exportação em JPEG/PDF."
+      }
+    },
+    "viewLive": "Demonstração",
+    "viewCode": "Código-fonte"
   },
   "contact": {
     "label": "Contato",
@@ -189,6 +197,12 @@
     "light": "Claro",
     "dark": "Escuro",
     "system": "Sistema",
-    "themeOptions": "Opções de tema"
+    "themeOptions": "Opções de tema",
+    "carouselPrevious": "Slide anterior",
+    "carouselNext": "Próximo slide",
+    "carouselPause": "Pausar apresentação",
+    "carouselPlay": "Reproduzir apresentação",
+    "carouselGoToSlide": "Ir para o slide {index}",
+    "carouselSlide": "Slide {current} de {total}"
   }
 }

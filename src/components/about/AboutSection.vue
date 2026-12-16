@@ -117,7 +117,7 @@ const stats = computed<Stat[]>(() => {
   <BaseSection
     id="about"
     test-id="about"
-    bg="raised"
+    bg="default"
     :label="t('about.label')"
     :title="t('about.title')"
   >
@@ -142,7 +142,7 @@ const stats = computed<Stat[]>(() => {
               <BaseCard
                 v-for="(item, index) in highlights"
                 :key="item.key"
-                variant="muted"
+                variant="default"
                 padding="sm"
                 radius="sm"
                 :data-testid="`about-highlight-${item.key}`"
@@ -175,7 +175,7 @@ const stats = computed<Stat[]>(() => {
               <BaseCard
                 v-for="(stat, index) in stats"
                 :key="stat.key"
-                variant="muted"
+                variant="default"
                 padding="sm"
                 radius="sm"
                 :data-testid="`about-stat-${stat.key}`"
@@ -213,7 +213,7 @@ const stats = computed<Stat[]>(() => {
 
             <div class="relative z-10 mt-auto pt-3 sm:pt-4">
               <BaseCard
-                variant="muted"
+                variant="default"
                 padding="sm"
                 radius="sm"
                 data-testid="about-education"

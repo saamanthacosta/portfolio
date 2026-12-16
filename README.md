@@ -4,10 +4,10 @@ The personal portfolio of Samantha Costa, a Full Stack Engineer. A single-page s
 sections, English and Brazilian Portuguese locales, and light and dark themes:
 
 - `hero` — name, role, location and primary call to action
+- `projects` — selected work carousel
 - `about` — summary, highlights, stats, languages, location and education
 - `experience` — career timeline
 - `skills` — skills grouped by category
-- `projects` — selected work
 - `contact` — email, LinkedIn, GitHub and the CV download
 
 ## Stack
@@ -31,8 +31,9 @@ src/components/
   skills/                        # skill categories and badges
   projects/                      # selected projects
   contact/                       # contact links and CV download
-  ui/                            # Base* primitives (Button, Card, Icon, …)
+  ui/                            # Base* primitives (Button, Card, Carousel, Icon, …)
 src/data/experience.ts           # experience, skills and contact records
+src/data/projects.ts             # projects rendered by the Projects carousel
 src/i18n/en.json                 # English copy
 src/i18n/pt-BR.json              # Brazilian Portuguese copy
 src/assets/styles/base.css       # theme tokens, fonts, keyframes
@@ -54,6 +55,9 @@ index.html                       # document shell and metadata
 - **Experience, skills and contact** come from `src/data/experience.ts`. Each record `id` is also
   its translation key (`experience.items.<id>`), and `skills` is grouped by category
   (`frontend`, `backend`, `cloud`, `database`, `testing`, `ai`).
+- **Projects** come from `src/data/projects.ts`. Adding a record adds a carousel slide; with two or
+  more records `BaseCarousel` shows prev/next, dots and an autoplay toggle. Each project `id` is also
+  its translation key (`projects.items.<id>`).
 - **All copy** lives in `src/i18n/en.json` and `src/i18n/pt-BR.json`. Both files must keep the same
   key set; adding a string means adding it to both locales.
 - **The downloadable CV** is `public/SamanthaCostaCurriculum.pdf`, served at

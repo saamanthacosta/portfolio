@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const navItems = ['about', 'experience', 'skills', 'projects', 'contact'] as const
+const navItems = ['projects', 'about', 'experience', 'skills', 'contact'] as const
 
 test('skip link is the first tab stop and hands focus to main content', async ({ page }) => {
   await page.goto('/')
