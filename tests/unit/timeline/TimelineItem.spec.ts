@@ -71,7 +71,7 @@ describe('TimelineItem', () => {
   it('renders the localized period, company, role, description, and tech stack', () => {
     const { wrapper } = mountItem()
     expect(wrapper.get('[data-testid="experience-item-dosable-period"]').text()).toBe(
-      'February 2025 — September 2026',
+      'February 2025 — Present',
     )
     expect(wrapper.get('[data-testid="experience-item-dosable-company"]').text()).toBe('Dosable')
     expect(wrapper.get('[data-testid="experience-item-dosable-role"]').text()).toBe(
@@ -92,7 +92,7 @@ describe('TimelineItem', () => {
       props: { item: makeItem(), index: 0, isVisible: true, totalItems: 1 },
     })
     expect(wrapper.get('[data-testid="experience-item-dosable-period"]').text()).toBe(
-      'Fevereiro 2025 — Setembro 2026',
+      'Fevereiro 2025 — Atual',
     )
     expect(wrapper.get('[data-testid="experience-item-dosable-tech"]').text()).toContain(
       'Tecnologias',

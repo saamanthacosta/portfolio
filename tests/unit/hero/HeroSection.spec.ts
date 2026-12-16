@@ -133,6 +133,9 @@ describe('HeroSection', () => {
       'Crafting accessible, delightful experiences',
     )
     expect(wrapper.get('[data-testid="hero-location"]').text()).toBe('Rio de Janeiro, Brazil')
+    for (const id of ['hero-title', 'hero-role', 'hero-location']) {
+      expect(wrapper.get(`[data-testid="${id}"]`).classes()).toContain('text-center')
+    }
 
     const cta = wrapper.get('[data-testid="hero-cta"]')
     expect(cta.element.tagName).toBe('A')

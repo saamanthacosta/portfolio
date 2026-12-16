@@ -132,16 +132,16 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
         {{ t('hero.tag') }}
       </span>
 
-      <BaseTypography as="h1" data-testid="hero-title" class="mt-2 flex flex-col md:flex-row gap-3">
+      <BaseTypography as="h1" align="center" data-testid="hero-title" class="mt-6 flex flex-col md:flex-row gap-2">
         <span class="block">{{ t('hero.name') }}</span>
         <span class="block text-pink-600 dark:text-pink-400">{{ t('hero.lastName') }}</span>
       </BaseTypography>
 
-      <BaseTypography as="large-body" variant="muted" data-testid="hero-role" class="mt-2 font-medium">
+      <BaseTypography as="large-body" align="center" variant="muted" data-testid="hero-role" class="mt-4 md:mt-2 font-medium">
         {{ t('hero.role') }}
       </BaseTypography>
 
-      <BaseTypography as="small-body" variant="muted" data-testid="hero-location">
+      <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location">
         {{ t('hero.location') }}
       </BaseTypography>
 

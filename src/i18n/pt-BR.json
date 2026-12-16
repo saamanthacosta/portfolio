@@ -58,7 +58,7 @@
       "dosable": {
         "company": "Dosable",
         "role": "Engenheira Full Stack",
-        "period": "Fevereiro 2025 — Setembro 2026",
+        "period": "Fevereiro 2025 — Atual",
         "description": "Desenvolvi funcionalidades acessíveis, performáticas e internacionalizadas para projetos confidenciais, atuando em toda a stack com tecnologias web modernas e desenvolvimento assistido por IA."
       },
       "objectEdge": {
@@ -107,6 +107,7 @@
       "javascript": "JavaScript",
       "typescript": "TypeScript",
       "vue": "Vue.js",
+      "nuxt": "Nuxt",
       "react": "React.js",
       "web-accessibility": "Acessibilidade Web",
       "state-management": "Gerenciamento de Estado",
@@ -116,6 +117,9 @@
       "express": "Express",
       "csharp": "C#",
       "php": "PHP",
+      "laravel": "Laravel",
+      "python": "Python",
+      "fastapi": "FastAPI",
       "graphql": "GraphQL",
       "rest-apis": "APIs REST",
       "dotnet-core": ".NET Core",
@@ -145,7 +149,11 @@
       "claude": "Claude",
       "gemini": "Gemini",
       "gpt": "GPT",
-      "local-llm": "LLM Local"
+      "local-llm": "LLM Local",
+      "mcp": "MCP",
+      "multi-agent": "Multiagente",
+      "custom-skills": "Skills Customizadas",
+      "agent-harness": "Harness de Agentes"
     }
   },
   "projects": {

@@ -46,7 +46,7 @@ describe('SkillsSection', () => {
   it('renders every skill badge with a translated label', () => {
     const { wrapper } = mountComponent(SkillsSection)
     const badges = wrapper.findAll('[data-testid^="skills-badge-"]')
-    expect(badges).toHaveLength(43)
+    expect(badges).toHaveLength(51)
     expect(wrapper.get('[data-testid="skills-badge-frontend-html-css"]').text()).toBe('HTML/CSS')
     expect(wrapper.get('[data-testid="skills-badge-backend-dotnet-core"]').text()).toBe(
       '.NET Core',

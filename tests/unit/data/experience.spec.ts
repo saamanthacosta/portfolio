@@ -25,9 +25,10 @@ describe('experience data', () => {
     })
   })
 
-  it('marks no role as current and keeps every label translatable', () => {
+  it('marks only Dosable as current and keeps every label translatable', () => {
     experience.forEach((item) => {
-      expect(item.isCurrent).toBe(false)
+      expect(item.isCurrent).toBe(item.id === 'dosable')
+      expect(item.endDate === null).toBe(item.isCurrent)
       expect(en.experience.items).toHaveProperty(item.id)
       expect(ptBR.experience.items).toHaveProperty(item.id)
     })

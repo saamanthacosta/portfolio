@@ -38,7 +38,7 @@ describe('AboutSection', () => {
     expect(wrapper.get('[data-testid="about-stat-years"]').text()).toContain(
       'Years of experience',
     )
-    expect(wrapper.get('[data-testid="about-stat-technologies"]').text()).toContain('40+')
+    expect(wrapper.get('[data-testid="about-stat-technologies"]').text()).toContain('50+')
   })
 
   it('interpolates the years into the description', () => {

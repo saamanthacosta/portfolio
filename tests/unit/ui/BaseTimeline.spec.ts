@@ -46,7 +46,7 @@ describe('BaseTimeline', () => {
       false,
     )
     expect(wrapper.get('[data-testid="experience-item-dosable-period"]').text()).toBe(
-      'February 2025 — September 2026',
+      'February 2025 — Present',
     )
 
     vi.doUnmock('@/data/experience')

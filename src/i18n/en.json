@@ -58,7 +58,7 @@
       "dosable": {
         "company": "Dosable",
         "role": "Full Stack Engineer",
-        "period": "February 2025 — September 2026",
+        "period": "February 2025 — Present",
         "description": "Built accessible, high-performing, and internationalized features for confidential projects, working across the stack with modern web technologies and AI-assisted development."
       },
       "objectEdge": {
@@ -107,6 +107,7 @@
       "javascript": "JavaScript",
       "typescript": "TypeScript",
       "vue": "Vue.js",
+      "nuxt": "Nuxt",
       "react": "React.js",
       "web-accessibility": "Web Accessibility",
       "state-management": "Vuex/Pinia",
@@ -116,6 +117,9 @@
       "express": "Express",
       "csharp": "C#",
       "php": "PHP",
+      "laravel": "Laravel",
+      "python": "Python",
+      "fastapi": "FastAPI",
       "graphql": "GraphQL",
       "rest-apis": "REST APIs",
       "dotnet-core": ".NET Core",
@@ -145,7 +149,11 @@
       "claude": "Claude",
       "gemini": "Gemini",
       "gpt": "GPT",
-      "local-llm": "Local LLM"
+      "local-llm": "Local LLM",
+      "mcp": "MCP",
+      "multi-agent": "Multi-agent",
+      "custom-skills": "Custom Skills",
+      "agent-harness": "Agent Harness"
     }
   },
   "projects": {
