@@ -34,34 +34,43 @@ const mountItem = (
     },
   })
 
-const connectors = (wrapper: Wrapper) =>
-  wrapper.findAll('div').filter((node) => node.classes().includes('w-0.5'))
+const dot = (wrapper: Wrapper) => wrapper.get('[data-testid="experience-item-dosable-dot"]')
+const connector = (wrapper: Wrapper) =>
+  wrapper.find('[data-testid="experience-item-dosable-connector"]')
 
 describe('TimelineItem', () => {
   it('renders the first item with the accent dot and gradient connector', () => {
     const { wrapper } = mountItem()
-    const dot = wrapper.get('.rounded-full')
-    expect(dot.classes()).toContain('border-pink-500')
-    expect(dot.classes()).not.toContain('motion-safe:animate-pulse')
-    const connector = connectors(wrapper)[0]!
-    expect(connector.classes()).toContain('from-pink-500')
+    expect(dot(wrapper).classes()).toContain('border-pink-500')
+    expect(dot(wrapper).classes()).not.toContain('motion-safe:animate-pulse')
+    expect(connector(wrapper).exists()).toBe(true)
+    expect(connector(wrapper).classes()).toContain('from-pink-500')
     expect(wrapper.attributes('style')).toContain('transition-delay: 0.2s')
+  })
+
+  it('anchors the connector to the dot bottom and the next item gap', () => {
+    const { wrapper } = mountItem()
+    const classes = connector(wrapper).classes()
+    expect(classes).toContain('absolute')
+    expect(classes).toContain('left-1/2')
+    expect(classes).toContain('-translate-x-1/2')
+    expect(classes).toContain('top-4')
+    expect(classes).toContain('-bottom-6')
+    expect(classes).toContain('w-0.5')
   })
 
   it('renders later items with the musgo dot and connector', () => {
     const { wrapper } = mountItem({}, { index: 1, totalItems: 3 })
-    const dot = wrapper.get('.rounded-full')
-    expect(dot.classes()).toContain('border-musgo-500')
-    expect(dot.classes()).not.toContain('border-pink-500')
-    const connector = connectors(wrapper)[0]!
-    expect(connector.classes()).toContain('bg-musgo-500')
-    expect(connector.classes()).not.toContain('from-pink-500')
+    expect(dot(wrapper).classes()).toContain('border-musgo-500')
+    expect(dot(wrapper).classes()).not.toContain('border-pink-500')
+    expect(connector(wrapper).classes()).toContain('bg-musgo-500')
+    expect(connector(wrapper).classes()).not.toContain('from-pink-500')
     expect(wrapper.attributes('style')).toContain('transition-delay: 0.35s')
   })
 
   it('omits the connector on the last item', () => {
     const { wrapper } = mountItem({}, { index: 2, totalItems: 3 })
-    expect(connectors(wrapper)).toHaveLength(0)
+    expect(connector(wrapper).exists()).toBe(false)
     expect(wrapper.findAll('div').filter((node) => node.classes().includes('pb-10'))).toHaveLength(0)
   })
 
@@ -106,9 +115,9 @@ describe('TimelineItem', () => {
     expect(wrapper.get('[data-testid="experience-item-dosable-current"]').text()).toBe(
       'Currently here',
     )
-    const dot = wrapper.get('.rounded-full')
-    expect(dot.classes()).toContain('border-pink-500')
-    expect(dot.classes()).toContain('motion-safe:animate-pulse')
+    const currentDot = dot(wrapper)
+    expect(currentDot.classes()).toContain('border-pink-500')
+    expect(currentDot.classes()).toContain('motion-safe:animate-pulse')
     expect(wrapper.find('[data-testid="experience-item-dosable-description"]').exists()).toBe(true)
     expect(wrapper.text()).not.toContain('Project details are confidential')
   })
