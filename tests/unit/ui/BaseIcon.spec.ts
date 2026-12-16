@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import { mountComponent } from '../helpers/mount'
@@ -49,14 +50,48 @@ describe('BaseIcon', () => {
     expect(svg.attributes('aria-hidden')).toBeUndefined()
   })
 
-  it('renders a deterministic title id when a title is provided', () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  it('derives the title id from useId without Math.random and links it via aria-labelledby', () => {
+    const random = vi.spyOn(Math, 'random')
     const { wrapper } = mountComponent(BaseIcon, {
       props: { decorative: false, title: 'Star icon' },
     })
+    const svg = wrapper.get('svg')
     const title = wrapper.get('title')
+
+    expect(random).not.toHaveBeenCalled()
+    expect(svg.attributes('role')).toBe('img')
     expect(title.text()).toBe('Star icon')
-    expect(title.attributes('id')).toBe('base-icon-i')
+    expect(title.attributes('id')).toMatch(/^base-icon-v-\d+$/)
+    expect(svg.attributes('aria-labelledby')).toBe(title.attributes('id'))
+    expect(svg.attributes('aria-label')).toBeUndefined()
+  })
+
+  it('gives two mounted instances distinct title ids', () => {
+    const { wrapper } = mountComponent({
+      render: () =>
+        h('div', [
+          h(BaseIcon, { decorative: false, title: 'First icon' }),
+          h(BaseIcon, { decorative: false, title: 'Second icon' }),
+        ]),
+    })
+    const titles = wrapper.findAll('title')
+    const svgs = wrapper.findAll('svg')
+
+    expect(titles).toHaveLength(2)
+    expect(titles[0]!.attributes('id')).not.toBe(titles[1]!.attributes('id'))
+    expect(svgs[0]!.attributes('aria-labelledby')).toBe(titles[0]!.attributes('id'))
+    expect(svgs[1]!.attributes('aria-labelledby')).toBe(titles[1]!.attributes('id'))
+  })
+
+  it('keeps label as the accessible name when both title and label are present', () => {
+    const { wrapper } = mountComponent(BaseIcon, {
+      props: { decorative: false, title: 'Star icon', label: 'Star' },
+    })
+    const svg = wrapper.get('svg')
+
+    expect(svg.attributes('aria-label')).toBe('Star')
+    expect(svg.attributes('aria-labelledby')).toBeUndefined()
+    expect(wrapper.get('title').text()).toBe('Star icon')
   })
 
   it('renders a title with img semantics even without the decorative flag', () => {

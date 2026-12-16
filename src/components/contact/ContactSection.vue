@@ -11,8 +11,10 @@ import {
 import BaseButton from '../ui/BaseButton.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
+import BaseIconBox from '../ui/BaseIconBox.vue'
 import BaseSection from '../ui/BaseSection.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
+import { icons } from '../ui/icons'
 
 interface SocialLink {
   key: string
@@ -78,16 +80,16 @@ const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
             :data-testid="`contact-link-${link.key}`"
             class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50"
           >
-            <span class="w-12 h-12 flex items-center justify-center bg-musgo-100 dark:bg-musgo-900 rounded-xl text-musgo-600 dark:text-musgo-400 flex-shrink-0">
-              <BaseIcon size="lg" decorative>
+            <BaseIconBox size="lg" v-slot="{ iconSize }">
+              <BaseIcon :size="iconSize" decorative>
                 <path :d="link.icon" />
               </BaseIcon>
-            </span>
+            </BaseIconBox>
             <BaseTypography as="body" class="flex-1 text-left font-medium">
               {{ link.label }}
             </BaseTypography>
             <BaseIcon class="text-zinc-400 transition-transform motion-safe:group-hover:translate-x-1" size="md" decorative>
-              <path d="M5 12h14M12 5l7 7-7 7" />
+              <path v-for="(d, pathIndex) in icons.arrowRight" :key="pathIndex" :d="d" />
             </BaseIcon>
           </a>
         </BaseCard>

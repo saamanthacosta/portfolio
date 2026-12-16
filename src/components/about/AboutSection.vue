@@ -7,6 +7,7 @@ import { experience, skills } from '../../data/experience'
 import { revealClasses, revealDelay } from '../../utils/reveal'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
+import BaseIconBox from '../ui/BaseIconBox.vue'
 import BaseSection from '../ui/BaseSection.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
 
@@ -156,11 +157,11 @@ const stats = computed<Stat[]>(() => {
                 :style="{ transitionDelay: revealDelay(0.4 + index * 0.1) }"
               >
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
-                    <BaseIcon class="text-musgo-600 dark:text-musgo-400" decorative>
+                  <BaseIconBox v-slot="{ iconSize }">
+                    <BaseIcon :size="iconSize" decorative>
                       <path :d="item.icon" />
                     </BaseIcon>
-                  </div>
+                  </BaseIconBox>
                   <BaseTypography as="small-body" variant="muted" class="font-medium min-w-0 break-words">
                     {{ t(`about.highlights.${item.key}`) }}
                   </BaseTypography>
@@ -201,11 +202,11 @@ const stats = computed<Stat[]>(() => {
                   >
                     {{ stat.value }}
                   </BaseTypography>
-                  <div class="w-9 h-9 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
-                    <BaseIcon size="sm" class="text-musgo-600 dark:text-musgo-400" decorative>
+                  <BaseIconBox size="sm" v-slot="{ iconSize }">
+                    <BaseIcon :size="iconSize" decorative>
                       <path v-for="(d, pathIndex) in stat.icon" :key="pathIndex" :d="d" />
                     </BaseIcon>
-                  </div>
+                  </BaseIconBox>
                 </div>
                 <BaseTypography as="small-body" variant="muted" class="mt-2 block">
                   {{ t(stat.label) }}
@@ -224,11 +225,11 @@ const stats = computed<Stat[]>(() => {
                 :style="{ transitionDelay: revealDelay(0.2 + stats.length * 0.1) }"
               >
                 <div class="flex items-start gap-3">
-                  <div class="w-9 h-9 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
-                    <BaseIcon size="sm" class="text-musgo-600 dark:text-musgo-400" decorative>
+                  <BaseIconBox size="sm" v-slot="{ iconSize }">
+                    <BaseIcon :size="iconSize" decorative>
                       <path v-for="(d, pathIndex) in graduationCapIcon" :key="pathIndex" :d="d" />
                     </BaseIcon>
-                  </div>
+                  </BaseIconBox>
                   <div class="min-w-0">
                     <BaseTypography as="caption" variant="muted">
                       {{ t('about.education.label') }}

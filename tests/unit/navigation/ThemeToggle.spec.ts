@@ -1,6 +1,7 @@
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ThemeToggle from '@/components/navigation/ThemeToggle.vue'
+import { icons } from '@/components/ui/icons'
 import { mountComponent } from '../helpers/mount'
 import { expectNoA11yViolations } from '../helpers/a11y'
 
@@ -23,7 +24,7 @@ describe('ThemeToggle', () => {
     expect(toggle.attributes('aria-expanded')).toBe('false')
     expect(toggle.attributes('aria-controls')).toBe('theme-menu')
     expect(toggle.attributes('aria-haspopup')).toBe('menu')
-    expect(toggle.find('rect').exists()).toBe(true)
+    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.monitor])
     expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(false)
   })
 
@@ -79,18 +80,18 @@ describe('ThemeToggle', () => {
 
     await select('light')
     expect(toggle.attributes('aria-label')).toBe('Light mode')
-    expect(toggle.find('circle').exists()).toBe(true)
+    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.sun])
     expect(document.documentElement.classList.contains('dark')).toBe(false)
 
     await select('dark')
     expect(toggle.attributes('aria-label')).toBe('Dark mode')
-    expect(toggle.find('path').exists()).toBe(true)
+    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.moon])
     expect(document.documentElement.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('portfolio-theme')).toBe('dark')
 
     await select('system')
     expect(toggle.attributes('aria-label')).toBe('System mode')
-    expect(toggle.find('rect').exists()).toBe(true)
+    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.monitor])
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 

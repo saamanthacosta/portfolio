@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
+import { icons } from '../ui/icons'
 import PetalLeaf from './PetalLeaf.vue'
 import RotatingFlower from './RotatingFlower.vue'
 
@@ -155,7 +156,7 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
       >
         {{ t('hero.cta') }}
         <BaseIcon size="md" decorative>
-          <path d="M5 12h14M12 5l7 7-7 7" />
+          <path v-for="(d, pathIndex) in icons.arrowRight" :key="pathIndex" :d="d" />
         </BaseIcon>
       </BaseButton>
     </div>

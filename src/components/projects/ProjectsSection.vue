@@ -15,6 +15,7 @@ import BaseButton from '../ui/BaseButton.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseCarousel from '../ui/BaseCarousel.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
+import BaseIconBox from '../ui/BaseIconBox.vue'
 import BaseSection from '../ui/BaseSection.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
 
@@ -102,13 +103,13 @@ onUnmounted(() => {
             />
 
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-musgo-100 dark:bg-musgo-900 text-musgo-600 dark:text-musgo-400">
-                <BaseIcon decorative>
+              <BaseIconBox v-slot="{ iconSize }">
+                <BaseIcon :size="iconSize" decorative>
                   <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
                   <path d="M9 3v15" />
                   <path d="M15 6v15" />
                 </BaseIcon>
-              </div>
+              </BaseIconBox>
               <BaseTypography
                 as="h3"
                 class="font-body text-base md:text-lg"

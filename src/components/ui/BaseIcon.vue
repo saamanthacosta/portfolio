@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
+import { computed, useAttrs, useId } from 'vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -54,7 +54,11 @@ const isDecorative = computed<boolean>(() => {
 const ariaHidden = computed(() => (isDecorative.value ? 'true' : undefined))
 const ariaRole = computed(() => (!isDecorative.value ? 'img' : undefined))
 const ariaLabel = computed(() => (props.label ? props.label : undefined))
-const titleId = `base-icon-${Math.random().toString(36).slice(2, 10)}`
+const titleId = `base-icon-${useId()}`
+const titleVisible = computed<boolean>(() => Boolean(!isDecorative.value && props.title))
+const ariaLabelledby = computed(() =>
+  titleVisible.value && !props.label ? titleId : undefined,
+)
 </script>
 
 <template>
@@ -70,9 +74,10 @@ const titleId = `base-icon-${Math.random().toString(36).slice(2, 10)}`
     :aria-hidden="ariaHidden"
     :role="ariaRole"
     :aria-label="ariaLabel"
+    :aria-labelledby="ariaLabelledby"
     v-bind="attrs"
   >
-    <title v-if="!isDecorative && props.title" :id="titleId">{{ props.title }}</title>
+    <title v-if="titleVisible" :id="titleId">{{ props.title }}</title>
     <slot />
   </svg>
 </template>
