@@ -2,6 +2,12 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { contact } from '../../data/experience'
+import {
+  BUTTON_REVEAL_PROPERTIES,
+  CARD_REVEAL_PROPERTIES,
+  revealClasses,
+  staggeredRevealDelay,
+} from '../../utils/reveal'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
@@ -41,19 +47,6 @@ const socialLinks = computed<SocialLink[]>(() => [
 ])
 
 const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
-
-// Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
-// Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
-const cardRevealTransitionDelay = (offset: number): string => {
-  const delay = `${offset}s`
-  return `${delay}, ${delay}, 0s, 0s`
-}
-
-// Calm BaseButton primary transitions property order: background-color, opacity, translate.
-const buttonRevealTransitionDelay = (offset: number): string => {
-  const delay = `${offset}s`
-  return `0s, ${delay}, ${delay}`
-}
 </script>
 
 <template>
@@ -75,8 +68,8 @@ const buttonRevealTransitionDelay = (offset: number): string => {
           hover-effect="calm"
           padding="sm"
           class="group duration-200"
-          :style="{ transitionDelay: cardRevealTransitionDelay(0.4 + index * 0.15) }"
-          :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+          :style="{ transitionDelay: staggeredRevealDelay(0.4 + index * 0.15, CARD_REVEAL_PROPERTIES) }"
+          :class="revealClasses(isVisible, 5)"
         >
           <a
             :href="link.href"
@@ -107,8 +100,8 @@ const buttonRevealTransitionDelay = (offset: number): string => {
           size="lg"
           hover-effect="calm"
           class="w-full duration-200"
-          :style="{ transitionDelay: buttonRevealTransitionDelay(0.4 + socialLinks.length * 0.15) }"
-          :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+          :style="{ transitionDelay: staggeredRevealDelay(0.4 + socialLinks.length * 0.15, BUTTON_REVEAL_PROPERTIES) }"
+          :class="revealClasses(isVisible, 5)"
         >
           <BaseIcon size="lg" decorative>
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />

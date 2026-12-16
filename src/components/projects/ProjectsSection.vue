@@ -2,6 +2,13 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { projects } from '../../data/projects'
+import {
+  CARD_REVEAL_PROPERTIES,
+  revealClasses,
+  revealDelay,
+  revealScaleClasses,
+  staggeredRevealDelay,
+} from '../../utils/reveal'
 import ProjectMedia from './ProjectMedia.vue'
 import BaseBadge from '../ui/BaseBadge.vue'
 import BaseButton from '../ui/BaseButton.vue'
@@ -34,13 +41,6 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
 })
-
-// Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
-// Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
-const revealTransitionDelay = (offset: number): string => {
-  const delay = `${offset}s`
-  return `${delay}, ${delay}, 0s, 0s`
-}
 </script>
 
 <template>
@@ -60,8 +60,8 @@ const revealTransitionDelay = (offset: number): string => {
         radius="lg"
         data-testid="projects-empty-state"
         class="flex flex-col items-center justify-center min-h-[300px] relative overflow-hidden transition-[opacity,transform] duration-500 ease-out"
-        :style="{ transitionDelay: '0.3s' }"
-        :class="isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'"
+        :style="{ transitionDelay: revealDelay(0.3) }"
+        :class="revealScaleClasses(isVisible)"
       >
         <BaseIcon class="text-zinc-400 dark:text-zinc-500 mb-4" :size="80" decorative>
           <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -91,8 +91,8 @@ const revealTransitionDelay = (offset: number): string => {
             hoverable
             hover-effect="calm"
             class="duration-300"
-            :style="{ transitionDelay: revealTransitionDelay(0.3 + index * 0.15) }"
-            :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+            :style="{ transitionDelay: staggeredRevealDelay(0.3 + index * 0.15, CARD_REVEAL_PROPERTIES) }"
+            :class="revealClasses(isVisible, 5)"
           >
             <ProjectMedia
               :media="item.media"

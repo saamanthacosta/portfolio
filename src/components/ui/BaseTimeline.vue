@@ -5,6 +5,7 @@ import BaseSection from './BaseSection.vue'
 import TimelineItem from '../timeline/TimelineItem.vue'
 import type { ExperienceRecord } from '../../data/experience'
 import { experience } from '../../data/experience'
+import { revealClasses } from '../../utils/reveal'
 
 defineOptions({ inheritAttrs: false })
 
@@ -34,7 +35,7 @@ const totalItems = computed<number>(() => experience.length)
       <ol
         data-testid="experience-list"
         class="relative list-none space-y-6 transition-[opacity,transform] duration-500 ease-out"
-        :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+        :class="revealClasses(isVisible)"
         :aria-label="t('experience.ariaLabel')"
       >
         <TimelineItem

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { revealClasses } from '../../utils/reveal'
 import BaseTypography from './BaseTypography.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -56,7 +57,7 @@ const sectionClass =
       <header
         v-if="label || title || subtitle"
         class="text-center mb-12 transition-[opacity,transform] duration-500 ease-out"
-        :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+        :class="revealClasses(isVisible)"
       >
         <BaseTypography
           v-if="label"

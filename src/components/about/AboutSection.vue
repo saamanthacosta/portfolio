@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { experience, skills } from '../../data/experience'
+import { revealClasses, revealDelay } from '../../utils/reveal'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseSection from '../ui/BaseSection.vue'
@@ -124,8 +125,8 @@ const stats = computed<Stat[]>(() => {
     <template #default="{ isVisible }">
       <div
         class="transition-[opacity,transform] duration-500 ease-out"
-        :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
-        :style="{ transitionDelay: '0.15s' }"
+        :class="revealClasses(isVisible)"
+        :style="{ transitionDelay: revealDelay(0.15) }"
       >
         <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-stretch">
           <div class="flex flex-col">
@@ -147,8 +148,8 @@ const stats = computed<Stat[]>(() => {
                 radius="sm"
                 :data-testid="`about-highlight-${item.key}`"
                 class="transition-[opacity,transform] duration-300"
-                :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
-                :style="{ transitionDelay: `${0.4 + index * 0.1}s` }"
+                :class="revealClasses(isVisible, 5)"
+                :style="{ transitionDelay: revealDelay(0.4 + index * 0.1) }"
               >
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">
@@ -180,11 +181,8 @@ const stats = computed<Stat[]>(() => {
                 radius="sm"
                 :data-testid="`about-stat-${stat.key}`"
                 class="transition-[opacity,transform] duration-300"
-                :class="[
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5',
-                  stat.wide ? 'col-span-2' : '',
-                ]"
-                :style="{ transitionDelay: `${0.2 + index * 0.1}s` }"
+                :class="[revealClasses(isVisible, 5), stat.wide ? 'col-span-2' : '']"
+                :style="{ transitionDelay: revealDelay(0.2 + index * 0.1) }"
               >
                 <div class="flex items-start justify-between gap-3">
                   <BaseTypography
@@ -218,8 +216,8 @@ const stats = computed<Stat[]>(() => {
                 radius="sm"
                 data-testid="about-education"
                 class="transition-[opacity,transform] duration-300"
-                :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
-                :style="{ transitionDelay: `${0.2 + stats.length * 0.1}s` }"
+                :class="revealClasses(isVisible, 5)"
+                :style="{ transitionDelay: revealDelay(0.2 + stats.length * 0.1) }"
               >
                 <div class="flex items-start gap-3">
                   <div class="w-9 h-9 rounded-lg bg-musgo-100 dark:bg-musgo-900 flex items-center justify-center flex-shrink-0">

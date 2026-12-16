@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { skills } from '../../data/experience'
 import type { Skills } from '../../data/experience'
+import { CARD_REVEAL_PROPERTIES, revealClasses, staggeredRevealDelay } from '../../utils/reveal'
 import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseSection from '../ui/BaseSection.vue'
@@ -77,13 +78,6 @@ const getCategoryIndex = (key: keyof Skills) =>
   categories.findIndex((c) => c.key === key)
 
 const iconPathsFor = (key: keyof Skills): string[] => categoryMeta(key).iconPaths
-
-// Calm BaseCard transitions property order: opacity, translate, background-color, border-color.
-// Stagger only the reveal; the hover tint must start immediately and clear on mouse-out.
-const revealTransitionDelay = (offset: number): string => {
-  const delay = `${offset}s`
-  return `${delay}, ${delay}, 0s, 0s`
-}
 </script>
 
 <template>
@@ -107,8 +101,8 @@ const revealTransitionDelay = (offset: number): string => {
           hover-effect="calm"
           :hover-tint="categoryMeta(categoryKey).hover"
           class="duration-300"
-          :style="{ transitionDelay: revealTransitionDelay(0.2 + getCategoryIndex(categoryKey) * 0.15) }"
-          :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'"
+          :style="{ transitionDelay: staggeredRevealDelay(0.2 + getCategoryIndex(categoryKey) * 0.15, CARD_REVEAL_PROPERTIES) }"
+          :class="revealClasses(isVisible, 5)"
         >
           <div class="flex items-center gap-3 mb-4">
             <div class="w-10 h-10 rounded-lg flex items-center justify-center" :class="categoryMeta(categoryKey).color">

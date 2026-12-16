@@ -6,6 +6,7 @@ import BaseCard from '../ui/BaseCard.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
 import type { ExperienceRecord } from '../../data/experience'
+import { revealClasses, revealDelay } from '../../utils/reveal'
 import { toKebabCase } from '../../utils/testId'
 
 interface TimelineItemProps {
@@ -32,8 +33,8 @@ const testIdKey = computed<string>(() => toKebabCase(props.item.id))
   <li
     :data-testid="`experience-item-${testIdKey}`"
     class="relative transition-[opacity,transform] duration-500 ease-out"
-    :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
-    :style="{ transitionDelay: `${animationDelay}s` }"
+    :class="revealClasses(isVisible, 4)"
+    :style="{ transitionDelay: revealDelay(animationDelay) }"
   >
     <div class="flex gap-6 md:gap-8">
       <div class="flex flex-col items-center flex-shrink-0 w-8 md:w-10">
