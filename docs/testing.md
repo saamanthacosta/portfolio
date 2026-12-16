@@ -185,13 +185,10 @@ E2E tests run against the built preview (`npm run build && npm run preview`) on 
 
 `.github/workflows/test.yml` runs the gates on every push to `main`, every pull request, and manual dispatch. A newer run on the same ref cancels the older one.
 
-The `quality` job (Ubuntu, Node 22, 15-minute timeout) runs the gates in this order, as separate steps, so the first failure fails the job:
+Two jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 22 and `npm ci`:
 
-1. `npm run typecheck`
-2. `npm run test:tabindex`
-3. `npm run test:testids:coverage`
-4. `npm run test:unit:coverage`
-5. `npm run test:e2e`
+- `lint` (10-minute timeout) runs the static gates as separate steps in order, so the first failure fails the job: `npm run typecheck` → `npm run test:tabindex` → `npm run test:testids:coverage`. It does not install Playwright browsers and uploads no artifacts.
+- `quality` (15-minute timeout) temporarily runs `npm run test:unit:coverage` → `npm run test:e2e`, and still installs Chromium (`npx playwright install --with-deps chromium`) and owns all three artifact uploads.
 
 There is no separate build step: the Playwright `webServer` runs `npm run build && npm run preview` itself, and `typecheck` is `vue-tsc --noEmit`.
 
