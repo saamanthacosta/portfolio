@@ -34,6 +34,76 @@ describe('experience data', () => {
     })
   })
 
+  it('has a non-empty, duplicate-free confirmed tech stack for every record', () => {
+    const expectedStacks: Record<string, string[]> = {
+      dosable: [
+        'Vue.js',
+        'TypeScript',
+        'Nuxt',
+        'Tailwind',
+        'Web Accessibility',
+        'Internationalization',
+        'AI-Assisted Engineering',
+      ],
+      objectEdge: [
+        'Vue.js',
+        'TypeScript',
+        'Node.js',
+        'GraphQL',
+        'PHP',
+        'AWS',
+        'CommerceTools',
+        'Tailwind',
+        'A/B Testing',
+        'SQL',
+      ],
+      personetics: [
+        'React',
+        'TypeScript',
+        'Redux',
+        'Styled Components',
+        'Storybook',
+        'Jest',
+        'Web Accessibility',
+        'Internationalization',
+        'React Testing Library',
+      ],
+      primeupTrainee: [
+        'C#',
+        '.NET Core',
+        'SQL Server',
+        'REST/SOAP',
+        'Azure',
+        'Jenkins',
+        'Microservices',
+        'DDD',
+        'CI/CD',
+      ],
+      primeupIntern: [
+        'React',
+        'Angular',
+        'Socket.IO',
+        'Axios',
+        'SonarQube',
+        'JavaScript',
+        'HTML/CSS',
+      ],
+    }
+
+    experience.forEach((item) => {
+      expect(item.tech.length).toBeGreaterThan(0)
+      expect(new Set(item.tech).size).toBe(item.tech.length)
+      expect(item.tech).toEqual(expectedStacks[item.id])
+    })
+  })
+
+  it('keeps tech labels out of the locale files', () => {
+    experience.forEach((item) => {
+      expect(en.experience.items[item.id]).not.toHaveProperty('tech')
+      expect(ptBR.experience.items[item.id]).not.toHaveProperty('tech')
+    })
+  })
+
   it('has six non-empty skill categories with unique keys', () => {
     const categories = Object.keys(skills)
     expect(categories).toEqual(['frontend', 'backend', 'cloud', 'database', 'testing', 'ai'])

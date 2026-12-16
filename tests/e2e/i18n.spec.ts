@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
+import { experience } from '../../src/data/experience'
+import { toKebabCase } from '../../src/utils/testId'
 import en from '../../src/i18n/en.json' with { type: 'json' }
 import ptBR from '../../src/i18n/pt-BR.json' with { type: 'json' }
 
@@ -39,6 +41,21 @@ const expectCopy = async (
   }
 }
 
+const expectTechStacks = async (
+  page: Page,
+  messages: Record<string, unknown>,
+): Promise<void> => {
+  const caption = valueAt(messages, 'experience.techStack')
+  for (const item of experience) {
+    const tech = page.getByTestId(`experience-item-${toKebabCase(item.id)}-tech`)
+    await expect(tech).toBeVisible()
+    await expect(tech).toContainText(caption)
+    for (const label of item.tech) {
+      await expect(tech).toContainText(label)
+    }
+  }
+}
+
 test('switches to pt-BR, persists across reload, and switches back to English', async ({
   page,
 }) => {
@@ -50,9 +67,9 @@ test('switches to pt-BR, persists across reload, and switches back to English', 
   await page.getByTestId('language-toggle').click()
   await expect(page.getByTestId('language-menu')).toBeVisible()
   await page.getByTestId('language-option-pt-br').click()
-
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('pt-BR')
   await expectCopy(page, ptBR)
+  await expectTechStacks(page, ptBR)
   expect(await page.evaluate(() => localStorage.getItem('portfolio-locale'))).toBe('pt-BR')
 
   await page.reload()
@@ -67,5 +84,6 @@ test('switches to pt-BR, persists across reload, and switches back to English', 
 
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('en')
   await expectCopy(page, en)
+  await expectTechStacks(page, en)
   expect(await page.evaluate(() => localStorage.getItem('portfolio-locale'))).toBe('en')
 })

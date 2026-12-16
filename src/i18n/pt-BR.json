@@ -65,29 +65,25 @@
         "company": "Object Edge",
         "role": "Engenheira Full Stack",
         "period": "Setembro 2022 — Janeiro 2025",
-        "description": "Desenvolvimento de e-commerce com abordagem mobile-first, renderização server-side e testes A/B para otimizar taxas de conversão.",
-        "tech": ["Vue.js", "TypeScript", "Node.js", "GraphQL", "PHP", "AWS", "CommerceTools"]
+        "description": "Desenvolvimento de e-commerce com abordagem mobile-first, renderização server-side e testes A/B para otimizar taxas de conversão."
       },
       "personetics": {
         "company": "Personetics (via Macher Tecnologia)",
         "role": "Engenheira de Software",
         "period": "Agosto 2021 — Agosto 2022",
-        "description": "Construção e manutenção de uma biblioteca de componentes React acessível e internacionalizada para múltiplos projetos.",
-        "tech": ["React", "TypeScript", "Redux", "Styled Components", "Storybook", "Jest"]
+        "description": "Construção e manutenção de uma biblioteca de componentes React acessível e internacionalizada para múltiplos projetos."
       },
       "primeupTrainee": {
         "company": "PrimeUp",
         "role": "Engenheira de Software",
         "period": "Novembro 2020 — Setembro 2021",
-        "description": "Desenvolvimento de microsserviços em C#/.NET Core, APIs REST/SOAP e trabalho com grandes bancos de dados SQL seguindo padrões DDD.",
-        "tech": ["C#", ".NET Core", "SQL Server", "REST/SOAP", "Azure", "Jenkins"]
+        "description": "Desenvolvimento de microsserviços em C#/.NET Core, APIs REST/SOAP e trabalho com grandes bancos de dados SQL seguindo padrões DDD."
       },
       "primeupIntern": {
         "company": "PrimeUp",
         "role": "Estagiária Full Stack",
         "period": "Abril 2019 — Novembro 2020",
-        "description": "Desenvolvimento de aplicações dinâmicas em React e Angular com integração Socket.IO e Axios para comunicação com APIs. Contribuição para automação de bibliotecas de componentes e qualidade de código com SonarQube.",
-        "tech": ["React", "Angular", "Socket.IO", "Axios", "SonarQube"]
+        "description": "Desenvolvimento de aplicações dinâmicas em React e Angular com integração Socket.IO e Axios para comunicação com APIs. Contribuição para automação de bibliotecas de componentes e qualidade de código com SonarQube."
       }
     }
   },

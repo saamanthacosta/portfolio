@@ -119,10 +119,10 @@ test('page renders every section with valid metadata and no runtime errors', asy
     ).toBeVisible()
 
     const tech = page.getByTestId(`experience-item-${toKebabCase(item.id)}-tech`)
-    if (item.tech.length > 0) {
-      await expect(tech).toBeVisible()
-    } else {
-      await expect(tech).toHaveCount(0)
+    await expect(tech).toBeVisible()
+    await expect(tech).toContainText(en.experience.techStack)
+    for (const label of item.tech) {
+      await expect(tech).toContainText(label)
     }
 
     const current = page.getByTestId(`experience-item-${toKebabCase(item.id)}-current`)

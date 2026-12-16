@@ -65,29 +65,25 @@
         "company": "Object Edge",
         "role": "Full Stack Engineer",
         "period": "September 2022 — January 2025",
-        "description": "E-commerce project development with mobile-first approach, server-side rendering, and A/B testing to optimize conversion rates.",
-        "tech": ["Vue.js", "TypeScript", "Node.js", "GraphQL", "PHP", "AWS", "CommerceTools"]
+        "description": "E-commerce project development with mobile-first approach, server-side rendering, and A/B testing to optimize conversion rates."
       },
       "personetics": {
         "company": "Personetics (via Macher Tecnologia)",
         "role": "Software Engineer",
         "period": "August 2021 — August 2022",
-        "description": "Built and maintained an accessible, internationalized React component library used across multiple projects.",
-        "tech": ["React", "TypeScript", "Redux", "Styled Components", "Storybook", "Jest"]
+        "description": "Built and maintained an accessible, internationalized React component library used across multiple projects."
       },
       "primeupTrainee": {
         "company": "PrimeUp",
         "role": "Software Engineer",
         "period": "November 2020 — September 2021",
-        "description": "Developed C#/.NET Core microservices, REST/SOAP APIs, and worked with large SQL databases following DDD patterns.",
-        "tech": ["C#", ".NET Core", "SQL Server", "REST/SOAP", "Azure", "Jenkins"]
+        "description": "Developed C#/.NET Core microservices, REST/SOAP APIs, and worked with large SQL databases following DDD patterns."
       },
       "primeupIntern": {
         "company": "PrimeUp",
         "role": "Full Stack Intern",
         "period": "April 2019 — November 2020",
-        "description": "Developed dynamic React and Angular applications with Socket.IO integration and Axios for API communication. Contributed to component library automation and code quality with SonarQube.",
-        "tech": ["React", "Angular", "Socket.IO", "Axios", "SonarQube"]
+        "description": "Developed dynamic React and Angular applications with Socket.IO integration and Axios for API communication. Contributed to component library automation and code quality with SonarQube."
       }
     }
   },
