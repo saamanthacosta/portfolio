@@ -527,7 +527,7 @@
     - `docs/testing.md` and `README.md` no longer describe a single `quality` job or sequential CI gate list, and instead accurately document the three jobs, their commands, and artifact ownership.
     - The workflow YAML is valid, every command it runs exists in `package.json`, and the local aggregate `npm run test` script is unchanged.
 
-- [ ] **23. Replace the favicon with the pink hero flower as static SVG**
+- [x] **23. Replace the favicon with the pink hero flower as static SVG**
   - Scope:
     - Edit `public/favicon.svg`: replace the entire 48×46 purple Vite-style mark (currently `#863bff` paths with `<mask>`/`<filter>`/`style` attributes) with a static, self-contained SVG recreation of the hero `RotatingFlower` bloom (`src/components/hero/RotatingFlower.vue`): 10 rounded petals at 36° increments around a common centre, using the CSS bloom's proportions relative to the flower diameter — petal box 20% × 41.667% of the bloom, `border-radius: 45%` corners, 30%-diameter centre circle, and inner circle at 62% of the centre diameter.
     - Edit `public/favicon.svg`: use the pink `variant: 1` palette from `RotatingFlower.vue`, matching its 1-based `v-for="index in 10"` alternation at `index * 36deg`: odd indexes (36°, 108°, 180°, 252°, 324°) `#e8c9c9`, even indexes (72°, 144°, 216°, 288°, 360°/0°) `#d9a8a8`; centre `#f5c542`; inner centre `#f5a542`. Keep the background transparent (no full-bleed square), omit petal shadows, and introduce no other colours.
