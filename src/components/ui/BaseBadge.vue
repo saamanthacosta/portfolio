@@ -28,7 +28,7 @@ const variantClasses = computed<string>(() => {
     case 'primary':
       return 'bg-musgo-100 dark:bg-musgo-900 text-musgo-700 dark:text-musgo-300 border-musgo-200 dark:border-musgo-700'
     case 'accent':
-      return 'bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-300 border-transparent'
+      return 'bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 border-transparent'
     case 'success':
       return 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-transparent'
     case 'warning':

@@ -36,6 +36,19 @@ describe('BaseBadge', () => {
     expect(classesOf(wrapper)).toContain(token)
   })
 
+  it('uses the accessible accent foreground token', () => {
+    const { wrapper } = mountComponent(BaseBadge, {
+      props: { variant: 'accent' },
+      slots: { default: 'Current' },
+    })
+    const classes = classesOf(wrapper)
+    expect(classes).toContain('text-pink-700')
+    expect(classes).not.toContain('text-pink-600')
+    expect(classes).toContain('bg-pink-100')
+    expect(classes).toContain('dark:bg-pink-900/40')
+    expect(classes).toContain('dark:text-pink-300')
+  })
+
   it('applies compact sizing', () => {
     const { wrapper } = mountComponent(BaseBadge, {
       props: { size: 'compact' },
