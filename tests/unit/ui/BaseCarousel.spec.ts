@@ -1,6 +1,7 @@
 import { h, nextTick } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import BaseCarousel from '@/components/ui/BaseCarousel.vue'
+import BaseIcon from '@/components/ui/BaseIcon.vue'
 import { mountComponent } from '../helpers/mount'
 import { expectNoA11yViolations } from '../helpers/a11y'
 
@@ -215,7 +216,7 @@ describe('BaseCarousel', () => {
     const { wrapper } = mountCarousel({ testId: 'demo' })
     const toggle = wrapper.get('[data-testid="demo-carousel-autoplay"]')
     expect(toggle.attributes('aria-label')).toBe('Pause slideshow')
-    expect(toggle.get('path').attributes('d')).toBe('M10 4H6v16h4zM18 4h-4v16h4z')
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('pause')
 
     vi.advanceTimersByTime(4999)
     await nextTick()
@@ -279,14 +280,14 @@ describe('BaseCarousel', () => {
 
     await toggle.trigger('click')
     expect(toggle.attributes('aria-label')).toBe('Play slideshow')
-    expect(toggle.get('path').attributes('d')).toBe('M6 4l14 8-14 8z')
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('play')
     vi.advanceTimersByTime(5000)
     await nextTick()
     expect(activeSlide(wrapper).attributes('data-testid')).toBe('demo-carousel-slide-a')
 
     await toggle.trigger('click')
     expect(toggle.attributes('aria-label')).toBe('Pause slideshow')
-    expect(toggle.get('path').attributes('d')).toBe('M10 4H6v16h4zM18 4h-4v16h4z')
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('pause')
     vi.advanceTimersByTime(5000)
     await nextTick()
     expect(activeSlide(wrapper).attributes('data-testid')).toBe('demo-carousel-slide-b')

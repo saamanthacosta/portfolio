@@ -5,7 +5,6 @@ import { useI18n } from '../../i18n'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseDropdown from '../ui/BaseDropdown.vue'
-import { icons } from '../ui/icons'
 
 type ThemeIcon = 'sun' | 'moon' | 'monitor'
 
@@ -66,9 +65,7 @@ const selectTheme = (themeValue: Theme) => {
         :title="label"
         @keydown.tab="close"
       >
-      <BaseIcon size="md" decorative>
-        <path v-for="(d, pathIndex) in icons[icon]" :key="pathIndex" :d="d" />
-      </BaseIcon>
+      <BaseIcon :name="icon" size="md" decorative />
       </BaseButton>
     </template>
 
@@ -93,13 +90,9 @@ const selectTheme = (themeValue: Theme) => {
             ? 'text-primary bg-musgo-50 dark:bg-musgo-900/30'
             : 'text-text hover:bg-surface-muted'"
         >
-          <BaseIcon size="sm" decorative>
-            <path v-for="(d, pathIndex) in icons[option.icon]" :key="pathIndex" :d="d" />
-          </BaseIcon>
+          <BaseIcon :name="option.icon" size="sm" decorative />
           <span>{{ option.label }}</span>
-          <BaseIcon v-if="theme === option.value" size="sm" class="ml-auto text-primary" decorative>
-            <path v-for="(d, pathIndex) in icons.check" :key="pathIndex" :d="d" />
-          </BaseIcon>
+          <BaseIcon v-if="theme === option.value" name="check" size="sm" class="ml-auto text-primary" decorative />
         </button>
       </div>
     </template>

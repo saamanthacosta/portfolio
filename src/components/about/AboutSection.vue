@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n'
 import type en from '../../i18n/en.json'
 import type { MessageKey } from '../../i18n/messages'
 import { skills } from '../../data/experience'
+import type { IconName } from '../ui/icons'
 import { revealClasses, revealDelay } from '../../utils/reveal'
 import { yearsOfExperience as countYearsOfExperience } from '../../utils/experience'
 import BaseCard from '../ui/BaseCard.vue'
@@ -14,13 +15,13 @@ import BaseTypography from '../ui/BaseTypography.vue'
 
 interface Highlight {
   key: keyof typeof en.about.highlights
-  icon: string
+  icon: IconName
 }
 
 interface Stat {
   key: string
   value: string
-  icon: string[]
+  icon: IconName
   label: MessageKey
   compact?: boolean
   wide?: boolean
@@ -31,30 +32,10 @@ defineOptions({ inheritAttrs: false })
 const { t } = useI18n()
 
 const highlights: Highlight[] = [
-  { key: 'a11y', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
-  { key: 'i18n', icon: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4' },
-  {
-    key: 'components',
-    icon: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
-  },
-  { key: 'performance', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
-]
-
-const globeIcon = [
-  'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',
-  'M2 12h20',
-  'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
-]
-
-const locationIcon = [
-  'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z',
-  'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-]
-
-const graduationCapIcon = [
-  'M22 10 12 5 2 10l10 5 10-5Z',
-  'M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5',
-  'M22 10v6',
+  { key: 'a11y', icon: 'accessibility' },
+  { key: 'i18n', icon: 'languages' },
+  { key: 'components', icon: 'boxes' },
+  { key: 'performance', icon: 'zap' },
 ]
 
 // Years since the earliest role start date, rounded down (e.g. Apr 2019 → 7 in late 2026).
@@ -72,38 +53,31 @@ const stats = computed<Stat[]>(() => {
       key: 'years',
       value: `${yearsOfExperience.value}+`,
       label: 'about.stats.years',
-      icon: [
-        'M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',
-        'M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z',
-      ],
+      icon: 'briefcase',
     },
     {
       key: 'technologies',
       value: technologies,
       label: 'about.stats.technologies',
-      icon: [
-        'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z',
-        'm22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65',
-        'm22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65',
-      ],
+      icon: 'layers',
     },
     {
       key: 'portuguese',
       value: t('about.languages.portugueseLevel'),
       label: 'about.languages.portuguese',
-      icon: globeIcon,
+      icon: 'globe',
     },
     {
       key: 'english',
       value: t('about.languages.englishLevel'),
       label: 'about.languages.english',
-      icon: globeIcon,
+      icon: 'globe',
     },
     {
       key: 'location',
       value: t('hero.location'),
       label: 'about.location',
-      icon: locationIcon,
+      icon: 'mapPin',
       compact: true,
       wide: true,
     },
@@ -150,9 +124,7 @@ const stats = computed<Stat[]>(() => {
               >
                 <div class="flex items-center gap-3">
                   <BaseIconBox v-slot="{ iconSize }">
-                    <BaseIcon :size="iconSize" decorative>
-                      <path :d="item.icon" />
-                    </BaseIcon>
+                    <BaseIcon :name="item.icon" :size="iconSize" decorative />
                   </BaseIconBox>
                   <BaseTypography as="small-body" variant="muted" class="font-medium min-w-0 break-words">
                     {{ t(`about.highlights.${item.key}`) }}
@@ -195,9 +167,7 @@ const stats = computed<Stat[]>(() => {
                     {{ stat.value }}
                   </BaseTypography>
                   <BaseIconBox size="sm" v-slot="{ iconSize }">
-                    <BaseIcon :size="iconSize" decorative>
-                      <path v-for="(d, pathIndex) in stat.icon" :key="pathIndex" :d="d" />
-                    </BaseIcon>
+                    <BaseIcon :name="stat.icon" :size="iconSize" decorative />
                   </BaseIconBox>
                 </div>
                 <BaseTypography as="small-body" variant="muted" class="mt-2 block">
@@ -218,9 +188,7 @@ const stats = computed<Stat[]>(() => {
               >
                 <div class="flex items-start gap-3">
                   <BaseIconBox size="sm" v-slot="{ iconSize }">
-                    <BaseIcon :size="iconSize" decorative>
-                      <path v-for="(d, pathIndex) in graduationCapIcon" :key="pathIndex" :d="d" />
-                    </BaseIcon>
+                    <BaseIcon name="graduationCap" :size="iconSize" decorative />
                   </BaseIconBox>
                   <div class="min-w-0">
                     <BaseTypography as="caption" variant="muted">

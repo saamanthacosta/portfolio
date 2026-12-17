@@ -161,9 +161,7 @@ const onTouchEnd = (event: TouchEvent): void => {
         :data-testid="testId ? `${testId}-carousel-prev` : undefined"
         @click="prev"
       >
-        <BaseIcon decorative>
-          <path d="M15 18l-6-6 6-6" />
-        </BaseIcon>
+        <BaseIcon name="chevronLeft" decorative />
       </BaseButton>
 
       <div class="flex items-center">
@@ -190,9 +188,7 @@ const onTouchEnd = (event: TouchEvent): void => {
         :data-testid="testId ? `${testId}-carousel-next` : undefined"
         @click="next"
       >
-        <BaseIcon decorative>
-          <path d="M9 18l6-6-6-6" />
-        </BaseIcon>
+        <BaseIcon name="chevronRight" decorative />
       </BaseButton>
 
       <BaseButton
@@ -202,9 +198,7 @@ const onTouchEnd = (event: TouchEvent): void => {
         :data-testid="testId ? `${testId}-carousel-autoplay` : undefined"
         @click="toggleAutoplay"
       >
-        <BaseIcon decorative>
-          <path :d="isPaused ? 'M6 4l14 8-14 8z' : 'M10 4H6v16h4zM18 4h-4v16h4z'" />
-        </BaseIcon>
+        <BaseIcon :name="isPaused ? 'play' : 'pause'" decorative />
       </BaseButton>
     </div>
   </div>

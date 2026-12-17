@@ -6,7 +6,6 @@ import { yearsOfExperience } from '../../utils/experience'
 import BaseButton from '../ui/BaseButton.vue'
 import BaseIcon from '../ui/BaseIcon.vue'
 import BaseTypography from '../ui/BaseTypography.vue'
-import { icons } from '../ui/icons'
 import PetalLeaf from './PetalLeaf.vue'
 import RotatingFlower from './RotatingFlower.vue'
 
@@ -185,9 +184,7 @@ const displayedSegments = computed(() => {
         size="lg"
       >
         {{ t('hero.cta') }}
-        <BaseIcon size="md" decorative>
-          <path v-for="(d, pathIndex) in icons.arrowRight" :key="pathIndex" :d="d" />
-        </BaseIcon>
+        <BaseIcon name="arrowRight" size="md" decorative />
       </BaseButton>
     </div>
 
@@ -197,10 +194,19 @@ const displayedSegments = computed(() => {
       class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center rounded-full p-2 text-muted transition-colors hover:text-musgo-600 dark:hover:text-musgo-300"
     >
       <span class="sr-only">{{ t('hero.scrollCue') }}</span>
-      <BaseIcon size="lg" decorative>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="w-6 h-6"
+        aria-hidden="true"
+      >
         <rect x="7" y="2" width="10" height="18" rx="5" />
         <path d="M12 6v2" class="animate-scroll-wheel" />
-      </BaseIcon>
+      </svg>
     </a>
   </section>
 </template>

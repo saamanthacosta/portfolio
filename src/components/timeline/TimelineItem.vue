@@ -105,10 +105,7 @@ const { onMouseEnter, onMouseLeave } = useAnimeHover(cardRef)
               :bordered="false"
               class="flex items-center gap-2 text-sm text-muted mb-4"
             >
-              <BaseIcon class="flex-shrink-0 text-pink-500 dark:text-pink-400" size="sm" decorative>
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </BaseIcon>
+              <BaseIcon class="flex-shrink-0 text-pink-500 dark:text-pink-400" name="lock" size="sm" decorative />
               <span>{{ t('experience.confidential') }}</span>
             </BaseCard>
 

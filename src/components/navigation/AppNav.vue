@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from '../../i18n'
 import type en from '../../i18n/en.json'
 import BaseButton from '../ui/BaseButton.vue'
+import BaseIcon from '../ui/BaseIcon.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import LanguageToggle from './LanguageToggle.vue'
 
@@ -94,20 +95,7 @@ const headerClasses = computed<string>(() =>
           @click="toggleMobileMenu"
           @keydown.esc="closeMobileMenuAndRestoreFocus"
         >
-          <span class="flex flex-col gap-1.5">
-            <span
-              class="block w-6 h-0.5 bg-current transition-[opacity,transform] duration-150"
-              :class="isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''"
-            />
-            <span
-              class="block w-6 h-0.5 bg-current transition-[opacity,transform] duration-150"
-              :class="isMobileMenuOpen ? 'opacity-0' : ''"
-            />
-            <span
-              class="block w-6 h-0.5 bg-current transition-[opacity,transform] duration-150"
-              :class="isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''"
-            />
-          </span>
+          <BaseIcon :name="isMobileMenuOpen ? 'close' : 'menu'" size="md" decorative />
         </BaseButton>
       </div>
     </div>

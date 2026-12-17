@@ -1,7 +1,7 @@
 import { nextTick } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ThemeToggle from '@/components/navigation/ThemeToggle.vue'
-import { icons } from '@/components/ui/icons'
+import BaseIcon from '@/components/ui/BaseIcon.vue'
 import { mountComponent } from '../helpers/mount'
 import { expectNoA11yViolations } from '../helpers/a11y'
 
@@ -24,7 +24,7 @@ describe('ThemeToggle', () => {
     expect(toggle.attributes('aria-expanded')).toBe('false')
     expect(toggle.attributes('aria-controls')).toBe('theme-menu')
     expect(toggle.attributes('aria-haspopup')).toBe('menu')
-    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.monitor])
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('monitor')
     expect(wrapper.find('[data-testid="theme-menu"]').exists()).toBe(false)
   })
 
@@ -40,6 +40,13 @@ describe('ThemeToggle', () => {
     expect(wrapper.findAll('[role="menuitemradio"]')).toHaveLength(3)
     expect(optionOf(wrapper, 'light').attributes('aria-checked')).toBe('false')
     expect(optionOf(wrapper, 'system').attributes('aria-checked')).toBe('true')
+    expect(optionOf(wrapper, 'light').findComponent(BaseIcon).props('name')).toBe('sun')
+    expect(optionOf(wrapper, 'dark').findComponent(BaseIcon).props('name')).toBe('moon')
+    expect(
+      optionOf(wrapper, 'system')
+        .findAllComponents(BaseIcon)
+        .map((icon: { props: (name: string) => unknown }) => icon.props('name')),
+    ).toEqual(['monitor', 'check'])
     expect(document.activeElement).toBe(optionOf(wrapper, 'system').element)
   })
 
@@ -80,18 +87,18 @@ describe('ThemeToggle', () => {
 
     await select('light')
     expect(toggle.attributes('aria-label')).toBe('Light mode')
-    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.sun])
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('sun')
     expect(document.documentElement.classList.contains('dark')).toBe(false)
 
     await select('dark')
     expect(toggle.attributes('aria-label')).toBe('Dark mode')
-    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.moon])
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('moon')
     expect(document.documentElement.classList.contains('dark')).toBe(true)
     expect(localStorage.getItem('portfolio-theme')).toBe('dark')
 
     await select('system')
     expect(toggle.attributes('aria-label')).toBe('System mode')
-    expect(toggle.findAll('path').map((path) => path.attributes('d'))).toEqual([...icons.monitor])
+    expect(toggle.findComponent(BaseIcon).props('name')).toBe('monitor')
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 

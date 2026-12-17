@@ -11,15 +11,16 @@ describe('BaseIcon', () => {
 
   it('renders the md size and is decorative by default', () => {
     const { wrapper } = mountComponent(BaseIcon, {
-      slots: { default: '<path d="M0 0" />' },
+      props: { name: 'sun' },
     })
     const svg = wrapper.get('svg')
     expect(svg.classes()).toContain('w-5')
     expect(svg.classes()).toContain('h-5')
+    expect(svg.classes()).toContain('lucide-sun-icon')
     expect(svg.attributes('aria-hidden')).toBe('true')
     expect(svg.attributes('role')).toBeUndefined()
     expect(svg.attributes('stroke-width')).toBe('2')
-    expect(svg.findAll('path')).toHaveLength(1)
+    expect(svg.findAll('path').length).toBeGreaterThan(0)
   })
 
   it.each([
@@ -28,12 +29,12 @@ describe('BaseIcon', () => {
     ['lg', 'w-6'],
     ['xl', 'w-8'],
   ] as const)('applies the %s size', (size, token) => {
-    const { wrapper } = mountComponent(BaseIcon, { props: { size } })
+    const { wrapper } = mountComponent(BaseIcon, { props: { name: 'sun', size } })
     expect(wrapper.get('svg').classes()).toContain(token)
   })
 
   it('applies a numeric size as inline width and height', () => {
-    const { wrapper } = mountComponent(BaseIcon, { props: { size: 32 } })
+    const { wrapper } = mountComponent(BaseIcon, { props: { name: 'sun', size: 32 } })
     const svg = wrapper.get('svg')
     expect(svg.attributes('style')).toContain('width: 32px')
     expect(svg.attributes('style')).toContain('height: 32px')
@@ -42,7 +43,7 @@ describe('BaseIcon', () => {
 
   it('uses label as the accessible name', () => {
     const { wrapper } = mountComponent(BaseIcon, {
-      props: { decorative: false, label: 'Star' },
+      props: { name: 'sun', decorative: false, label: 'Star' },
     })
     const svg = wrapper.get('svg')
     expect(svg.attributes('role')).toBe('img')
@@ -53,7 +54,7 @@ describe('BaseIcon', () => {
   it('derives the title id from useId without Math.random and links it via aria-labelledby', () => {
     const random = vi.spyOn(Math, 'random')
     const { wrapper } = mountComponent(BaseIcon, {
-      props: { decorative: false, title: 'Star icon' },
+      props: { name: 'sun', decorative: false, title: 'Star icon' },
     })
     const svg = wrapper.get('svg')
     const title = wrapper.get('title')
@@ -70,8 +71,8 @@ describe('BaseIcon', () => {
     const { wrapper } = mountComponent({
       render: () =>
         h('div', [
-          h(BaseIcon, { decorative: false, title: 'First icon' }),
-          h(BaseIcon, { decorative: false, title: 'Second icon' }),
+          h(BaseIcon, { name: 'sun', decorative: false, title: 'First icon' }),
+          h(BaseIcon, { name: 'sun', decorative: false, title: 'Second icon' }),
         ]),
     })
     const titles = wrapper.findAll('title')
@@ -85,7 +86,7 @@ describe('BaseIcon', () => {
 
   it('keeps label as the accessible name when both title and label are present', () => {
     const { wrapper } = mountComponent(BaseIcon, {
-      props: { decorative: false, title: 'Star icon', label: 'Star' },
+      props: { name: 'sun', decorative: false, title: 'Star icon', label: 'Star' },
     })
     const svg = wrapper.get('svg')
 
@@ -95,19 +96,21 @@ describe('BaseIcon', () => {
   })
 
   it('renders a title with img semantics even without the decorative flag', () => {
-    const { wrapper } = mountComponent(BaseIcon, { props: { title: 'Hidden' } })
+    const { wrapper } = mountComponent(BaseIcon, { props: { name: 'sun', title: 'Hidden' } })
     const svg = wrapper.get('svg')
     expect(svg.attributes('role')).toBe('img')
     expect(wrapper.get('title').text()).toBe('Hidden')
   })
 
   it('renders no title element by default', () => {
-    const { wrapper } = mountComponent(BaseIcon)
+    const { wrapper } = mountComponent(BaseIcon, { props: { name: 'sun' } })
     expect(wrapper.find('title').exists()).toBe(false)
   })
 
   it('is not decorative without the decorative flag', () => {
-    const { wrapper } = mountComponent(BaseIcon, { props: { decorative: false } })
+    const { wrapper } = mountComponent(BaseIcon, {
+      props: { name: 'sun', decorative: false },
+    })
     const svg = wrapper.get('svg')
     expect(svg.attributes('role')).toBe('img')
     expect(svg.attributes('aria-label')).toBeUndefined()
@@ -115,7 +118,7 @@ describe('BaseIcon', () => {
 
   it('applies a custom stroke width and forwards attributes', () => {
     const { wrapper } = mountComponent(BaseIcon, {
-      props: { strokeWidth: 1.5 },
+      props: { name: 'sun', strokeWidth: 1.5 },
       attrs: { 'data-testid': 'icon', class: 'text-red-500' },
     })
     const svg = wrapper.get('svg')
@@ -126,8 +129,7 @@ describe('BaseIcon', () => {
 
   it('has no a11y violations', async () => {
     const { wrapper } = mountComponent(BaseIcon, {
-      props: { decorative: false, label: 'Star' },
-      slots: { default: '<path d="M0 0" />' },
+      props: { name: 'sun', decorative: false, label: 'Star' },
     })
     await expectNoA11yViolations(wrapper.element)
   })

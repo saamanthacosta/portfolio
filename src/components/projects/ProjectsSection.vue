@@ -64,11 +64,7 @@ onUnmounted(() => {
         :style="{ transitionDelay: revealDelay(0.3) }"
         :class="revealScaleClasses(isVisible)"
       >
-        <BaseIcon class="text-muted mb-4" :size="80" decorative>
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="M21 15l-5-5L5 21" />
-        </BaseIcon>
+        <BaseIcon class="text-muted mb-4" name="image" :size="80" decorative />
 
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
           <div class="absolute top-[10%] left-[10%] w-10 h-10 bg-pink-100 dark:bg-pink-900/30 rounded-full opacity-30" />
@@ -104,11 +100,7 @@ onUnmounted(() => {
 
             <div class="flex items-center gap-3 mb-4">
               <BaseIconBox v-slot="{ iconSize }">
-                <BaseIcon :size="iconSize" decorative>
-                  <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
-                  <path d="M9 3v15" />
-                  <path d="M15 6v15" />
-                </BaseIcon>
+                <BaseIcon name="map" :size="iconSize" decorative />
               </BaseIconBox>
               <BaseTypography
                 as="h3"
@@ -150,11 +142,7 @@ onUnmounted(() => {
                 rel="noopener noreferrer"
                 :data-testid="`projects-item-${item.id}-live`"
               >
-                <BaseIcon size="sm" decorative>
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14L21 3" />
-                </BaseIcon>
+                <BaseIcon name="externalLink" size="sm" decorative />
                 {{ t('projects.viewLive') }}
               </BaseButton>
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import SkillsSection from '@/components/skills/SkillsSection.vue'
 import BaseCard from '@/components/ui/BaseCard.vue'
+import BaseIcon from '@/components/ui/BaseIcon.vue'
 import { mountComponent } from '../helpers/mount'
 import { mockIntersectionObserver, type IntersectionObserverMock } from '../helpers/observer'
 import { expectNoA11yViolations } from '../helpers/a11y'
@@ -31,16 +32,19 @@ describe('SkillsSection', () => {
     expect(wrapper.get('[data-testid="skills-category-ai"]').text()).toContain('AI')
   })
 
-  it('renders the category icons', () => {
+  it('renders the category Lucide icons', () => {
     const { wrapper } = mountComponent(SkillsSection)
-    const paths = (category: string): number =>
-      wrapper.get(`[data-testid="skills-category-${category}"]`).findAll('path').length
-    expect(paths('frontend')).toBe(3)
-    expect(paths('backend')).toBe(2)
-    expect(paths('cloud')).toBe(1)
-    expect(paths('database')).toBe(1)
-    expect(paths('testing')).toBe(1)
-    expect(paths('ai')).toBe(1)
+    const iconName = (category: string): unknown =>
+      wrapper
+        .get(`[data-testid="skills-category-${category}"]`)
+        .findComponent(BaseIcon)
+        .props('name')
+    expect(iconName('frontend')).toBe('monitor')
+    expect(iconName('backend')).toBe('settings')
+    expect(iconName('cloud')).toBe('cloud')
+    expect(iconName('database')).toBe('database')
+    expect(iconName('testing')).toBe('listChecks')
+    expect(iconName('ai')).toBe('sparkles')
   })
 
   it('renders every skill badge with a translated label', () => {

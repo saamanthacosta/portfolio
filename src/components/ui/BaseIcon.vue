@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, useAttrs, useId } from 'vue'
+import { icons, type IconName } from './icons'
 
 defineOptions({ inheritAttrs: false })
 
 type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 interface BaseIconProps {
+  name: IconName
   size?: IconSize | number
   decorative?: boolean
   label?: string
@@ -22,6 +24,8 @@ const props = withDefaults(defineProps<BaseIconProps>(), {
 })
 
 const attrs = useAttrs()
+
+const iconComponent = computed(() => icons[props.name])
 
 const sizeClass = computed<string>(() => {
   if (typeof props.size === 'number') {
@@ -62,15 +66,11 @@ const ariaLabelledby = computed(() =>
 </script>
 
 <template>
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    :stroke-width="props.strokeWidth"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+  <component
+    :is="iconComponent"
     :class="sizeClass"
     :style="inlineStyle"
+    :stroke-width="props.strokeWidth"
     :aria-hidden="ariaHidden"
     :role="ariaRole"
     :aria-label="ariaLabel"
@@ -78,6 +78,5 @@ const ariaLabelledby = computed(() =>
     v-bind="attrs"
   >
     <title v-if="titleVisible" :id="titleId">{{ props.title }}</title>
-    <slot />
-  </svg>
+  </component>
 </template>
