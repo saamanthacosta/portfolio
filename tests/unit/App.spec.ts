@@ -59,19 +59,12 @@ describe('App', () => {
     const { wrapper } = mountComponent(App)
     const backgrounds = wrapper.findAll('main > section').map((section) => {
       const classes = section.classes()
-      if (classes.includes('bg-white')) return 'raised'
-      if (classes.includes('bg-zinc-50')) return 'default'
+      if (classes.includes('bg-section-green')) return 'green'
+      if (classes.includes('bg-section-pink')) return 'pink'
       return 'none'
     })
 
-    expect(backgrounds).toEqual([
-      'default',
-      'raised',
-      'default',
-      'raised',
-      'default',
-      'raised',
-    ])
+    expect(backgrounds).toEqual(['green', 'pink', 'green', 'pink', 'green', 'pink'])
   })
 
   it('renders the Portuguese skip link', () => {

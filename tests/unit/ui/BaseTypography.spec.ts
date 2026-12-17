@@ -13,7 +13,7 @@ describe('BaseTypography', () => {
     expect(tagOf(wrapper)).toBe('p')
     expect(wrapper.text()).toBe('Text')
     expect(wrapper.classes()).toContain('text-base')
-    expect(wrapper.classes()).toContain('text-zinc-900')
+    expect(wrapper.classes()).toContain('text-heading')
     expect(wrapper.classes()).toContain('text-left')
   })
 
@@ -80,9 +80,9 @@ describe('BaseTypography', () => {
   })
 
   it.each([
-    ['muted', 'text-zinc-500'],
-    ['primary', 'text-musgo-600'],
-    ['accent', 'text-pink-700'],
+    ['muted', 'text-muted'],
+    ['primary', 'text-primary'],
+    ['accent', 'text-accent'],
     ['inverse', 'text-white'],
   ] as const)('applies the %s variant', (variant, token) => {
     const { wrapper } = mountComponent(BaseTypography, { props: { variant } })

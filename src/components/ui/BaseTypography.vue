@@ -99,16 +99,16 @@ const typographyClasses = computed<string>(() => {
 const variantClasses = computed<string>(() => {
   switch (props.variant) {
     case 'muted':
-      return 'text-zinc-500 dark:text-zinc-400'
+      return 'text-muted'
     case 'primary':
-      return 'text-musgo-600 dark:text-musgo-400'
+      return 'text-primary'
     case 'accent':
-      return 'text-pink-700 dark:text-pink-400'
+      return 'text-accent'
     case 'inverse':
       return 'text-white'
     case 'default':
     default:
-      return 'text-zinc-900 dark:text-zinc-50'
+      return 'text-heading'
   }
 })
 

@@ -79,14 +79,14 @@ describe('BaseSection', () => {
 
   it('applies the raised background', () => {
     const { wrapper } = mountComponent(BaseSection, { props: { bg: 'raised' } })
-    expect(wrapper.get('section').classes()).toContain('bg-white')
+    expect(wrapper.get('section').classes()).toContain('bg-section-pink')
   })
 
   it('applies the default background and the section id', () => {
     const { wrapper } = mountComponent(BaseSection, { props: { id: 'about' } })
     const section = wrapper.get('section')
     expect(section.attributes('id')).toBe('about')
-    expect(section.classes()).toContain('bg-zinc-50')
+    expect(section.classes()).toContain('bg-section-green')
   })
 
   it('marks the section as an anchor target with a navbar-relative offset', () => {

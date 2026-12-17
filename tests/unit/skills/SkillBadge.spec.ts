@@ -12,7 +12,7 @@ describe('SkillBadge', () => {
     expect(badge.element.tagName).toBe('SPAN')
     expect(badge.attributes('tabindex')).toBeUndefined()
     expect(badge.text()).toBe('HTML/CSS')
-    expect(badge.classes()).toContain('bg-zinc-100')
+    expect(badge.classes()).toContain('bg-surface-muted')
     expect(badge.classes()).toContain('rounded-lg')
     expect(badge.classes()).toContain('transition-colors')
   })
@@ -44,7 +44,7 @@ describe('SkillBadge', () => {
       props: { label: 'vue', category: 'unknown' },
     })
     const badge = wrapper.get('[data-testid="skills-badge-unknown-vue"]')
-    expect(badge.classes()).toContain('bg-zinc-100')
+    expect(badge.classes()).toContain('bg-surface-muted')
     expect(badge.classes().some((token) => token.startsWith('hover:bg-'))).toBe(false)
   })
 

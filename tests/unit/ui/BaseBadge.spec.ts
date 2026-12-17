@@ -11,8 +11,8 @@ describe('BaseBadge', () => {
     const { wrapper } = mountComponent(BaseBadge, { slots: { default: 'Tag' } })
     const classes = classesOf(wrapper)
     expect(wrapper.text()).toBe('Tag')
-    expect(classes).toContain('bg-zinc-100')
-    expect(classes).toContain('border-zinc-200')
+    expect(classes).toContain('bg-surface-muted')
+    expect(classes).toContain('border-border')
     expect(classes).toContain('px-3')
     expect(classes).toContain('py-1.5')
     expect(classes).toContain('rounded-lg')
@@ -83,7 +83,7 @@ describe('BaseBadge', () => {
       slots: { default: 'Tag' },
     })
     expect(wrapper.get('[data-testid="badge"]').classes()).toContain('custom-class')
-    expect(wrapper.get('[data-testid="badge"]').classes()).toContain('bg-zinc-100')
+    expect(wrapper.get('[data-testid="badge"]').classes()).toContain('bg-surface-muted')
   })
 
   it('has no a11y violations', async () => {

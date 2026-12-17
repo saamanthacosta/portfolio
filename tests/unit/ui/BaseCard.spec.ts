@@ -8,7 +8,7 @@ describe('BaseCard', () => {
     const { wrapper } = mountComponent(BaseCard, { slots: { default: 'Body' } })
     const card = wrapper.get('div')
     expect(card.text()).toBe('Body')
-    expect(card.classes()).toContain('bg-white')
+    expect(card.classes()).toContain('bg-surface-raised')
     expect(card.classes()).toContain('p-6')
     expect(card.classes()).toContain('rounded-2xl')
     expect(card.classes()).toContain('border')
@@ -17,9 +17,9 @@ describe('BaseCard', () => {
   })
 
   it.each([
-    ['muted', 'bg-zinc-50'],
+    ['muted', 'bg-surface-muted'],
     ['dashed', 'border-dashed'],
-    ['solid', 'border-zinc-200'],
+    ['solid', 'border-border'],
   ] as const)('renders the %s variant', (variant, token) => {
     const { wrapper } = mountComponent(BaseCard, {
       props: { variant },
@@ -85,7 +85,11 @@ describe('BaseCard', () => {
       props: { hoverable: true, hoverEffect: 'calm' },
       slots: { default: 'Body' },
     })
-    expect(wrapper.get('div').classes()).toContain('motion-safe:hover:border-musgo-300')
+    const classes = wrapper.get('div').classes()
+    expect(classes).toContain('motion-safe:hover:border-musgo-300')
+    expect(classes).toContain('motion-safe:hover:bg-musgo-50')
+    expect(classes).toContain('dark:motion-safe:hover:border-musgo-400')
+    expect(classes).toContain('dark:motion-safe:hover:bg-musgo-800/40')
   })
 
   it('applies a custom calm hover tint', () => {

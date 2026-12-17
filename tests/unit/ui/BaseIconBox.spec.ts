@@ -23,7 +23,7 @@ describe('BaseIconBox', () => {
         'bg-musgo-100',
         'dark:bg-musgo-900',
         'text-musgo-600',
-        'dark:text-musgo-400',
+        'dark:text-musgo-300',
         'w-10',
         'h-10',
         'rounded-lg',

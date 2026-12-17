@@ -13,6 +13,8 @@ describe('BaseButton', () => {
     expect(button.classes()).toContain('hover:shadow-lg')
     expect(button.classes()).toContain('motion-safe:hover:-translate-y-0.5')
     expect(button.classes()).toContain('motion-safe:active:scale-[0.96]')
+    expect(button.classes()).toContain('focus-visible:ring-focus-ring')
+    expect(button.classes()).toContain('focus-visible:ring-offset-page')
     expect(button.classes()).toContain('px-4')
   })
 
@@ -100,7 +102,7 @@ describe('BaseButton', () => {
       props: { variant: 'secondary' },
       slots: { default: 'Secondary' },
     })
-    expect(wrapper.get('button').classes()).toContain('bg-zinc-100')
+    expect(wrapper.get('button').classes()).toContain('bg-surface-muted')
   })
 
   it('renders the ghost variant', () => {
@@ -108,7 +110,7 @@ describe('BaseButton', () => {
       props: { variant: 'ghost' },
       slots: { default: 'Ghost' },
     })
-    expect(wrapper.get('button').classes()).toContain('text-zinc-700')
+    expect(wrapper.get('button').classes()).toContain('text-text')
   })
 
   it('renders the icon variant regardless of size', () => {

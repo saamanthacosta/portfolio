@@ -123,10 +123,11 @@ describe('BaseCarousel', () => {
     expect(dotA.attributes('aria-current')).toBe('true')
     expect(dotB.attributes('aria-current')).toBeUndefined()
     expect(dotA.get('span').classes()).toContain('bg-musgo-600')
-    expect(dotB.get('span').classes()).toContain('bg-zinc-400')
+    expect(dotB.get('span').classes()).toContain('bg-muted/50')
     expect(dotA.classes()).toContain('h-11')
     expect(dotA.classes()).toContain('w-11')
-    expect(dotA.classes()).toContain('focus-visible:ring-musgo-500')
+    expect(dotA.classes()).toContain('focus-visible:ring-focus-ring')
+    expect(dotA.classes()).toContain('focus-visible:ring-offset-page')
 
     await prev.trigger('click')
     expect(activeSlide(wrapper).attributes('data-testid')).toBe('demo-carousel-slide-c')

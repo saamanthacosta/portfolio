@@ -36,13 +36,13 @@ const attrs = useAttrs()
 const variantClasses = computed<string>(() => {
   switch (props.variant) {
     case 'default':
-      return 'bg-white dark:bg-zinc-900'
+      return 'bg-surface-raised'
     case 'muted':
-      return 'bg-zinc-50 dark:bg-zinc-800'
+      return 'bg-surface-muted'
     case 'dashed':
-      return 'bg-zinc-50 dark:bg-zinc-800'
+      return 'bg-surface-muted'
     case 'solid':
-      return 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700'
+      return 'bg-surface-raised'
   }
 })
 
@@ -78,9 +78,9 @@ const radiusClasses = computed<string>(() => {
 const borderClasses = computed<string>(() => {
   if (!props.bordered) return ''
   if (props.variant === 'dashed') {
-    return 'border-2 border-dashed border-zinc-300 dark:border-zinc-600'
+    return 'border-2 border-dashed border-border'
   }
-  return 'border border-zinc-200 dark:border-zinc-700'
+  return 'border border-border'
 })
 
 const hoverClasses = computed<string>(() => {
@@ -88,7 +88,7 @@ const hoverClasses = computed<string>(() => {
   if (props.hoverEffect === 'calm') {
     const tint =
       props.hoverTint ??
-      'motion-safe:hover:border-musgo-300 motion-safe:hover:bg-musgo-50 dark:motion-safe:hover:border-musgo-700 dark:motion-safe:hover:bg-musgo-900/30'
+      'motion-safe:hover:border-musgo-300 motion-safe:hover:bg-musgo-50 dark:motion-safe:hover:border-musgo-400 dark:motion-safe:hover:bg-musgo-800/40'
     return `transition-[opacity,translate,background-color,border-color] ease-out ${tint}`
   }
   return 'transition-[opacity,transform,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg'

@@ -39,10 +39,7 @@ onMounted(() => {
   observer.observe(root.value!)
 })
 
-const sectionClass =
-  props.bg === 'raised'
-    ? 'bg-white dark:bg-zinc-900'
-    : 'bg-zinc-50 dark:bg-zinc-950'
+const sectionClass = props.bg === 'raised' ? 'bg-section-pink' : 'bg-section-green'
 </script>
 
 <template>

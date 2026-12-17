@@ -34,10 +34,10 @@ const variantClasses = computed<string>(() => {
     case 'warning':
       return 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-transparent'
     case 'muted':
-      return 'bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 border-transparent'
+      return 'bg-surface-muted text-muted border-transparent'
     case 'neutral':
     default:
-      return 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
+      return 'bg-surface-muted text-text border-border'
   }
 })
 

@@ -78,8 +78,8 @@ describe('ProjectsSection', () => {
       'AWS Lambda',
     ])
     badges.forEach((badge) => {
-      expect(badge.classes()).toContain('bg-zinc-100')
-      expect(badge.classes()).toContain('border-zinc-200')
+      expect(badge.classes()).toContain('bg-surface-muted')
+      expect(badge.classes()).toContain('border-border')
       expect(badge.classes()).toContain('font-medium')
     })
 
@@ -102,7 +102,7 @@ describe('ProjectsSection', () => {
     expect(live.attributes('aria-disabled')).toBeUndefined()
     expect(live.attributes('disabled')).toBeUndefined()
     expect(live.classes()).toContain('focus-visible:ring-2')
-    expect(live.classes()).toContain('focus-visible:ring-musgo-500')
+    expect(live.classes()).toContain('focus-visible:ring-focus-ring')
     expect(live.text()).toContain('Live demo')
 
     expect(repo.element.tagName).toBe('A')
@@ -112,7 +112,7 @@ describe('ProjectsSection', () => {
     expect(repo.attributes('aria-disabled')).toBeUndefined()
     expect(repo.attributes('disabled')).toBeUndefined()
     expect(repo.classes()).toContain('focus-visible:ring-2')
-    expect(repo.classes()).toContain('focus-visible:ring-musgo-500')
+    expect(repo.classes()).toContain('focus-visible:ring-focus-ring')
     expect(repo.text()).toContain('Source code')
   })
 

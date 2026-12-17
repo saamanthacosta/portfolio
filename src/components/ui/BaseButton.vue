@@ -47,11 +47,11 @@ const variantClasses = computed<string>(() => {
         ? 'bg-musgo-700 hover:bg-musgo-800 text-white transition-[background-color,opacity,translate] duration-200 ease-out'
         : 'bg-musgo-700 hover:bg-musgo-800 text-white hover:shadow-lg transition-[background-color,box-shadow,transform] duration-200 motion-safe:hover:-translate-y-0.5'
     case 'secondary':
-      return 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-50 transition-[background-color,transform] duration-150'
+      return 'bg-surface-muted hover:bg-border text-heading transition-[background-color,transform] duration-150'
     case 'ghost':
-      return 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150'
+      return 'text-text hover:bg-surface-muted transition-[background-color,transform] duration-150'
     case 'icon':
-      return 'rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150'
+      return 'rounded-lg text-text hover:bg-surface-muted transition-[background-color,transform] duration-150'
   }
 })
 
@@ -73,7 +73,7 @@ const sizeClasses = computed<string>(() => {
 const baseClasses = computed<string>(() => {
   const shape = props.variant === 'icon' ? 'rounded-lg' : 'inline-flex items-center justify-center gap-2 rounded-full font-medium'
   const motion = props.static ? '' : 'motion-safe:active:scale-[0.96]'
-  return `cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-musgo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 ${motion} ${shape}`
+  return `cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-page ${motion} ${shape}`
 })
 
 const combinedClasses = computed<string>(() => [

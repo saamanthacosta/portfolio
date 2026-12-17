@@ -171,7 +171,7 @@ const onTouchEnd = (event: TouchEvent): void => {
           v-for="(item, index) in items"
           :key="item.id"
           type="button"
-          class="inline-flex h-11 w-11 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-musgo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+          class="inline-flex h-11 w-11 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-page"
           :aria-label="t('accessibility.carouselGoToSlide', { index: index + 1 })"
           :aria-current="index === activeIndex ? 'true' : undefined"
           :data-testid="testId ? `${testId}-carousel-dot-${item.id}` : undefined"
@@ -179,7 +179,7 @@ const onTouchEnd = (event: TouchEvent): void => {
         >
           <span
             class="block h-2.5 w-2.5 rounded-full transition-colors duration-200"
-            :class="index === activeIndex ? 'bg-musgo-600 dark:bg-musgo-400' : 'bg-zinc-400 dark:bg-zinc-500'"
+            :class="index === activeIndex ? 'bg-musgo-600 dark:bg-musgo-400' : 'bg-muted/50'"
           />
         </button>
       </div>

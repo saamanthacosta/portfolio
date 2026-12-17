@@ -29,7 +29,7 @@ const iconSize = computed<IconBoxIconSize>(() => props.size)
 
 <template>
   <span
-    class="flex items-center justify-center flex-shrink-0 bg-musgo-100 dark:bg-musgo-900 text-musgo-600 dark:text-musgo-400"
+    class="flex items-center justify-center flex-shrink-0 bg-musgo-100 dark:bg-musgo-900 text-musgo-600 dark:text-musgo-300"
     :class="sizeClasses"
   >
     <slot :icon-size="iconSize" />
