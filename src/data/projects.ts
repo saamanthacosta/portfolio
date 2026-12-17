@@ -1,7 +1,7 @@
 import type { MessageKey } from '../i18n/messages'
 
-const roadmapPoster = new URL('../assets/roadmap_use_example_poster.jpg', import.meta.url).href
-const roadmapVideo = new URL('../assets/roadmap_use_example.mp4', import.meta.url).href
+const roadmapPoster = new URL('../assets/roadmap_example_poster.jpg', import.meta.url).href
+const roadmapVideo = new URL('../assets/roadmap_example.webm', import.meta.url).href
 
 export type ProjectMediaItem =
   | {

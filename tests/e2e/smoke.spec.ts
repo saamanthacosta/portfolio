@@ -194,7 +194,7 @@ test('page renders every section with valid metadata and no runtime errors', asy
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(0)
   await expect(projectCard.locator('video')).toHaveCount(1)
-  await expect(projectCard.locator('video')).toHaveAttribute('src', /roadmap_use_example/)
+  await expect(projectCard.locator('video')).toHaveAttribute('src', /roadmap_example.*\.webm/)
 
   // No horizontal scrollbar.
   expect(

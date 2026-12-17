@@ -121,7 +121,7 @@ describe('ProjectsSection', () => {
 
     expect(wrapper.find('video').exists()).toBe(false)
     const poster = wrapper.get('[data-testid="projects-item-roadmap"] img')
-    expect(poster.attributes('src')).toContain('roadmap_use_example_poster')
+    expect(poster.attributes('src')).toContain('roadmap_example_poster')
     expect(poster.attributes('loading')).toBe('lazy')
 
     setScrollY(240)
@@ -129,8 +129,8 @@ describe('ProjectsSection', () => {
     await nextTick()
 
     const video = wrapper.get('video')
-    expect(video.attributes('src')).toContain('roadmap_use_example')
-    expect(video.attributes('poster')).toContain('roadmap_use_example_poster')
+    expect(video.attributes('src')).toContain('roadmap_example.webm')
+    expect(video.attributes('poster')).toContain('roadmap_example_poster')
     expect(video.attributes('autoplay')).toBeDefined()
     expect((video.element as HTMLVideoElement).muted).toBe(true)
     expect(video.attributes('loop')).toBeDefined()
