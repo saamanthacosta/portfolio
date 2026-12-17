@@ -30,10 +30,16 @@ const stubReducedMotion = (reducedMotion: boolean): void => {
   }))
 }
 
-const englishIntro =
-  "Hi, I'm Samantha, a Full Stack Engineer with over 7 years of experience crafting accessible, delightful experiences."
-const portugueseIntro =
-  'Oi, eu sou a Samantha, uma Engenheira Full Stack com mais de 7 anos de experiência criando experiências acessíveis e encantadoras.'
+const englishLine1 =
+  "Hi, I'm Samantha, a Full Stack Engineer with over 7 years of experience"
+const englishLine2 = 'crafting accessible, delightful experiences.'
+const englishIntro = `${englishLine1} ${englishLine2}`
+const englishReserve = `${englishLine1} \n${englishLine2}`
+const portugueseLine1 =
+  'Oi, eu sou a Samantha, uma Engenheira Full Stack com mais de 7 anos de experiência'
+const portugueseLine2 = 'criando experiências acessíveis e encantadoras.'
+const portugueseIntro = `${portugueseLine1} ${portugueseLine2}`
+const portugueseReserve = `${portugueseLine1} \n${portugueseLine2}`
 
 type Wrapper = ReturnType<typeof mountComponent>['wrapper']
 
@@ -172,13 +178,26 @@ describe('HeroSection', () => {
       'hero-cta',
       'hero-scroll-cue',
     ])
-    expect(wrapper.get('[data-testid="hero-title"]').text()).toContain('Samantha')
+    const title = wrapper.get('[data-testid="hero-title"]')
+    expect(title.text()).toContain('Samantha')
+    expect(title.classes()).toEqual(
+      expect.arrayContaining(['justify-center', 'items-center', 'text-center']),
+    )
     expect(wrapper.get('[data-testid="hero-location"]').text()).toBe('Rio de Janeiro, Brazil')
 
     const intro = wrapper.get('[data-testid="hero-intro"]')
     expect(intro.element.tagName).toBe('P')
     expect(intro.attributes('aria-hidden')).toBe('true')
+    expect(intro.attributes('data-reserve')).toBe(englishReserve)
     expect(intro.classes()).toContain('text-center')
+    expect(intro.element.parentElement?.className).toContain('w-full')
+
+    const lines = intro.findAll('[data-line]')
+    expect(lines).toHaveLength(2)
+    expect(lines[0]!.attributes('data-line')).toBe('1')
+    expect(lines[1]!.attributes('data-line')).toBe('2')
+    expect(lines[0]!.classes()).toContain('block')
+    expect(lines[1]!.classes()).toContain('block')
 
     const full = wrapper.get('[data-testid="hero-intro-full"]')
     expect(full.element.tagName).toBe('SPAN')
@@ -206,9 +225,24 @@ describe('HeroSection', () => {
       expect(highlight.classes()).not.toContain('hero-highlight-visible')
     }
 
-    vi.advanceTimersByTime(30 * (englishIntro.length - 10))
+    vi.advanceTimersByTime(30 * (englishLine1.length - 10))
+    await nextTick()
+    expect(lines[0]!.text()).toBe(englishLine1)
+    expect(lines[1]!.text()).toBe('')
+
+    vi.advanceTimersByTime(30 * 6)
+    await nextTick()
+    expect(lines[0]!.text()).toBe(englishLine1)
+    expect(lines[1]!.text()).toBe(englishLine2.slice(0, 5))
+    for (const highlight of highlights) {
+      expect(highlight.classes()).not.toContain('hero-highlight-visible')
+    }
+
+    vi.advanceTimersByTime(30 * (englishLine2.length - 5))
     await nextTick()
     expect(intro.text()).toBe(englishIntro)
+    expect(lines[0]!.text()).toBe(englishLine1)
+    expect(lines[1]!.text()).toBe(englishLine2)
     for (const highlight of highlights) {
       expect(highlight.classes()).toContain('hero-highlight')
       expect(highlight.classes()).toContain('hero-highlight-visible')
@@ -227,7 +261,11 @@ describe('HeroSection', () => {
     const cue = wrapper.get('[data-testid="hero-scroll-cue"]')
     expect(cue.element.tagName).toBe('A')
     expect(cue.attributes('href')).toBe('#projects')
-    expect(cue.get('.sr-only').text()).toBe('Scroll to see more')
+    expect(cue.text()).toBe('Scroll down')
+    expect(cue.find('.sr-only').exists()).toBe(false)
+    const cueLabel = cue.get('span')
+    expect(cueLabel.text()).toBe('Scroll down')
+    expect(cueLabel.classes()).toContain('text-xs')
     expect(cue.classes()).toEqual(
       expect.arrayContaining(['absolute', 'bottom-8', 'left-1/2', '-translate-x-1/2', 'z-10']),
     )
@@ -249,12 +287,16 @@ describe('HeroSection', () => {
   it('renders the Portuguese content', async () => {
     const { wrapper } = mountHero({ locale: 'pt-BR' })
     const intro = wrapper.get('[data-testid="hero-intro"]')
+    expect(intro.attributes('data-reserve')).toBe(portugueseReserve)
     expect(wrapper.get('[data-testid="hero-intro-full"]').text()).toBe(portugueseIntro)
 
     vi.advanceTimersByTime(30 * portugueseIntro.length)
     await nextTick()
 
     expect(intro.text()).toBe(portugueseIntro)
+    const lines = intro.findAll('[data-line]')
+    expect(lines[0]!.text()).toBe(portugueseLine1)
+    expect(lines[1]!.text()).toBe(portugueseLine2)
     const highlights = intro.findAll('.hero-highlight')
     expect(highlights).toHaveLength(2)
     for (const highlight of highlights) {
@@ -262,9 +304,9 @@ describe('HeroSection', () => {
     }
     expect(wrapper.get('[data-testid="hero-location"]').text()).toBe('Rio de Janeiro, Brasil')
     expect(wrapper.get('[data-testid="hero-cta"]').text()).toBe('Ver minha jornada')
-    expect(wrapper.get('[data-testid="hero-scroll-cue"]').get('.sr-only').text()).toBe(
-      'Role para ver mais',
-    )
+    const cue = wrapper.get('[data-testid="hero-scroll-cue"]')
+    expect(cue.text()).toBe('Role para baixo')
+    expect(cue.find('.sr-only').exists()).toBe(false)
   })
 
   it('restarts the typing when the locale changes', async () => {
@@ -279,11 +321,15 @@ describe('HeroSection', () => {
 
     const intro = wrapper.get('[data-testid="hero-intro"]')
     expect(intro.text()).toBe('')
+    expect(intro.attributes('data-reserve')).toBe(portugueseReserve)
     expect(wrapper.get('[data-testid="hero-intro-full"]').text()).toBe(portugueseIntro)
 
     vi.advanceTimersByTime(30 * portugueseIntro.length)
     await nextTick()
     expect(intro.text()).toBe(portugueseIntro)
+    const lines = intro.findAll('[data-line]')
+    expect(lines[0]!.text()).toBe(portugueseLine1)
+    expect(lines[1]!.text()).toBe(portugueseLine2)
   })
 
   it('renders the intro complete and highlighted under reduced motion', async () => {
@@ -293,6 +339,10 @@ describe('HeroSection', () => {
 
     const intro = wrapper.get('[data-testid="hero-intro"]')
     expect(intro.text()).toBe(englishIntro)
+    expect(intro.attributes('data-reserve')).toBe(englishReserve)
+    const lines = intro.findAll('[data-line]')
+    expect(lines[0]!.text()).toBe(englishLine1)
+    expect(lines[1]!.text()).toBe(englishLine2)
     const highlights = intro.findAll('.hero-highlight')
     expect(highlights).toHaveLength(2)
     for (const highlight of highlights) {

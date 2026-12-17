@@ -102,15 +102,25 @@ const getPosition = (config: FlowerPosition | LeafPosition): Record<string, stri
 
 const years = computed(() => yearsOfExperience())
 
-const introSegments = computed<{ text: string; highlight: boolean }[]>(() => [
-  { text: t('hero.intro.prefix'), highlight: false },
-  { text: t('hero.intro.role'), highlight: true },
-  { text: t('hero.intro.middle', { years: years.value }), highlight: false },
-  { text: t('hero.intro.impact'), highlight: true },
-  { text: t('hero.intro.suffix'), highlight: false },
+const introSegments = computed<{ text: string; highlight: boolean; line: 1 | 2 }[]>(() => [
+  { text: t('hero.intro.prefix'), highlight: false, line: 1 },
+  { text: t('hero.intro.role'), highlight: true, line: 1 },
+  { text: t('hero.intro.middle', { years: years.value }), highlight: false, line: 1 },
+  { text: t('hero.intro.impact'), highlight: true, line: 2 },
+  { text: t('hero.intro.suffix'), highlight: false, line: 2 },
 ])
 
 const introText = computed(() => introSegments.value.map((segment) => segment.text).join(''))
+const introReserve = computed(() =>
+  [1, 2]
+    .map((line) =>
+      introSegments.value
+        .filter((segment) => segment.line === line)
+        .map((segment) => segment.text)
+        .join(''),
+    )
+    .join('\n'),
+)
 const { visibleLength, isComplete } = useTypewriter(introText)
 
 const displayedSegments = computed(() => {
@@ -123,9 +133,14 @@ const displayedSegments = computed(() => {
       text: segment.text.slice(0, visible),
       isHighlight: segment.highlight,
       active: segment.highlight && isComplete.value,
+      line: segment.line,
     }
   })
 })
+
+const displayedLines = computed(() =>
+  [1, 2].map((line) => displayedSegments.value.filter((segment) => segment.line === line)),
+)
 </script>
 
 <template>
@@ -156,18 +171,27 @@ const displayedSegments = computed(() => {
         :rotation="leaf.rotation"
       />
     </div>
-    <div class="relative text-center z-10 max-w-3xl px-6 pt-24 pb-44 md:pt-32 md:pb-52">
-      <BaseTypography as="h1" align="center" data-testid="hero-title" class="mt-6 flex flex-col md:flex-row gap-2">
+    <div class="relative text-center z-10 w-full max-w-3xl px-6 pt-24 pb-44 md:pt-32 md:pb-52">
+      <BaseTypography as="h1" align="center" data-testid="hero-title" class="mt-6 flex flex-col md:flex-row justify-center items-center gap-2">
         <span class="block">{{ t('hero.name') }}</span>
         <span class="block text-pink-600 dark:text-pink-400">{{ t('hero.lastName') }}</span>
       </BaseTypography>
 
-      <BaseTypography as="large-body" align="center" variant="muted" data-testid="hero-intro" aria-hidden="true" class="mt-4 md:mt-2 font-medium min-h-[6rem] md:min-h-[3.5rem]">
-        <span
-          v-for="(segment, index) in displayedSegments"
-          :key="index"
-          :class="{ 'hero-highlight': segment.isHighlight, 'hero-highlight-visible': segment.active }"
-        >{{ segment.text }}</span>
+      <BaseTypography as="large-body" align="center" variant="muted" data-testid="hero-intro" aria-hidden="true" :data-reserve="introReserve" class="hero-intro relative mt-4 md:mt-2 font-medium text-center">
+        <span class="absolute inset-0 block">
+          <span
+            v-for="(line, lineIndex) in displayedLines"
+            :key="lineIndex"
+            :data-line="lineIndex + 1"
+            class="block"
+          >
+            <span
+              v-for="(segment, index) in line"
+              :key="index"
+              :class="{ 'hero-highlight': segment.isHighlight, 'hero-highlight-visible': segment.active }"
+            >{{ segment.text }}</span>
+          </span>
+        </span>
       </BaseTypography>
       <span class="sr-only" data-testid="hero-intro-full">{{ introText }}</span>
 
@@ -191,9 +215,8 @@ const displayedSegments = computed(() => {
     <a
       href="#projects"
       data-testid="hero-scroll-cue"
-      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center rounded-full p-2 text-muted transition-colors hover:text-musgo-600 dark:hover:text-musgo-300"
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 rounded-full p-2 text-muted transition-colors hover:text-musgo-600 dark:hover:text-musgo-300"
     >
-      <span class="sr-only">{{ t('hero.scrollCue') }}</span>
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -207,6 +230,16 @@ const displayedSegments = computed(() => {
         <rect x="7" y="2" width="10" height="18" rx="5" />
         <path d="M12 6v2" class="animate-scroll-wheel" />
       </svg>
+      <span class="text-xs font-medium">{{ t('hero.scrollCue') }}</span>
     </a>
   </section>
 </template>
+
+<style scoped>
+.hero-intro::before {
+  content: attr(data-reserve);
+  display: block;
+  white-space: pre-line;
+  visibility: hidden;
+}
+</style>

@@ -47,14 +47,17 @@ const expectHeroIntro = async (
   messages: typeof en | typeof ptBR,
 ): Promise<void> => {
   const intro = messages.hero.intro
-  const full =
-    intro.prefix +
-    intro.role +
-    intro.middle.replace('{years}', String(yearsOfExperience())) +
-    intro.impact +
-    intro.suffix
-  await expect(page.getByTestId('hero-intro')).toHaveText(full)
+  const line1 = intro.prefix + intro.role + intro.middle.replace('{years}', String(yearsOfExperience()))
+  const line2 = intro.impact + intro.suffix
+  const full = line1 + line2
+  const introElement = page.getByTestId('hero-intro')
+  await expect(introElement).toHaveText(full)
+  await expect(introElement.locator('[data-line="1"]')).toHaveText(line1)
+  await expect(introElement.locator('[data-line="2"]')).toHaveText(line2)
   await expect(page.getByTestId('hero-intro-full')).toHaveText(full)
+  const cue = page.getByTestId('hero-scroll-cue')
+  await expect(cue).toBeVisible()
+  await expect(cue.locator('span')).toHaveText(messages.hero.scrollCue)
   await expect(page.getByRole('link', { name: messages.hero.scrollCue })).toBeVisible()
 }
 

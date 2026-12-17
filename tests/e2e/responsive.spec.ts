@@ -35,6 +35,63 @@ const expectNoClipping = async (
   }
 }
 
+const expectHeroLayout = async (page: Page, width: number): Promise<void> => {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(page.getByTestId('hero-title')).toBeVisible()
+
+  const titleCenter = await page.evaluate(() => {
+    const title = document.querySelector('[data-testid="hero-title"]')
+    if (title === null) return null
+    const boxes = Array.from(title.querySelectorAll('span')).map((span) =>
+      span.getBoundingClientRect(),
+    )
+    if (boxes.length === 0) return null
+    const left = Math.min(...boxes.map((box) => box.left))
+    const right = Math.max(...boxes.map((box) => box.right))
+    return { unionCenter: (left + right) / 2, viewportCenter: window.innerWidth / 2 }
+  })
+  expect(titleCenter).not.toBeNull()
+  expect(Math.abs(titleCenter!.unionCenter - titleCenter!.viewportCenter)).toBeLessThanOrEqual(1)
+
+  const introLayout = await page.evaluate(() => {
+    const intro = document.querySelector('[data-testid="hero-intro"]')
+    const location = document.querySelector('[data-testid="hero-location"]')
+    if (intro === null || location === null) return null
+    const introBox = intro.getBoundingClientRect()
+    const locationBox = location.getBoundingClientRect()
+    const lines = Array.from(intro.querySelectorAll('[data-line]')).map((line) => ({
+      height: line.getBoundingClientRect().height,
+      lineHeight: parseFloat(getComputedStyle(line).lineHeight),
+    }))
+    return { lines, gap: locationBox.top - introBox.bottom }
+  })
+  expect(introLayout).not.toBeNull()
+  expect(introLayout!.gap).toBeGreaterThanOrEqual(-0.5)
+  if (width >= 768) {
+    for (const line of introLayout!.lines) {
+      expect(line.height).toBeLessThanOrEqual(line.lineHeight + 0.5)
+    }
+  }
+
+  const cue = page.getByTestId('hero-scroll-cue')
+  const cueLabel = cue.locator('span')
+  await expect(cue).toBeVisible()
+  await expect(cueLabel).toBeVisible()
+  await expect(cueLabel).toHaveText('Scroll down')
+
+  const cueBox = await cue.boundingBox()
+  const heroBox = await page.getByTestId('hero-section').boundingBox()
+  const viewportHeight = await page.evaluate(() => window.innerHeight)
+  expect(cueBox).not.toBeNull()
+  expect(heroBox).not.toBeNull()
+  expect(cueBox!.x).toBeGreaterThanOrEqual(0)
+  expect(cueBox!.x + cueBox!.width).toBeLessThanOrEqual(width + 0.5)
+  expect(cueBox!.y).toBeGreaterThanOrEqual(heroBox!.y - 0.5)
+  expect(cueBox!.y).toBeGreaterThanOrEqual(0)
+  expect(cueBox!.y + cueBox!.height).toBeLessThanOrEqual(heroBox!.y + heroBox!.height + 0.5)
+  expect(cueBox!.y + cueBox!.height).toBeLessThanOrEqual(viewportHeight + 0.5)
+}
+
 const checkLayout = async (page: Page, width: number): Promise<void> => {
   await expect
     .poll(() =>
@@ -43,6 +100,8 @@ const checkLayout = async (page: Page, width: number): Promise<void> => {
       ),
     )
     .toBe(true)
+
+  await expectHeroLayout(page, width)
 
   const toggle = page.getByTestId('nav-mobile-toggle')
   const desktopNav = page.getByTestId('nav-desktop')

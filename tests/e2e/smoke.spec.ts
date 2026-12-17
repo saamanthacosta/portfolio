@@ -94,11 +94,15 @@ test('page renders every section with valid metadata and no runtime errors', asy
   // Hero copy, typed intro, and CTA.
   const intro = composeIntro(en, yearsOfExperience())
   await expect(page.getByTestId('hero-intro')).toHaveText(intro)
+  await expect(page.getByTestId('hero-intro').locator('[data-line="2"]')).toHaveText(
+    en.hero.intro.impact + en.hero.intro.suffix,
+  )
   await expect(page.getByTestId('hero-intro-full')).toHaveText(intro)
   await expect(page.getByTestId('hero-title')).toBeVisible()
   await expect(page.getByTestId('hero-location')).toBeVisible()
   await expect(page.getByTestId('hero-cta')).toBeVisible()
   await expect(page.getByTestId('hero-scroll-cue')).toBeVisible()
+  await expect(page.getByTestId('hero-scroll-cue')).toContainText(en.hero.scrollCue)
 
   // About intro, highlights, stats, and education.
   await expect(page.getByTestId('about-description')).toBeVisible()
@@ -246,7 +250,12 @@ test.describe('hero typing with motion allowed', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     const intro = page.getByTestId('hero-intro')
     const fullIntro = composeIntro(en, yearsOfExperience())
+    const title = page.getByTestId('hero-title')
+    await expect(title).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
     const initial = (await intro.textContent()) ?? ''
+    const titleBefore = await title.boundingBox()
+    expect(titleBefore).not.toBeNull()
 
     expect(fullIntro.startsWith(initial)).toBe(true)
     expect(initial.length).toBeLessThan(fullIntro.length)
@@ -262,5 +271,13 @@ test.describe('hero typing with motion allowed', () => {
     await expect(highlights.nth(0)).toHaveClass(/hero-highlight-visible/)
     await expect(highlights.nth(1)).toHaveClass(/hero-highlight-visible/)
     await expect(page.getByTestId('hero-intro-full')).toHaveText(fullIntro)
+    await expect(intro.locator('[data-line="2"]')).toHaveText(
+      en.hero.intro.impact + en.hero.intro.suffix,
+    )
+    const titleAfter = await title.boundingBox()
+    expect(titleAfter).not.toBeNull()
+    expect(Math.abs(titleAfter!.x - titleBefore!.x)).toBeLessThanOrEqual(0.5)
+    expect(Math.abs(titleAfter!.y - titleBefore!.y)).toBeLessThanOrEqual(0.5)
+    await expect(page.getByTestId('hero-scroll-cue')).toContainText('Scroll down')
   })
 })
