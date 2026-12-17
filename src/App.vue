@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useTheme } from './composables/useTheme'
 import { useI18n } from './i18n'
+import { dismissAppLoader } from './utils/appLoader'
 
 import AppNav from './components/navigation/AppNav.vue'
 import HeroSection from './components/hero/HeroSection.vue'
@@ -14,6 +16,7 @@ import BaseTypography from './components/ui/BaseTypography.vue'
 const { t } = useI18n()
 
 useTheme()
+onMounted(dismissAppLoader)
 </script>
 
 <template>

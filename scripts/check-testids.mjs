@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Validate every `data-testid` in `src/**\/*.vue` against the grammar in
- * `docs/testing.md`.
+ * Validate every `data-testid` in `src/**\/*.vue` and `index.html` against the
+ * grammar in `docs/testing.md`.
  *
  *   ^[a-z][a-z0-9]*(-[a-z0-9]+)+$
  *
@@ -31,6 +31,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SRC_DIR = join(ROOT, 'src')
+const INDEX_HTML = join(ROOT, 'index.html')
 const GRAMMAR = /^[a-z][a-z0-9]*(-[a-z0-9]+)+$/
 
 const args = new Set(process.argv.slice(2))
@@ -143,7 +144,7 @@ const dynamicPatterns = new Set()
 const entries = []
 const violations = []
 
-for (const file of collectVueFiles(SRC_DIR)) {
+for (const file of [...collectVueFiles(SRC_DIR), INDEX_HTML]) {
   const rel = relative(ROOT, file)
   const content = readFileSync(file, 'utf8')
   const fileScope = scopeOf('', rel) // fallback scope from component name

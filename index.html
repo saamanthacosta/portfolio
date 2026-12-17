@@ -24,6 +24,158 @@
         document.documentElement.classList.toggle('dark', isDark)
       })()
     </script>
+    <!--
+      Pre-paint app loader. These styles and the markup below must paint and
+      animate before the JS bundle and Tailwind CSS arrive, so they are inline
+      and use literal hexes. Keep the palette in sync with
+      `src/assets/styles/theme.css`:
+        #5a8a5f = musgo-500 (light), #1a2a1b = musgo-900 (dark)
+        #f3aeae = pink-300, #e88a8a = pink-400, #f5c542 = flower center
+      The markup is removed by `src/utils/appLoader.ts` after mount, with a
+      5s inline failsafe for blocked or failed JS.
+    -->
+    <style>
+      #app-loader {
+        --app-loader-bg: #5a8a5f;
+        --app-loader-petal: #f3aeae;
+        --app-loader-petal-alt: #e88a8a;
+        --app-loader-center: #f5c542;
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background: var(--app-loader-bg);
+        opacity: 1;
+        transition: opacity 300ms ease;
+      }
+
+      html.dark #app-loader {
+        --app-loader-bg: #1a2a1b;
+      }
+
+      #app-loader.app-loader--leaving {
+        opacity: 0;
+      }
+
+      .app-loader__flower {
+        position: relative;
+        width: 112px;
+        height: 112px;
+      }
+
+      .app-loader__bloom {
+        position: absolute;
+        inset: 0;
+        animation: appLoaderSpin 2.4s linear infinite;
+      }
+
+      .app-loader__petal {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        width: 20%;
+        height: 41.667%;
+        transform-origin: 51% 125%;
+        transform: translate(-50%, -100%) rotate(calc(var(--i) * 51.4286deg));
+      }
+
+      .app-loader__petal-shape {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 45%;
+        background: var(--app-loader-petal);
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+        animation: appLoaderPetal 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        animation-delay: calc(var(--i) * 90ms);
+      }
+
+      .app-loader__petal:nth-child(even) .app-loader__petal-shape {
+        background: var(--app-loader-petal-alt);
+      }
+
+      .app-loader__center {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 30%;
+        height: 30%;
+        border-radius: 50%;
+        background: var(--app-loader-center);
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+        animation: appLoaderCenter 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) 500ms infinite;
+      }
+
+      @keyframes appLoaderPetal {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        30% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+        45% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        75% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes appLoaderCenter {
+        0%,
+        20% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        45% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+        60%,
+        85% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes appLoaderSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #app-loader,
+        #app-loader * {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        #app-loader .app-loader__petal-shape,
+        #app-loader .app-loader__center {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +186,45 @@
     <title>Samantha Costa | Full Stack Engineer</title>
   </head>
   <body>
+    <div id="app-loader" data-testid="app-loader" aria-hidden="true">
+      <div class="app-loader__flower">
+        <div class="app-loader__bloom">
+          <span class="app-loader__petal" style="--i: 0"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 1"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 2"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 3"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 4"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 5"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+          <span class="app-loader__petal" style="--i: 6"
+            ><span class="app-loader__petal-shape"></span
+          ></span>
+        </div>
+        <div class="app-loader__center"></div>
+      </div>
+    </div>
     <div id="app"></div>
+    <script>
+      ;(function () {
+        window.setTimeout(function () {
+          var loader = document.getElementById('app-loader')
+          if (loader) {
+            loader.remove()
+          }
+        }, 5000)
+      })()
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

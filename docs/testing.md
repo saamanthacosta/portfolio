@@ -26,7 +26,7 @@ Shared primitives (`BaseSection`, `BaseCarousel`) receive a `test-id="<scope>"` 
 
 `element` is the semantic role of the node:
 
-`section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`, `carousel`, `slide`, `prev`, `next`, `autoplay`, `dot`, `tech`, `live`, `repo`.
+`section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`, `carousel`, `slide`, `prev`, `next`, `autoplay`, `dot`, `tech`, `live`, `repo`, `loader`.
 
 The hero owns `hero-intro` (the animated sentence), `hero-intro-full` (the full sentence for screen readers) and `hero-scroll-cue` (the anchor to `#projects`). The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
 
@@ -108,6 +108,7 @@ Parts that only render in some states keep their id on the conditional node, so 
 - `projects-carousel-prev` / `projects-carousel-next` / `projects-carousel-autoplay` / `projects-carousel-dot-<id>` — only when the carousel has more than one slide. With the single `roadmap` project these controls are absent (and covered by `toHaveCount(0)` assertions in `tests/e2e/smoke.spec.ts`), while the slide still renders inside the region.
 - `projects-item-<id>-*` — one card per project record; adding a record to `src/data/projects.ts` renders another slide and card.
 - `projects-empty-state` — only when `src/data/projects.ts` exports an empty `projects` array; the E2E suite asserts it is absent with `toHaveCount(0)` and the unit suite covers the fallback with a mocked empty list.
+- `app-loader` — lives only in `index.html` before mount (`aria-hidden="true"`), fades for 300ms after the app mounts, and is removed by `dismissAppLoader`; the 5s inline failsafe also removes it when the app script never runs. Covered by `tests/e2e/loader.spec.ts`.
 
 ### Derived section ids
 
@@ -121,7 +122,7 @@ renders `data-testid="about-section"` on the `<section>` plus `about-label` / `a
 
 ## Checker: `scripts/check-testids.mjs`
 
-Zero-dependency Node ESM script. It scans `src/**/*.vue` and:
+Zero-dependency Node ESM script. It scans `src/**/*.vue` and `index.html` and:
 
 1. Collects static `data-testid="…"` values, checks each against the grammar, and fails on duplicates.
 2. Collects dynamic `:data-testid` / `v-bind:data-testid` bindings, requires a template literal, replaces each `${…}` with `x`, and validates the result against the grammar.
@@ -202,6 +203,7 @@ Each user-facing flow has a dedicated Playwright spec. Run the whole suite with 
 | Flow | Spec | What it proves |
 | --- | --- | --- |
 | Page shell, metadata, section order, all data-driven ids, no console/page errors, no horizontal overflow, reduced motion | `tests/e2e/smoke.spec.ts` | Title/meta/lang, six sections in order, experience/skills loops, animation on/off |
+| Pre-mount app loader: delayed/blocked JS, fade on mount, 5s failsafe, reduced motion, theme palette, axe | `tests/e2e/loader.spec.ts` | `app-loader` visible pre-mount with no focusable nodes, removal after mount and at 5s, light/dark colors, zero violations |
 | Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, fragment navigation to `hero-cta`, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
 | Keyboard-only journey | `tests/e2e/keyboard.spec.ts` | Zero `[tabindex]` at load/with menus open, header tab order, menu Tab traversal, arrow keys, Escape/focusout, `Shift+Tab` reverse, skip link → `hero-cta` |
 | Language switch and persistence | `tests/e2e/i18n.spec.ts` | English default, pt-BR copy + `<html lang>`, `localStorage`, reload, switch back |
