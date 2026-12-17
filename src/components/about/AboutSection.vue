@@ -99,9 +99,9 @@ const stats = computed<Stat[]>(() => {
         :class="revealClasses(isVisible)"
         :style="{ transitionDelay: revealDelay(0.15) }"
       >
-        <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-stretch">
-          <div class="flex flex-col">
-            <div class="mb-12 space-y-6">
+        <div class="grid gap-12 md:gap-x-16 md:gap-y-12 md:grid-cols-2 items-stretch">
+          <div class="flex flex-col md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-12">
+            <div class="mb-12 space-y-6 md:mb-0">
               <BaseTypography as="large-body" variant="muted" class="leading-relaxed" data-testid="about-description">
                 {{ t('about.description', { years: yearsOfExperience }) }}
               </BaseTypography>
@@ -110,7 +110,7 @@ const stats = computed<Stat[]>(() => {
               </BaseTypography>
             </div>
 
-            <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 md:mt-0 md:grid-cols-1 lg:grid-cols-2 gap-4">
               <BaseCard
                 v-for="(item, index) in highlights"
                 :key="item.key"
@@ -134,7 +134,7 @@ const stats = computed<Stat[]>(() => {
             </div>
           </div>
 
-          <div class="relative flex flex-col">
+          <div class="relative flex flex-col md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-12">
             <div
               aria-hidden="true"
               class="pointer-events-none absolute inset-0 hidden rounded-[3rem] bg-gradient-to-br from-musgo-50 to-pink-50 blur-3xl transition-[opacity,transform] duration-700 ease-out md:block dark:from-musgo-900/40 dark:to-pink-900/20"
@@ -176,13 +176,13 @@ const stats = computed<Stat[]>(() => {
               </BaseCard>
             </div>
 
-            <div class="relative z-10 mt-auto pt-3 sm:pt-4">
+            <div class="relative z-10 mt-auto pt-3 sm:pt-4 md:mt-0 md:pt-0 md:h-full">
               <BaseCard
                 variant="default"
                 padding="sm"
                 radius="sm"
                 data-testid="about-education"
-                class="transition-[opacity,transform] duration-300"
+                class="transition-[opacity,transform] duration-300 md:h-full"
                 :class="revealClasses(isVisible, 5)"
                 :style="{ transitionDelay: revealDelay(0.2 + stats.length * 0.1) }"
               >
