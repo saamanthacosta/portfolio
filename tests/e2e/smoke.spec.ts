@@ -259,6 +259,8 @@ test.describe('hero typing with motion allowed', () => {
 
     expect(fullIntro.startsWith(initial)).toBe(true)
     expect(initial.length).toBeLessThan(fullIntro.length)
+    const location = page.getByTestId('hero-location')
+    await expect(location).toHaveText('')
 
     const highlights = intro.locator('.hero-highlight')
     await expect(highlights).toHaveCount(2)
@@ -278,6 +280,13 @@ test.describe('hero typing with motion allowed', () => {
     expect(titleAfter).not.toBeNull()
     expect(Math.abs(titleAfter!.x - titleBefore!.x)).toBeLessThanOrEqual(0.5)
     expect(Math.abs(titleAfter!.y - titleBefore!.y)).toBeLessThanOrEqual(0.5)
+    await expect
+      .poll(async () => (await location.textContent()) ?? '', { timeout: 10_000 })
+      .toBe(en.hero.location)
+    const titleAfterLocation = await title.boundingBox()
+    expect(titleAfterLocation).not.toBeNull()
+    expect(Math.abs(titleAfterLocation!.x - titleBefore!.x)).toBeLessThanOrEqual(0.5)
+    expect(Math.abs(titleAfterLocation!.y - titleBefore!.y)).toBeLessThanOrEqual(0.5)
     await expect(page.getByTestId('hero-scroll-cue')).toContainText('Scroll down')
   })
 })

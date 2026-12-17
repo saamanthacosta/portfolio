@@ -73,6 +73,24 @@ const expectHeroLayout = async (page: Page, width: number): Promise<void> => {
     }
   }
 
+  const verticalCenter = await page.evaluate(() => {
+    const title = document.querySelector('[data-testid="hero-title"]')
+    const cta = document.querySelector('[data-testid="hero-cta"]')
+    const hero = document.querySelector('[data-testid="hero-section"]')
+    if (title === null || cta === null || hero === null) return null
+    const titleBox = title.getBoundingClientRect()
+    const ctaBox = cta.getBoundingClientRect()
+    const heroBox = hero.getBoundingClientRect()
+    return {
+      contentCenter: (titleBox.top + ctaBox.bottom) / 2,
+      heroCenter: heroBox.top + heroBox.height / 2,
+    }
+  })
+  expect(verticalCenter).not.toBeNull()
+  expect(
+    Math.abs(verticalCenter!.contentCenter - verticalCenter!.heroCenter),
+  ).toBeLessThanOrEqual(1)
+
   const cue = page.getByTestId('hero-scroll-cue')
   const cueLabel = cue.locator('span')
   await expect(cue).toBeVisible()

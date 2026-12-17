@@ -121,7 +121,19 @@ const introReserve = computed(() =>
     )
     .join('\n'),
 )
-const { visibleLength, isComplete } = useTypewriter(introText)
+const locationText = computed(() => t('hero.location'))
+const typedText = computed(() => introText.value + locationText.value)
+const { visibleLength } = useTypewriter(typedText)
+const isIntroComplete = computed(() => visibleLength.value >= introText.value.length)
+
+const displayedLocation = computed(() => {
+  const start = introText.value.length
+  const visible = Math.min(
+    Math.max(visibleLength.value - start, 0),
+    locationText.value.length,
+  )
+  return locationText.value.slice(0, visible)
+})
 
 const displayedSegments = computed(() => {
   let offset = 0
@@ -132,7 +144,7 @@ const displayedSegments = computed(() => {
     return {
       text: segment.text.slice(0, visible),
       isHighlight: segment.highlight,
-      active: segment.highlight && isComplete.value,
+      active: segment.highlight && isIntroComplete.value,
       line: segment.line,
     }
   })
@@ -171,8 +183,8 @@ const displayedLines = computed(() =>
         :rotation="leaf.rotation"
       />
     </div>
-    <div class="relative text-center z-10 w-full max-w-3xl px-6 pt-24 pb-44 md:pt-32 md:pb-52">
-      <BaseTypography as="h1" align="center" data-testid="hero-title" class="mt-6 flex flex-col md:flex-row justify-center items-center gap-2">
+    <div class="relative text-center z-10 w-full max-w-3xl px-6 py-28 md:py-40">
+      <BaseTypography as="h1" align="center" data-testid="hero-title" class="flex flex-col md:flex-row justify-center items-center gap-2">
         <span class="block">{{ t('hero.name') }}</span>
         <span class="block text-pink-600 dark:text-pink-400">{{ t('hero.lastName') }}</span>
       </BaseTypography>
@@ -195,9 +207,10 @@ const displayedLines = computed(() =>
       </BaseTypography>
       <span class="sr-only" data-testid="hero-intro-full">{{ introText }}</span>
 
-      <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location">
-        {{ t('hero.location') }}
+      <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location" aria-hidden="true" class="min-h-5">
+        {{ displayedLocation }}
       </BaseTypography>
+      <span class="sr-only">{{ locationText }}</span>
 
       <BaseButton
         class="mt-8"
