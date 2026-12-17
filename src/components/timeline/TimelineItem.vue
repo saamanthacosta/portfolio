@@ -39,10 +39,10 @@ const { onMouseEnter, onMouseLeave } = useAnimeHover(cardRef)
     <div class="flex gap-6 md:gap-8">
       <div class="relative flex flex-col items-center flex-shrink-0 w-8 md:w-10">
         <div
-          class="w-4 h-4 rounded-full bg-white dark:bg-zinc-800 border-2 transition-[border-color,box-shadow] duration-200 z-10"
+          class="w-4 h-4 rounded-full bg-surface-raised border-2 transition-[border-color,box-shadow] duration-200 z-10"
           :class="[
             isAccentDot
-              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_#ffffff] dark:shadow-[0_0_0_3px_#18181b]'
+              ? 'border-pink-500 dark:border-pink-400 shadow-[0_0_0_3px_var(--section-pink)]'
               : 'border-musgo-500 dark:border-musgo-400',
             item.isCurrent ? 'motion-safe:animate-pulse' : '',
           ]"
@@ -52,7 +52,7 @@ const { onMouseEnter, onMouseLeave } = useAnimeHover(cardRef)
         <div
           v-if="!isLast"
           class="absolute left-1/2 -translate-x-1/2 top-4 -bottom-6 w-0.5 origin-top"
-          :class="index === 0 ? 'bg-gradient-to-b from-pink-500 to-musgo-500 dark:from-pink-400 dark:to-musgo-500' : 'bg-musgo-500 dark:bg-musgo-400'"
+          :class="index === 0 ? 'bg-gradient-to-b from-pink-500 to-musgo-500 dark:from-pink-400 dark:to-musgo-400' : 'bg-musgo-500 dark:bg-musgo-400'"
           data-timeline-line
           :data-testid="`experience-item-${testIdKey}-connector`"
         />
@@ -103,7 +103,7 @@ const { onMouseEnter, onMouseLeave } = useAnimeHover(cardRef)
               padding="sm"
               radius="none"
               :bordered="false"
-              class="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 mb-4"
+              class="flex items-center gap-2 text-sm text-muted mb-4"
             >
               <BaseIcon class="flex-shrink-0 text-pink-500 dark:text-pink-400" size="sm" decorative>
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />

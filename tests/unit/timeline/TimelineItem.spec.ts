@@ -66,9 +66,12 @@ describe('TimelineItem', () => {
   it('renders the first item with the accent dot and gradient connector', () => {
     const { wrapper } = mountItem()
     expect(dot(wrapper).classes()).toContain('border-pink-500')
+    expect(dot(wrapper).classes()).toContain('bg-surface-raised')
+    expect(dot(wrapper).classes()).toContain('shadow-[0_0_0_3px_var(--section-pink)]')
     expect(dot(wrapper).classes()).not.toContain('motion-safe:animate-pulse')
     expect(connector(wrapper).exists()).toBe(true)
     expect(connector(wrapper).classes()).toContain('from-pink-500')
+    expect(connector(wrapper).classes()).toContain('dark:to-musgo-400')
   })
 
   it('exposes the scroll timeline hooks and no CSS reveal', () => {

@@ -77,7 +77,7 @@ const selectTheme = (themeValue: Theme) => {
         v-bind="menuAttrs"
         data-testid="theme-menu"
         :aria-label="t('accessibility.themeOptions')"
-        class="absolute right-0 mt-2 w-40 bg-white dark:bg-zinc-800 rounded-xl shadow-xl border border-zinc-200 dark:border-zinc-700 py-2 z-50"
+        class="absolute right-0 mt-2 w-40 bg-surface-raised rounded-xl shadow-xl border border-border py-2 z-50"
       >
 
         <button
@@ -90,14 +90,14 @@ const selectTheme = (themeValue: Theme) => {
           @click="selectTheme(option.value)"
           class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-100 cursor-pointer"
           :class="theme === option.value
-            ? 'text-musgo-600 dark:text-musgo-400 bg-musgo-50 dark:bg-musgo-900/30'
-            : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700'"
+            ? 'text-primary bg-musgo-50 dark:bg-musgo-900/30'
+            : 'text-text hover:bg-surface-muted'"
         >
           <BaseIcon size="sm" decorative>
             <path v-for="(d, pathIndex) in icons[option.icon]" :key="pathIndex" :d="d" />
           </BaseIcon>
           <span>{{ option.label }}</span>
-          <BaseIcon v-if="theme === option.value" size="sm" class="ml-auto text-musgo-500" decorative>
+          <BaseIcon v-if="theme === option.value" size="sm" class="ml-auto text-primary" decorative>
             <path v-for="(d, pathIndex) in icons.check" :key="pathIndex" :d="d" />
           </BaseIcon>
         </button>

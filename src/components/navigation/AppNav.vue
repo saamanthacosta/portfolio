@@ -59,12 +59,12 @@ const headerClasses = computed<string>(() =>
   <header
     ref="navRef"
     data-testid="nav-root"
-    class="fixed top-0 left-0 right-0 z-30 py-4 transition-[box-shadow] duration-200 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur-md"
+    class="fixed top-0 left-0 right-0 z-30 py-4 transition-[box-shadow] duration-200 bg-page/80 backdrop-blur-md"
     :class="headerClasses"
   >
     <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
       <a href="#" data-testid="nav-brand" class="inline-flex min-h-11 items-center font-heading text-xl cursor-pointer">
-        <span class="text-zinc-900 dark:text-zinc-50">Samantha</span>
+        <span class="text-heading">Samantha</span>
         <span class="text-pink-600 dark:text-pink-400 ml-0.5">Costa</span>
       </a>
 
@@ -74,7 +74,7 @@ const headerClasses = computed<string>(() =>
           :key="item.key"
           :href="item.href"
           :data-testid="`nav-link-${item.key}`"
-          class="inline-flex min-h-11 items-center text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:text-musgo-600 dark:hover:text-musgo-400 transition-colors duration-150 cursor-pointer"
+          class="inline-flex min-h-11 items-center text-text text-sm font-medium hover:text-primary transition-colors duration-150 cursor-pointer"
         >
           {{ t(`nav.${item.key}`) }}
         </a>
@@ -125,7 +125,7 @@ const headerClasses = computed<string>(() =>
         id="mobile-menu"
         data-testid="nav-mobile"
         :aria-label="t('accessibility.mobileNavigation')"
-        class="md:hidden flex flex-col px-6 py-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800"
+        class="md:hidden flex flex-col px-6 py-4 bg-page border-t border-border"
         @keydown.esc="closeMobileMenuAndRestoreFocus"
       >
         <a
@@ -133,7 +133,7 @@ const headerClasses = computed<string>(() =>
           :key="item.key"
           :href="item.href"
           :data-testid="`nav-mobile-link-${item.key}`"
-          class="py-4 text-base font-medium text-zinc-900 dark:text-zinc-50 border-b border-zinc-200 dark:border-zinc-800 last:border-0 cursor-pointer"
+          class="py-4 text-base font-medium text-heading border-b border-border last:border-0 cursor-pointer"
           @click="closeMobileMenuAndRestoreFocus"
         >
           {{ t(`nav.${item.key}`) }}

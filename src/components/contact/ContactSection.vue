@@ -78,7 +78,7 @@ const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
             target="_blank"
             rel="noopener noreferrer"
             :data-testid="`contact-link-${link.key}`"
-            class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50"
+            class="flex items-center gap-4 text-heading"
           >
             <BaseIconBox size="lg" v-slot="{ iconSize }">
               <BaseIcon :size="iconSize" decorative>
@@ -88,7 +88,7 @@ const cvHref = `${import.meta.env.BASE_URL}SamanthaCostaCurriculum.pdf`
             <BaseTypography as="body" class="flex-1 text-left font-medium">
               {{ link.label }}
             </BaseTypography>
-            <BaseIcon class="text-zinc-400 transition-transform motion-safe:group-hover:translate-x-1" size="md" decorative>
+            <BaseIcon class="text-muted transition-transform motion-safe:group-hover:translate-x-1" size="md" decorative>
               <path v-for="(d, pathIndex) in icons.arrowRight" :key="pathIndex" :d="d" />
             </BaseIcon>
           </a>

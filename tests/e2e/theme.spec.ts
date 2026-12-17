@@ -129,6 +129,62 @@ test('system mode follows prefers-color-scheme changes', async ({ page }) => {
   await expect.poll(() => isDark(page)).toBe(false)
 })
 
+test('alternates the section backgrounds in light and dark themes', async ({
+  context,
+  page,
+}) => {
+  await context.addInitScript(() => {
+    localStorage.setItem('portfolio-theme', 'light')
+  })
+  await page.goto('/')
+
+  const sectionIds = [
+    'hero-section',
+    'projects-section',
+    'about-section',
+    'experience-section',
+    'skills-section',
+    'contact-section',
+    'footer-root',
+  ]
+
+  const readBackgrounds = (): Promise<(string | null)[]> =>
+    page.evaluate((ids) => {
+      return ids.map((id) => {
+        const element = document.querySelector(`[data-testid="${id}"]`)
+        return element === null ? null : getComputedStyle(element).backgroundColor
+      })
+    }, sectionIds)
+
+  const light = await readBackgrounds()
+  expect(light).toHaveLength(sectionIds.length)
+  expect(light.every((color) => color !== null && color !== 'rgba(0, 0, 0, 0)')).toBe(true)
+  for (let index = 1; index < light.length; index += 1) {
+    expect(light[index]).not.toBe(light[index - 1])
+  }
+
+  await page.getByTestId('theme-toggle').click()
+  await page.getByTestId('theme-option-dark').click()
+  await expect.poll(() => isDark(page)).toBe(true)
+
+  // Reduced-motion CSS gives every element a 0.01ms universal transition, so
+  // poll until the dark class has settled into the computed backgrounds.
+  let dark: (string | null)[] = []
+  await expect
+    .poll(async () => {
+      dark = await readBackgrounds()
+      return dark.every(
+        (color, index) =>
+          color !== null &&
+          color !== 'rgba(0, 0, 0, 0)' &&
+          color !== light[index] &&
+          (index === 0 || color !== dark[index - 1]),
+      )
+    })
+    .toBe(true)
+  expect(dark).toHaveLength(sectionIds.length)
+})
+
 test('first paint is dark for a stored dark theme before Vue mounts', async ({
   context,
   page,

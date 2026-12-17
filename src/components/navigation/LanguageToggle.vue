@@ -61,7 +61,7 @@ const select = (locale: Locale): void => {
         v-bind="menuAttrs"
         data-testid="language-menu"
         :aria-label="menuLabel"
-        class="absolute right-0 mt-2 w-44 bg-white dark:bg-zinc-800 rounded-xl shadow-xl border border-zinc-200 dark:border-zinc-700 py-2 z-50 focus:outline-none"
+        class="absolute right-0 mt-2 w-44 bg-surface-raised rounded-xl shadow-xl border border-border py-2 z-50 focus:outline-none"
       >
         <li
           v-for="option in options"
@@ -75,14 +75,14 @@ const select = (locale: Locale): void => {
             :aria-checked="option.value === currentLocale"
             :aria-label="option.label"
             @click="select(option.value)"
-            class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-[background-color,color] duration-100 cursor-pointer focus:outline-none focus-visible:bg-zinc-100 dark:focus-visible:bg-zinc-700"
+            class="w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-[background-color,color] duration-100 cursor-pointer focus:outline-none focus-visible:bg-surface-muted"
             :class="option.value === currentLocale
-              ? 'text-musgo-600 dark:text-musgo-400 bg-musgo-50 dark:bg-musgo-900/30'
-              : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700'"
+              ? 'text-primary bg-musgo-50 dark:bg-musgo-900/30'
+              : 'text-text hover:bg-surface-muted'"
           >
             <span class="text-xl leading-none" aria-hidden="true">{{ option.flag }}</span>
             <span class="font-medium">{{ option.code }}</span>
-            <span class="ml-auto text-xs text-zinc-500 dark:text-zinc-400">{{ option.label }}</span>
+            <span class="ml-auto text-xs text-muted">{{ option.label }}</span>
           </button>
         </li>
       </ul>

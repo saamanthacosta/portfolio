@@ -76,6 +76,27 @@ const checkLayout = async (page: Page, width: number): Promise<void> => {
     await expect(item).toBeVisible()
     await expectNoClipping(item, width, `projects-item-${key}`)
   }
+
+  const backgrounds = await page.evaluate(() =>
+    [
+      'hero-section',
+      'projects-section',
+      'about-section',
+      'experience-section',
+      'skills-section',
+      'contact-section',
+      'footer-root',
+    ].map((id) => {
+      const element = document.querySelector(`[data-testid="${id}"]`)
+      return element === null ? null : getComputedStyle(element).backgroundColor
+    }),
+  )
+  expect(backgrounds.every((color) => color !== null && color !== 'rgba(0, 0, 0, 0)')).toBe(
+    true,
+  )
+  for (let index = 1; index < backgrounds.length; index += 1) {
+    expect(backgrounds[index]).not.toBe(backgrounds[index - 1])
+  }
 }
 
 test('layout stays inside the viewport at mobile, tablet, and desktop widths', async ({

@@ -64,7 +64,7 @@ onUnmounted(() => {
         :style="{ transitionDelay: revealDelay(0.3) }"
         :class="revealScaleClasses(isVisible)"
       >
-        <BaseIcon class="text-zinc-400 dark:text-zinc-500 mb-4" :size="80" decorative>
+        <BaseIcon class="text-muted mb-4" :size="80" decorative>
           <rect x="3" y="3" width="18" height="18" rx="2" />
           <circle cx="8.5" cy="8.5" r="1.5" />
           <path d="M21 15l-5-5L5 21" />

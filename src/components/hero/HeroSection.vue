@@ -130,7 +130,7 @@ const displayedSegments = computed(() => {
 </script>
 
 <template>
-  <section id="hero" data-testid="hero-section" class="min-h-dvh flex items-center justify-center relative overflow-hidden bg-zinc-50 dark:bg-zinc-950">
+  <section id="hero" data-testid="hero-section" class="min-h-dvh flex items-center justify-center relative overflow-hidden bg-section-green">
     <div
       v-for="(flower, index) in flowers"
       :key="`flower-${index}`"
@@ -194,7 +194,7 @@ const displayedSegments = computed(() => {
     <a
       href="#projects"
       data-testid="hero-scroll-cue"
-      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center rounded-full p-2 text-zinc-500 transition-colors hover:text-musgo-600 dark:text-zinc-400 dark:hover:text-musgo-300"
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center rounded-full p-2 text-muted transition-colors hover:text-musgo-600 dark:hover:text-musgo-300"
     >
       <span class="sr-only">{{ t('hero.scrollCue') }}</span>
       <BaseIcon size="lg" decorative>

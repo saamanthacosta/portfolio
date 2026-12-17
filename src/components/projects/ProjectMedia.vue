@@ -17,7 +17,7 @@ const { t } = useI18n()
 <template>
   <BaseCarousel :items="media" :label="label" :autoplay="false">
     <template #default="{ item }">
-      <div class="aspect-[2/1] w-full overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800">
+      <div class="aspect-[2/1] w-full overflow-hidden rounded-lg border border-border bg-surface-muted">
         <template v-if="item.type === 'video'">
           <video
             v-if="loadVideo"
