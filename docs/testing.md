@@ -28,7 +28,7 @@ Shared primitives (`BaseSection`, `BaseCarousel`) receive a `test-id="<scope>"` 
 
 `section`, `label`, `title`, `subtitle`, `link`, `cta`, `item`, `option`, `badge`, `stat`, `highlight`, `education`, `carousel`, `slide`, `prev`, `next`, `autoplay`, `dot`, `tech`, `live`, `repo`, `loader`.
 
-The hero owns `hero-intro` (the animated sentence), `hero-intro-full` (the full sentence for screen readers) and `hero-scroll-cue` (the anchor to `#projects`). The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
+The hero owns `hero-badge` (the non-focusable availability pill), `hero-cta` (the primary anchor to `#projects`), `hero-contact-cta` (the outlined anchor to `#contact`), `hero-intro` (the animated sentence), `hero-intro-full` (the full sentence for screen readers) and `hero-scroll-cue` (the anchor to `#projects`). The compound `education` element also carries the degree keys (`about-education-masters`, `about-education-bachelors`), while the card itself is `about-education`.
 
 ### Key
 
@@ -150,7 +150,7 @@ This keeps the checker honest about `BaseSection`'s `*-section` / `*-label` / `*
 
 `src/**/*.vue` and `index.html` must not use `tabindex` — not as a static attribute, not as `:tabindex` / `v-bind:tabindex`. Every interactive control is a native `<a href>`, `<button>`, or `<input>`, so it is focusable without help.
 
-The skip link does not need a focusable container: it points at `#main-content`, and activating it makes the browser move the sequential focus navigation starting point to `<main>`. The next `Tab` therefore lands on the first real control inside main (`hero-cta`) without `<main>` carrying `tabindex="-1"`.
+The skip link does not need a focusable container: it points at `#main-content`, and activating it makes the browser move the sequential focus navigation starting point to `<main>`. The next `Tab` therefore lands on the first real control inside main (`hero-cta`), then advances to `hero-contact-cta` and `hero-scroll-cue`, without `<main>` carrying `tabindex="-1"`.
 
 The dropdown menus also rely on native buttons: all language/theme options are tabbable, `Tab` moves through them, and the existing focusout handlers close the menu when focus leaves. Do not reintroduce roving `tabindex` (`0`/`-1`).
 
@@ -204,12 +204,12 @@ Each user-facing flow has a dedicated Playwright spec. Run the whole suite with 
 | --- | --- | --- |
 | Page shell, metadata, section order, all data-driven ids, no console/page errors, no horizontal overflow, reduced motion | `tests/e2e/smoke.spec.ts` | Title/meta/lang, six sections in order, experience/skills loops, animation on/off |
 | Pre-mount app loader: delayed/blocked JS, fade on mount, 5s failsafe, reduced motion, theme palette, axe | `tests/e2e/loader.spec.ts` | `app-loader` visible pre-mount with no focusable nodes, removal after mount and at 5s, light/dark colors, zero violations |
-| Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTA | `tests/e2e/navigation.spec.ts` | First Tab stop, fragment navigation to `hero-cta`, hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
-| Keyboard-only journey | `tests/e2e/keyboard.spec.ts` | Zero `[tabindex]` at load/with menus open, header tab order, menu Tab traversal, arrow keys, Escape/focusout, `Shift+Tab` reverse, skip link → `hero-cta` |
+| Skip link, desktop/mobile navigation, mobile menu focus handling, hero CTAs | `tests/e2e/navigation.spec.ts` | First Tab stop, fragment navigation to `hero-cta` (`#projects`) and `hero-contact-cta` (`#contact`), hrefs, `aria-expanded`/`aria-controls`, Escape/click close + focus restore |
+| Keyboard-only journey | `tests/e2e/keyboard.spec.ts` | Zero `[tabindex]` at load/with menus open, header tab order, menu Tab traversal, arrow keys, Escape/focusout, `Shift+Tab` reverse, skip link → `hero-cta` → `hero-contact-cta` → `hero-scroll-cue` |
 | Language switch and persistence | `tests/e2e/i18n.spec.ts` | English default, pt-BR copy + `<html lang>`, `localStorage`, reload, switch back |
 | Theme switch, persistence, keyboard menu, system mode, first paint | `tests/e2e/theme.spec.ts` | `html.dark`, first-paint dark/light styles with JS blocked, trigger labels, `aria-checked`, storage, Arrow/Home/End/Escape, `prefers-color-scheme` changes |
 | Contact links, CV download, footer | `tests/e2e/contact.spec.ts` | Exact hrefs, `target`/`rel`, `download` without `target`, footer copy |
-| Responsive layout | `tests/e2e/responsive.spec.ts` | 390 / 820 / 1440 widths, nav breakpoint, no clipping in skills or experience |
+| Responsive layout | `tests/e2e/responsive.spec.ts` | 320 / 390 / 820 / 1440 widths, nav breakpoint, hero badge/CTAs/header fit, no clipping in skills or experience |
 | WCAG AA in a real browser | `tests/e2e/a11y.spec.ts` | en/pt-BR × light/dark, full axe WCAG A/AA set with `color-contrast` enabled |
 
 Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserved for document-level state (`document.title`, `<html lang>`, `html.dark` / `document.documentElement.classList`, `localStorage`, `scrollWidth`, `document.getAnimations()`).

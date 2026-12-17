@@ -7,6 +7,9 @@ import ptBR from '../../src/i18n/pt-BR.json' with { type: 'json' }
 
 const copyTargets = (page: Page) =>
   [
+    [page.getByTestId('hero-badge'), 'hero.availability'],
+    [page.getByTestId('hero-cta'), 'hero.cta'],
+    [page.getByTestId('hero-contact-cta'), 'hero.contactCta'],
     [page.getByTestId('hero-location'), 'hero.location'],
     [page.getByTestId('nav-link-about'), 'nav.about'],
     [page.getByTestId('about-title'), 'about.title'],
@@ -84,11 +87,21 @@ test('switches to pt-BR, persists across reload, and switches back to English', 
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('en')
   await expectCopy(page, en)
   await expectHeroIntro(page, en)
+  const languageToggle = page.getByTestId('language-toggle')
+  await expect(languageToggle).toHaveText('EN-US')
+  await expect(languageToggle).not.toContainText('🇺🇸')
+  await expect(languageToggle).not.toContainText('English')
 
-  await page.getByTestId('language-toggle').click()
+  await languageToggle.click()
   await expect(page.getByTestId('language-menu')).toBeVisible()
+  await expect(page.getByTestId('language-option-en')).toContainText('🇺🇸')
+  await expect(page.getByTestId('language-option-en')).toContainText('EN-US')
+  await expect(page.getByTestId('language-option-pt-br')).toContainText('🇧🇷')
+  await expect(page.getByTestId('language-option-pt-br')).toContainText('PT-BR')
   await page.getByTestId('language-option-pt-br').click()
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('pt-BR')
+  await expect(languageToggle).toHaveText('PT-BR')
+  await expect(languageToggle).not.toContainText('🇧🇷')
   await expectCopy(page, ptBR)
   await expectHeroIntro(page, ptBR)
   await expectTechStacks(page, ptBR)
@@ -96,6 +109,7 @@ test('switches to pt-BR, persists across reload, and switches back to English', 
 
   await page.reload()
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('pt-BR')
+  await expect(page.getByTestId('language-toggle')).toHaveText('PT-BR')
   await expectCopy(page, ptBR)
   await expectHeroIntro(page, ptBR)
   expect(await page.evaluate(() => localStorage.getItem('portfolio-locale'))).toBe('pt-BR')
@@ -103,9 +117,12 @@ test('switches to pt-BR, persists across reload, and switches back to English', 
   await page.getByTestId('language-toggle').click()
   await expect(page.getByTestId('language-menu')).toBeVisible()
   await expect(page.getByTestId('language-option-pt-br')).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByTestId('language-option-pt-br')).toContainText('🇧🇷')
+  await expect(page.getByTestId('language-option-en')).toContainText('🇺🇸')
   await page.getByTestId('language-option-en').click()
 
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('en')
+  await expect(page.getByTestId('language-toggle')).toHaveText('EN-US')
   await expectCopy(page, en)
   await expectHeroIntro(page, en)
   await expectTechStacks(page, en)

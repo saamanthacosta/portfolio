@@ -29,6 +29,9 @@ const currentOption = computed<LocaleOption>(
 )
 
 const triggerLabel = computed<string>(() => t('accessibility.languageToggle'))
+const triggerAriaLabel = computed<string>(
+  () => `${triggerLabel.value}: ${currentOption.value.code}`,
+)
 const menuLabel = computed<string>(() => t('accessibility.selectLanguage'))
 
 const select = (locale: Locale): void => {
@@ -48,11 +51,10 @@ const select = (locale: Locale): void => {
         v-bind="triggerAttrs"
         variant="icon"
         data-testid="language-toggle"
-        :aria-label="triggerLabel"
+        :aria-label="triggerAriaLabel"
         :title="triggerLabel"
       >
-        <span class="text-xl leading-none" aria-hidden="true">{{ currentOption.flag }}</span>
-        <span class="sr-only">{{ currentOption.label }}</span>
+        <span class="text-xs font-semibold tracking-tight" aria-hidden="true">{{ currentOption.code }}</span>
       </BaseButton>
     </template>
 

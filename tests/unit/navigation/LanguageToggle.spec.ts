@@ -31,13 +31,19 @@ describe('LanguageToggle', () => {
   it('shows the current locale on the trigger', () => {
     const { wrapper } = mountComponent(LanguageToggle)
     const trigger = triggerOf(wrapper)
-    expect(trigger.attributes('aria-label')).toBe('Switch language')
+    expect(trigger.attributes('aria-label')).toBe('Switch language: EN-US')
     expect(trigger.attributes('title')).toBe('Switch language')
     expect(trigger.attributes('aria-haspopup')).toBe('menu')
     expect(trigger.attributes('aria-expanded')).toBe('false')
     expect(trigger.attributes('aria-controls')).toBe('language-menu')
-    expect(trigger.text()).toContain('🇺🇸')
-    expect(trigger.text()).toContain('English')
+    expect(trigger.text()).toBe('EN-US')
+    expect(trigger.text()).not.toContain('🇺🇸')
+    expect(trigger.text()).not.toContain('English')
+    const code = trigger.get('span')
+    expect(code.attributes('aria-hidden')).toBe('true')
+    expect(code.classes()).toEqual(
+      expect.arrayContaining(['text-xs', 'font-semibold', 'tracking-tight']),
+    )
   })
 
   it('opens by click, marks the current option, and focuses it', async () => {
@@ -54,7 +60,13 @@ describe('LanguageToggle', () => {
     expect(optionOf(wrapper, 'en').attributes('aria-checked')).toBe('true')
     expect(optionOf(wrapper, 'pt-br').attributes('aria-checked')).toBe('false')
     expect(optionOf(wrapper, 'pt-br').attributes('aria-label')).toBe('Português')
+    expect(optionOf(wrapper, 'en').text()).toContain('🇺🇸')
+    expect(optionOf(wrapper, 'en').text()).toContain('EN-US')
+    expect(optionOf(wrapper, 'en').text()).toContain('English')
+    expect(optionOf(wrapper, 'pt-br').text()).toContain('🇧🇷')
     expect(optionOf(wrapper, 'pt-br').text()).toContain('PT-BR')
+    expect(optionOf(wrapper, 'pt-br').text()).toContain('Português')
+    expect(optionOf(wrapper, 'en').attributes('role')).toBe('menuitemradio')
     expect(document.activeElement).toBe(optionOf(wrapper, 'en').element)
   })
 
@@ -64,8 +76,11 @@ describe('LanguageToggle', () => {
       attachTo: document.body,
     })
     const trigger = triggerOf(wrapper)
-    expect(trigger.text()).toContain('🇧🇷')
-    expect(trigger.text()).toContain('Português')
+    expect(trigger.text()).toBe('PT-BR')
+    expect(trigger.text()).not.toContain('🇧🇷')
+    expect(trigger.text()).not.toContain('Português')
+    expect(trigger.attributes('aria-label')).toBe('Trocar idioma: PT-BR')
+    expect(trigger.attributes('title')).toBe('Trocar idioma')
 
     await trigger.trigger('click')
     await nextTick()
@@ -231,7 +246,7 @@ describe('LanguageToggle', () => {
     mockState.invalidLocale = true
     const { wrapper } = mountComponent(LanguageToggle, { attachTo: document.body })
     const trigger = triggerOf(wrapper)
-    expect(trigger.text()).toContain('English')
+    expect(trigger.text()).toBe('EN-US')
 
     await trigger.trigger('click')
     await nextTick()
