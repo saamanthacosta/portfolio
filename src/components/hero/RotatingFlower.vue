@@ -26,7 +26,7 @@ interface ColorSet {
 
 const colors: Record<1 | 2 | 3 | 4, ColorSet> = {
   1: { petal: '#d9a8a8', petalAlt: '#e8c9c9', center: '#f5c542', centerAlt: '#f5a542' },
-  2: { petal: '#f5e8e8', petalAlt: '#e8ede9', center: '#f5c542', centerAlt: '#f5a542' },
+  2: { petal: '#f3aeae', petalAlt: '#b8d1ba', center: '#f5c542', centerAlt: '#f5a542' },
   3: { petal: '#a8c3aa', petalAlt: '#c9d9cc', center: '#f5c542', centerAlt: '#e8941a' },
   4: { petal: '#b87070', petalAlt: '#d9a8a8', center: '#f5c542', centerAlt: '#f5a542' },
 }
