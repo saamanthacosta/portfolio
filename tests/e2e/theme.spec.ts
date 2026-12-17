@@ -150,11 +150,14 @@ test('first paint is dark for a stored dark theme before Vue mounts', async ({
   expect(snapshot.colorScheme).toBe('dark')
 
   await page.mouse.move(8, 8)
-  const linkHoverColor = await page.evaluate(() => {
-    const link = document.querySelector('a[href="#probe-link"]')
-    return link === null ? null : getComputedStyle(link).color
-  })
-  expect(linkHoverColor).toBe('rgb(168, 195, 170)')
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const link = document.querySelector('a[href="#probe-link"]')
+        return link === null ? null : getComputedStyle(link).color
+      }),
+    )
+    .toBe('rgb(168, 195, 170)')
 })
 
 test('first paint is dark for system dark when no theme is stored', async ({ page }) => {

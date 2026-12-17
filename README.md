@@ -37,7 +37,8 @@ src/data/experience.ts           # experience, skills and contact records
 src/data/projects.ts             # projects rendered by the Projects carousel
 src/i18n/en.json                 # English copy
 src/i18n/pt-BR.json              # Brazilian Portuguese copy
-src/assets/styles/base.css       # theme tokens, fonts, keyframes
+src/assets/styles/theme.css     # musgo/pink scales + semantic light/dark tokens
+src/assets/styles/base.css       # fonts, keyframes, base element styles
 src/composables/                 # useTheme, useAnimeHover, useTimelineScrollAnimation, useTypewriter
 src/directives/                  # clickOutside
 src/utils/                       # testId helpers and experience helpers
@@ -64,8 +65,10 @@ index.html                       # document shell and metadata
 - **The downloadable CV** is `public/SamanthaCostaCurriculum.pdf`, served at
   `/SamanthaCostaCurriculum.pdf`. It is linked from `src/components/contact/ContactSection.vue` and
   asserted by the `contact` end-to-end test, so a rename has to update both.
-- **Colors, fonts and keyframes** live in `src/assets/styles/base.css`; shared visual primitives
-  live in `src/components/ui/`.
+- **Colors, fonts and keyframes** live in `src/assets/styles/theme.css` (the musgo/pink palette
+  scales plus the semantic light/dark tokens: page, surface, text, heading, muted, border, link,
+  selection, focus ring, primary and accent) and `src/assets/styles/base.css` (fonts, keyframes and
+  base element styles); shared visual primitives live in `src/components/ui/`.
 
 ## Local workflow
 
@@ -95,9 +98,10 @@ npx playwright install chromium
 Run the suites:
 
 ```sh
-npm run lint                  # static gates: no tabindex + testid coverage
+npm run lint                  # static gates: theme tokens + no tabindex + testid coverage
 npm run test:unit             # Vitest component/unit tests
 npm run test:unit:coverage    # Vitest with V8 coverage (100% per-file thresholds)
+npm run test:theme            # semantic token parity + contrast
 npm run test:tabindex         # no tabindex in src/**/*.vue or index.html
 npm run test:testids          # data-testid grammar + inventory
 npm run test:testids:coverage # grammar + e2e feature/testid coverage

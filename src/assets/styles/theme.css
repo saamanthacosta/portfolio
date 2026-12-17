@@ -1,0 +1,93 @@
+/* Musgo (Moss Green) palette - PRIMARY */
+@theme {
+  --color-musgo-50: #f0f5f1;
+  --color-musgo-100: #dce8dd;
+  --color-musgo-200: #b8d1ba;
+  --color-musgo-300: #8fba94;
+  --color-musgo-400: #6da375;
+  --color-musgo-500: #5a8a5f;
+  --color-musgo-600: #4a7250;
+  --color-musgo-700: #3d5d42;
+  --color-musgo-800: #2d4531;
+  --color-musgo-900: #1a2a1b;
+
+  /* Burned Pink palette - ACCENT */
+  --color-pink-50: #fdf2f2;
+  --color-pink-100: #fce4e4;
+  --color-pink-200: #f9d1d1;
+  --color-pink-300: #f3aeae;
+  --color-pink-400: #e88a8a;
+  --color-pink-500: #d97070;
+  --color-pink-600: #c55555;
+  --color-pink-700: #a34343;
+  --color-pink-800: #833838;
+  --color-pink-900: #5f2828;
+
+  /* Font families */
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/*
+ * Semantic theme tokens.
+ *
+ * The raw custom properties live on `:root` (light) and `html.dark` (dark) and
+ * keep identical names, so toggling the `dark` class switches every value at
+ * runtime. `@theme inline` then maps them to `--color-*` so Tailwind emits the
+ * raw `var(--token)` in utilities instead of freezing the light value.
+ * `scripts/check-theme-tokens.mjs` guards parity and contrast.
+ */
+:root {
+  --text: #52525b;
+  --heading: #27272a;
+  --muted: #71717a;
+  --page: #f4f4f5;
+  --surface: #fafafa;
+  --surface-raised: #ffffff;
+  --surface-muted: #f4f4f5;
+  --border: #e4e4e7;
+  --link: #4a7250;
+  --link-hover: #3d5d42;
+  --selection: #4a7250;
+  --selection-text: #ffffff;
+  --focus-ring: #5a8a5f;
+  --primary: #4a7250;
+  --accent: #a34343;
+}
+
+html.dark {
+  --text: #d4d4d8;
+  --heading: #e4e4e7;
+  --muted: #a1a1aa;
+  --page: #18181b;
+  --surface: #09090b;
+  --surface-raised: #18181b;
+  --surface-muted: #27272a;
+  --border: #3f3f46;
+  --link: #b8d1ba;
+  --link-hover: #a8c3aa;
+  --selection: #3d5d42;
+  --selection-text: #ffffff;
+  --focus-ring: #5a8a5f;
+  --primary: #6da375;
+  --accent: #e88a8a;
+}
+
+@theme inline {
+  --color-text: var(--text);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-selection: var(--selection);
+  --color-selection-text: var(--selection-text);
+  --color-focus-ring: var(--focus-ring);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+}

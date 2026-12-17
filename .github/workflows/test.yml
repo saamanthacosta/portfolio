@@ -31,6 +31,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Theme tokens
+        run: npm run test:theme
+
       - name: No tabindex
         run: npm run test:tabindex
 

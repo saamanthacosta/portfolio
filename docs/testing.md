@@ -162,6 +162,34 @@ node scripts/check-tabindex.mjs --list # inventory only; always exits 0
 
 It prints `file:line: <source line>` for every match and is part of `npm run test` and CI.
 
+## Theme tokens
+
+`src/assets/styles/theme.css` is the single owner of the musgo/pink palette scales and of the semantic
+light/dark tokens. The raw custom properties live on `:root` (light) and `html.dark` (dark) with
+identical names, and an `@theme inline` block maps them to `--color-*` utilities (`--color-text`,
+`--color-heading`, `--color-muted`, `--color-page`, `--color-surface*`, `--color-border`,
+`--color-link*`, `--color-selection*`, `--color-focus-ring`, `--color-primary`, `--color-accent`).
+Because the utilities reference the raw variables, toggling the `dark` class switches them at
+runtime; no color values live in JavaScript.
+
+`scripts/check-theme-tokens.mjs` is a zero-dependency Node ESM guard with two gates:
+
+- **Parity** — `:root` and `html.dark` must declare exactly the same token names, so switching
+  themes never drops a value.
+- **Contrast** — resolves each `--color-*` utility through `@theme inline` to its raw token and
+  asserts the pairs the UI actually renders in both modes: body text, headings and muted text on the
+  page/surface backgrounds, links and link hovers on page/surface at 4.5:1, selection text on the
+  selection background at 4.5:1, and the focus ring on page/surface at 3:1. Every pair is printed
+  with its ratio.
+
+```sh
+npm run test:theme                       # parity + contrast; exit 1 on any miss
+node scripts/check-theme-tokens.mjs --list # inventory only; always exits 0
+```
+
+The gate runs first in `npm run lint` and in the CI `lint` job. A token deleted from one block, or a
+text token darkened below its threshold, fails with the offending pair and ratio.
+
 ## E2E feature coverage
 
 Each user-facing flow has a dedicated Playwright spec. Run the whole suite with `npm run test:e2e` (builds the production preview, then runs both `desktop-chromium` 1440×900 and `mobile-chromium` 390×844).
@@ -187,9 +215,10 @@ Sections are reached with `getByTestId` / `getByRole`; `page.evaluate` is reserv
 ## Running the suites
 
 ```sh
-npm run lint                 # static gates: no tabindex + testid coverage
+npm run lint                 # static gates: theme tokens + no tabindex + testid coverage
 npm run test:unit            # Vitest component/unit tests
 npm run test:unit:coverage   # Vitest with V8 coverage (100% per-file thresholds)
+npm run test:theme           # semantic token parity + contrast
 npm run test:tabindex        # no tabindex in src/**/*.vue or index.html
 npm run test:testids         # data-testid grammar + inventory
 npm run test:testids:coverage # grammar + e2e feature/testid coverage
@@ -205,7 +234,7 @@ E2E tests run against the built preview (`npm run build && npm run preview`) on 
 Husky installs two hooks through the `prepare` script (`npm install` / `npm ci` runs it), with
 `core.hooksPath` pointing at `.husky/_`. The hooks themselves are committed:
 
-- `.husky/pre-commit` — `npm run lint` → `npm run typecheck` → `npm run test:unit:coverage`.
+- `.husky/pre-commit` — `npm run lint` (theme tokens → no tabindex → testid coverage) → `npm run typecheck` → `npm run test:unit:coverage`.
 - `.husky/pre-push` — the same three gates, then `npm run test:e2e`.
 
 Both run fail-fast and print the name of the failing gate. The Playwright gate needs the browser
@@ -219,7 +248,7 @@ hooks and are emergency-only: CI runs the same gates on every push and pull requ
 
 Three jobs run in parallel (no `needs:` between them), each on Ubuntu with Node 22 and `npm ci`:
 
-- `lint` (10-minute timeout) runs the static gates as separate steps in order, so the first failure fails the job: `npm run typecheck` → `npm run test:tabindex` → `npm run test:testids:coverage`. It does not install Playwright browsers and uploads no artifacts.
+- `lint` (10-minute timeout) runs the static gates as separate steps in order, so the first failure fails the job: `npm run typecheck` → `npm run test:theme` → `npm run test:tabindex` → `npm run test:testids:coverage`. It does not install Playwright browsers and uploads no artifacts.
 - `unit-tests` (10-minute timeout) runs `npm run test:unit:coverage`. It does not install Playwright browsers and owns the `coverage` artifact upload.
 - `playwright` (15-minute timeout) installs Chromium (`npx playwright install --with-deps chromium`), runs `npm run test:e2e`, and owns the `playwright-report` and `test-results` artifact uploads.
 
