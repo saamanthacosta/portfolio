@@ -66,9 +66,11 @@ index.html                       # document shell and metadata
   `/SamanthaCostaCurriculum.pdf`. It is linked from `src/components/contact/ContactSection.vue` and
   asserted by the `contact` end-to-end test, so a rename has to update both.
 - **Colors, fonts and keyframes** live in `src/assets/styles/theme.css` (the musgo/pink palette
-  scales plus the semantic light/dark tokens: page, surface, text, heading, muted, border, link,
-  selection, focus ring, primary and accent) and `src/assets/styles/base.css` (fonts, keyframes and
-  base element styles); shared visual primitives live in `src/components/ui/`.
+  scales plus the semantic light/dark tokens: page, surface, surface-muted, text, heading, muted,
+  border, link, selection, focus ring, primary, accent, and the alternating section-green /
+  section-pink backgrounds checked for WCAG contrast by `npm run test:theme`) and
+  `src/assets/styles/base.css` (fonts, keyframes and base element styles); shared visual primitives
+  live in `src/components/ui/`.
 
 ## Local workflow
 

@@ -45,7 +45,7 @@
   --page: #f4f4f5;
   --surface: #fafafa;
   --surface-raised: #ffffff;
-  --surface-muted: #f4f4f5;
+  --surface-muted: #fafafa;
   --border: #e4e4e7;
   --link: #4a7250;
   --link-hover: #3d5d42;
@@ -54,12 +54,14 @@
   --focus-ring: #5a8a5f;
   --primary: #4a7250;
   --accent: #a34343;
+  --section-green: #f6faf7;
+  --section-pink: #fef8f8;
 }
 
 html.dark {
   --text: #d4d4d8;
   --heading: #e4e4e7;
-  --muted: #a1a1aa;
+  --muted: #d7d7d7;
   --page: #18181b;
   --surface: #09090b;
   --surface-raised: #18181b;
@@ -72,6 +74,8 @@ html.dark {
   --focus-ring: #5a8a5f;
   --primary: #6da375;
   --accent: #e88a8a;
+  --section-green: #1a2a1b;
+  --section-pink: #3b1f20;
 }
 
 @theme inline {
@@ -90,4 +94,6 @@ html.dark {
   --color-focus-ring: var(--focus-ring);
   --color-primary: var(--primary);
   --color-accent: var(--accent);
+  --color-section-green: var(--section-green);
+  --color-section-pink: var(--section-pink);
 }

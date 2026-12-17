@@ -168,7 +168,10 @@ It prints `file:line: <source line>` for every match and is part of `npm run tes
 light/dark tokens. The raw custom properties live on `:root` (light) and `html.dark` (dark) with
 identical names, and an `@theme inline` block maps them to `--color-*` utilities (`--color-text`,
 `--color-heading`, `--color-muted`, `--color-page`, `--color-surface*`, `--color-border`,
-`--color-link*`, `--color-selection*`, `--color-focus-ring`, `--color-primary`, `--color-accent`).
+`--color-link*`, `--color-selection*`, `--color-focus-ring`, `--color-primary`, `--color-accent`,
+`--color-section-green`, `--color-section-pink`). The section tokens drive the alternating
+green/pink backgrounds (`bg-section-green` for Hero/About/Skills/Footer, `bg-section-pink` for
+Projects/Experience/Contact).
 Because the utilities reference the raw variables, toggling the `dark` class switches them at
 runtime; no color values live in JavaScript.
 
@@ -179,8 +182,10 @@ runtime; no color values live in JavaScript.
 - **Contrast** — resolves each `--color-*` utility through `@theme inline` to its raw token and
   asserts the pairs the UI actually renders in both modes: body text, headings and muted text on the
   page/surface backgrounds, links and link hovers on page/surface at 4.5:1, selection text on the
-  selection background at 4.5:1, and the focus ring on page/surface at 3:1. Every pair is printed
-  with its ratio.
+  selection background at 4.5:1, and the focus ring on page/surface at 3:1. It also checks text,
+  headings, muted text, primary, accent, link and link-hover on `--color-section-green` and
+  `--color-section-pink` at 4.5:1 (focus ring at 3:1), and text, headings and muted text on
+  `--color-surface-muted` at 4.5:1. Every pair is printed with its ratio.
 
 ```sh
 npm run test:theme                       # parity + contrast; exit 1 on any miss
