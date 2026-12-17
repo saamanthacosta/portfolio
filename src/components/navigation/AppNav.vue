@@ -63,7 +63,7 @@ const headerClasses = computed<string>(() =>
     class="fixed top-0 left-0 right-0 z-30 py-4 transition-[box-shadow] duration-200 bg-page/80 backdrop-blur-md"
     :class="headerClasses"
   >
-    <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between">
       <a href="#" data-testid="nav-brand" class="inline-flex min-h-11 items-center font-heading text-xl cursor-pointer">
         <span class="text-heading">Samantha</span>
         <span class="text-pink-600 dark:text-pink-400 ml-0.5">Costa</span>
@@ -83,6 +83,7 @@ const headerClasses = computed<string>(() =>
 
       <div class="flex items-center gap-1">
         <ThemeToggle />
+        <span aria-hidden="true" class="mx-1 h-5 w-px shrink-0 bg-border" />
         <LanguageToggle />
 
         <BaseButton

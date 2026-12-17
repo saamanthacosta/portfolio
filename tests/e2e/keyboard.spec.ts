@@ -127,6 +127,8 @@ test('keyboard-only journey works without any tabindex', async ({ page }, testIn
   await page.keyboard.press('Tab')
   await expect(page.getByTestId('hero-cta')).toBeFocused()
   await page.keyboard.press('Tab')
+  await expect(page.getByTestId('hero-contact-cta')).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(page.getByTestId('hero-scroll-cue')).toBeFocused()
   await expectNoTabindex()
 })

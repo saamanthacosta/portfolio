@@ -25,7 +25,13 @@ interface TypewriterSetup {
   isComplete: ComputedRef<boolean>
 }
 
-const mountTypewriter = (initial: string, options?: { speed?: number }): TypewriterSetup => {
+interface TypewriterTestOptions {
+  speed?: number
+  pauseAt?: number | (() => number)
+  pauseDuration?: number
+}
+
+const mountTypewriter = (initial: string, options?: TypewriterTestOptions): TypewriterSetup => {
   const text = ref(initial)
   const captured: {
     visibleLength?: Ref<number>
@@ -53,7 +59,7 @@ const mountTypewriter = (initial: string, options?: { speed?: number }): Typewri
 describe('useTypewriter', () => {
   const tracked: TypewriterSetup[] = []
 
-  const mount = (initial: string, options?: { speed?: number }): TypewriterSetup => {
+  const mount = (initial: string, options?: TypewriterTestOptions): TypewriterSetup => {
     const setup = mountTypewriter(initial, options)
     tracked.push(setup)
     return setup
@@ -109,6 +115,49 @@ describe('useTypewriter', () => {
     vi.advanceTimersByTime(10)
     expect(visibleLength.value).toBe(2)
     expect(isComplete.value).toBe(true)
+  })
+
+  it('pauses after the configured character count before continuing', () => {
+    const { visibleLength, isComplete } = mount('abcdef', {
+      speed: 10,
+      pauseAt: () => 3,
+      pauseDuration: 50,
+    })
+
+    vi.advanceTimersByTime(30)
+    expect(visibleLength.value).toBe(3)
+    expect(isComplete.value).toBe(false)
+
+    vi.advanceTimersByTime(49)
+    expect(visibleLength.value).toBe(3)
+
+    vi.advanceTimersByTime(1)
+    expect(visibleLength.value).toBe(3)
+
+    vi.advanceTimersByTime(10)
+    expect(visibleLength.value).toBe(4)
+
+    vi.advanceTimersByTime(20)
+    expect(visibleLength.value).toBe(6)
+    expect(isComplete.value).toBe(true)
+  })
+
+  it('clears a pending pause on unmount', () => {
+    const setup = mount('abcdef', {
+      speed: 10,
+      pauseAt: 3,
+      pauseDuration: 100,
+    })
+
+    vi.advanceTimersByTime(30)
+    expect(setup.visibleLength.value).toBe(3)
+    expect(vi.getTimerCount()).toBe(1)
+
+    unmount(setup.wrapper)
+    vi.advanceTimersByTime(200)
+
+    expect(setup.visibleLength.value).toBe(3)
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it('completes empty text immediately without an interval', () => {

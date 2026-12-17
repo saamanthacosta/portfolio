@@ -10,7 +10,9 @@
     "name": "Samantha",
     "lastName": "Costa",
     "location": "Rio de Janeiro, Brasil",
-    "cta": "Ver minha jornada",
+    "availability": "Disponível para novos projetos",
+    "cta": "Ver projetos",
+    "contactCta": "Falar comigo",
     "intro": {
       "prefix": "Oi, eu sou a Samantha, uma ",
       "role": "Engenheira Full Stack",

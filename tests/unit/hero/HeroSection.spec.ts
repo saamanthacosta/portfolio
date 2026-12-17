@@ -173,13 +173,51 @@ describe('HeroSection', () => {
     const { wrapper } = mountHero()
     expect(wrapper.findAll('[data-testid]').map((element) => element.attributes('data-testid'))).toEqual([
       'hero-section',
+      'hero-badge',
       'hero-title',
       'hero-intro',
       'hero-intro-full',
       'hero-location',
       'hero-cta',
+      'hero-contact-cta',
       'hero-scroll-cue',
     ])
+    const badge = wrapper.get('[data-testid="hero-badge"]')
+    expect(badge.element.tagName).toBe('SPAN')
+    expect(badge.text()).toBe('Available for new projects')
+    expect(badge.attributes('tabindex')).toBeUndefined()
+    expect(badge.classes()).toEqual(
+      expect.arrayContaining([
+        'inline-flex',
+        'max-w-full',
+        'items-center',
+        'justify-center',
+        'gap-2',
+        'rounded-full',
+        'border',
+        'border-musgo-200',
+        'bg-musgo-50/80',
+        'mb-4',
+        'md:mb-5',
+        'text-musgo-800',
+        'dark:border-musgo-700',
+        'dark:bg-musgo-900/40',
+        'dark:text-musgo-200',
+      ]),
+    )
+    const badgeDot = badge.get('span')
+    expect(badgeDot.attributes('aria-hidden')).toBe('true')
+    expect(badgeDot.classes()).toEqual(
+      expect.arrayContaining([
+        'h-2',
+        'w-2',
+        'shrink-0',
+        'rounded-full',
+        'bg-musgo-500',
+        'dark:bg-musgo-400',
+        'motion-safe:animate-pulse',
+      ]),
+    )
     const title = wrapper.get('[data-testid="hero-title"]')
     expect(title.text()).toContain('Samantha')
     expect(title.classes()).toEqual(
@@ -188,6 +226,11 @@ describe('HeroSection', () => {
     const location = wrapper.get('[data-testid="hero-location"]')
     expect(location.attributes('aria-hidden')).toBe('true')
     expect(location.text()).toBe('')
+    const locationRow = location.element.parentElement!
+    const locationIcon = locationRow.firstElementChild!
+    expect(locationIcon.classList.contains('invisible')).toBe(true)
+    expect(locationIcon.classList.contains('opacity-0')).toBe(true)
+    expect(locationIcon.classList.contains('visible')).toBe(false)
 
     const intro = wrapper.get('[data-testid="hero-intro"]')
     expect(intro.element.tagName).toBe('P')
@@ -216,7 +259,13 @@ describe('HeroSection', () => {
     expect(highlights).toHaveLength(2)
     for (const highlight of highlights) {
       expect(highlight.classes()).toContain('hero-highlight')
+      expect(highlight.classes()).toContain('italic')
       expect(highlight.classes()).not.toContain('hero-highlight-visible')
+    }
+    const plainSegments = intro.findAll('[data-line] > span:not(.hero-highlight)')
+    expect(plainSegments.length).toBeGreaterThan(0)
+    for (const plain of plainSegments) {
+      expect(plain.classes()).not.toContain('italic')
     }
 
     vi.advanceTimersByTime(30 * 10)
@@ -253,6 +302,18 @@ describe('HeroSection', () => {
     }
     expect(location.text()).toBe('')
     expect(full.text()).toBe(englishIntro)
+    expect(locationIcon.classList.contains('visible')).toBe(true)
+    expect(locationIcon.classList.contains('opacity-100')).toBe(true)
+    expect(locationIcon.classList.contains('scale-100')).toBe(true)
+    expect(locationIcon.classList.contains('invisible')).toBe(false)
+
+    vi.advanceTimersByTime(299)
+    await nextTick()
+    expect(location.text()).toBe('')
+
+    vi.advanceTimersByTime(1)
+    await nextTick()
+    expect(location.text()).toBe('')
 
     vi.advanceTimersByTime(30 * 5)
     await nextTick()
@@ -267,10 +328,53 @@ describe('HeroSection', () => {
       expect(wrapper.get(`[data-testid="${id}"]`).classes()).toContain('text-center')
     }
 
+    expect(Array.from(locationRow.classList)).toEqual(
+      expect.arrayContaining(['mt-3', 'md:mt-4', 'flex', 'min-h-5', 'items-center', 'justify-center']),
+    )
+    expect(locationIcon.tagName.toLowerCase()).toBe('svg')
+    expect(locationIcon.getAttribute('aria-hidden')).toBe('true')
+    expect(locationIcon.getAttribute('class')).toContain('shrink-0')
+    expect(locationIcon.getAttribute('class')).toContain('text-muted')
+    expect(locationIcon.getAttribute('class')).toContain('lucide-map-pin')
+    expect(locationIcon.getAttribute('class')).toContain('transition-[opacity,transform,visibility]')
+    expect(locationIcon.nextElementSibling).toBe(location.element)
+    const locationSrOnly = locationRow.nextElementSibling!
+    expect(locationSrOnly.classList.contains('sr-only')).toBe(true)
+    expect(locationSrOnly.textContent).toBe(englishLocation)
+
+    const ctaRow = wrapper.get('[data-testid="hero-cta"]').element.parentElement!
+    expect(Array.from(ctaRow.classList)).toEqual(
+      expect.arrayContaining(['mt-8', 'flex', 'flex-wrap', 'items-center', 'justify-center', 'gap-3']),
+    )
     const cta = wrapper.get('[data-testid="hero-cta"]')
     expect(cta.element.tagName).toBe('A')
-    expect(cta.attributes('href')).toBe('#about')
-    expect(cta.text()).toBe('View my journey')
+    expect(cta.attributes('href')).toBe('#projects')
+    expect(cta.text()).toBe('View projects')
+    const arrow = cta.get('svg')
+    expect(arrow.attributes('aria-hidden')).toBe('true')
+    expect(arrow.attributes('class')).toContain('lucide-arrow-right')
+    expect(arrow.attributes('class')).toContain('w-5')
+    expect(cta.classes()).toContain('border-transparent')
+
+    const contactCta = wrapper.get('[data-testid="hero-contact-cta"]')
+    expect(contactCta.element.tagName).toBe('A')
+    expect(contactCta.attributes('href')).toBe('#contact')
+    expect(contactCta.text()).toBe('Get in touch')
+    expect(contactCta.classes()).toEqual(
+      expect.arrayContaining([
+        'border',
+        'border-pink-500',
+        'bg-transparent',
+        'text-pink-700',
+        'hover:bg-pink-50',
+        'dark:border-pink-400',
+        'dark:text-pink-300',
+        'dark:hover:bg-pink-900/30',
+        'px-8',
+        'py-4',
+      ]),
+    )
+    expect(contactCta.classes()).not.toContain('border-transparent')
 
     const cue = wrapper.get('[data-testid="hero-scroll-cue"]')
     expect(cue.element.tagName).toBe('A')
@@ -315,13 +419,32 @@ describe('HeroSection', () => {
     expect(highlights).toHaveLength(2)
     for (const highlight of highlights) {
       expect(highlight.classes()).toContain('hero-highlight-visible')
+      expect(highlight.classes()).toContain('italic')
     }
+    for (const plain of intro.findAll('[data-line] > span:not(.hero-highlight)')) {
+      expect(plain.classes()).not.toContain('italic')
+    }
+    expect(wrapper.get('[data-testid="hero-badge"]').text()).toBe(
+      'Disponível para novos projetos',
+    )
     const location = wrapper.get('[data-testid="hero-location"]')
+    expect(location.text()).toBe('')
+    const locationIcon = location.element.parentElement!.firstElementChild!
+    expect(locationIcon.classList.contains('visible')).toBe(true)
+    expect(locationIcon.classList.contains('invisible')).toBe(false)
+    vi.advanceTimersByTime(299)
+    await nextTick()
+    expect(location.text()).toBe('')
+    vi.advanceTimersByTime(1)
+    await nextTick()
     expect(location.text()).toBe('')
     vi.advanceTimersByTime(30 * portugueseLocation.length)
     await nextTick()
     expect(location.text()).toBe(portugueseLocation)
-    expect(wrapper.get('[data-testid="hero-cta"]').text()).toBe('Ver minha jornada')
+    const locationSrOnly = location.element.parentElement!.nextElementSibling!
+    expect(locationSrOnly.textContent).toBe(portugueseLocation)
+    expect(wrapper.get('[data-testid="hero-cta"]').text()).toBe('Ver projetos')
+    expect(wrapper.get('[data-testid="hero-contact-cta"]').text()).toBe('Falar comigo')
     const cue = wrapper.get('[data-testid="hero-scroll-cue"]')
     expect(cue.text()).toBe('Role para baixo')
     expect(cue.find('.sr-only').exists()).toBe(false)
@@ -343,15 +466,22 @@ describe('HeroSection', () => {
     expect(wrapper.get('[data-testid="hero-intro-full"]').text()).toBe(portugueseIntro)
     const location = wrapper.get('[data-testid="hero-location"]')
     expect(location.text()).toBe('')
+    const locationIcon = location.element.parentElement!.firstElementChild!
+    expect(locationIcon.classList.contains('invisible')).toBe(true)
 
     vi.advanceTimersByTime(30 * portugueseIntro.length)
     await nextTick()
     expect(intro.text()).toBe(portugueseIntro)
     expect(location.text()).toBe('')
+    expect(locationIcon.classList.contains('visible')).toBe(true)
+    expect(locationIcon.classList.contains('invisible')).toBe(false)
     const lines = intro.findAll('[data-line]')
     expect(lines[0]!.text()).toBe(portugueseLine1)
     expect(lines[1]!.text()).toBe(portugueseLine2)
 
+    vi.advanceTimersByTime(300)
+    await nextTick()
+    expect(location.text()).toBe('')
     vi.advanceTimersByTime(30 * portugueseLocation.length)
     await nextTick()
     expect(location.text()).toBe(portugueseLocation)
@@ -373,7 +503,12 @@ describe('HeroSection', () => {
     for (const highlight of highlights) {
       expect(highlight.classes()).toContain('hero-highlight-visible')
     }
-    expect(wrapper.get('[data-testid="hero-location"]').text()).toBe(englishLocation)
+    const location = wrapper.get('[data-testid="hero-location"]')
+    expect(location.text()).toBe(englishLocation)
+    const locationIcon = location.element.parentElement!.firstElementChild!
+    expect(locationIcon.classList.contains('visible')).toBe(true)
+    expect(locationIcon.classList.contains('opacity-100')).toBe(true)
+    expect(locationIcon.classList.contains('invisible')).toBe(false)
     expect(vi.getTimerCount()).toBe(0)
   })
 

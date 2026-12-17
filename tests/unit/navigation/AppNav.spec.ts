@@ -144,6 +144,29 @@ describe('AppNav', () => {
     expect(document.activeElement).toBe(toggle.element)
   })
 
+  it('renders a decorative separator between the theme and language toggles', () => {
+    const { wrapper } = mountComponent(AppNav)
+    const theme = wrapper.get('[data-testid="theme-toggle"]').element
+    const language = wrapper.get('[data-testid="language-toggle"]').element
+    const group = language.parentElement!.parentElement!
+    const children = Array.from(group.children)
+    const themeIndex = children.findIndex((child) => child.contains(theme))
+    const languageIndex = children.findIndex((child) => child.contains(language))
+    expect(themeIndex).toBeGreaterThanOrEqual(0)
+    expect(languageIndex).toBe(themeIndex + 2)
+    const separator = children[themeIndex + 1]! as HTMLElement
+    expect(separator.tagName).toBe('SPAN')
+    expect(separator.getAttribute('aria-hidden')).toBe('true')
+    expect(separator.className).toContain('bg-border')
+    expect(separator.className).toContain('w-px')
+    expect(separator.className).toContain('h-5')
+    expect(separator.hasAttribute('tabindex')).toBe(false)
+    expect(separator.querySelector('a, button, input')).toBeNull()
+    expect(wrapper.get('header > div').classes()).toEqual(
+      expect.arrayContaining(['px-4', 'sm:px-6']),
+    )
+  })
+
   it('removes the scroll listener on unmount', async () => {
     const removeSpy = vi.spyOn(window, 'removeEventListener')
     const { wrapper } = mountComponent(AppNav)

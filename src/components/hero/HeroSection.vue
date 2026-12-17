@@ -123,7 +123,10 @@ const introReserve = computed(() =>
 )
 const locationText = computed(() => t('hero.location'))
 const typedText = computed(() => introText.value + locationText.value)
-const { visibleLength } = useTypewriter(typedText)
+const { visibleLength } = useTypewriter(typedText, {
+  pauseAt: () => introText.value.length,
+  pauseDuration: 300,
+})
 const isIntroComplete = computed(() => visibleLength.value >= introText.value.length)
 
 const displayedLocation = computed(() => {
@@ -184,6 +187,10 @@ const displayedLines = computed(() =>
       />
     </div>
     <div class="relative text-center z-10 w-full max-w-3xl px-6 py-28 md:py-40">
+      <span data-testid="hero-badge" class="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-musgo-200 bg-musgo-50/80 px-4 py-1.5 mb-4 md:mb-5 text-xs sm:text-sm font-medium text-musgo-800 dark:border-musgo-700 dark:bg-musgo-900/40 dark:text-musgo-200 text-center">
+        <span aria-hidden="true" class="h-2 w-2 shrink-0 rounded-full bg-musgo-500 dark:bg-musgo-400 motion-safe:animate-pulse" />
+        {{ t('hero.availability') }}
+      </span>
       <BaseTypography as="h1" align="center" data-testid="hero-title" class="flex flex-col md:flex-row justify-center items-center gap-2">
         <span class="block">{{ t('hero.name') }}</span>
         <span class="block text-pink-600 dark:text-pink-400">{{ t('hero.lastName') }}</span>
@@ -200,29 +207,48 @@ const displayedLines = computed(() =>
             <span
               v-for="(segment, index) in line"
               :key="index"
-              :class="{ 'hero-highlight': segment.isHighlight, 'hero-highlight-visible': segment.active }"
+              :class="{ 'hero-highlight italic': segment.isHighlight, 'hero-highlight-visible': segment.active }"
             >{{ segment.text }}</span>
           </span>
         </span>
       </BaseTypography>
       <span class="sr-only" data-testid="hero-intro-full">{{ introText }}</span>
 
-      <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location" aria-hidden="true" class="min-h-5">
-        {{ displayedLocation }}
-      </BaseTypography>
+      <div class="mt-3 md:mt-4 flex min-h-5 items-center justify-center gap-1.5 sm:gap-2">
+        <BaseIcon
+          name="mapPin"
+          size="sm"
+          class="shrink-0 text-muted transition-[opacity,transform,visibility] duration-300 ease-out"
+          :class="isIntroComplete ? 'visible opacity-100 scale-100' : 'invisible opacity-0 scale-75'"
+          decorative
+        />
+        <BaseTypography as="small-body" align="center" variant="muted" data-testid="hero-location" aria-hidden="true">
+          {{ displayedLocation }}
+        </BaseTypography>
+      </div>
       <span class="sr-only">{{ locationText }}</span>
 
-      <BaseButton
-        class="mt-8"
-        element="a"
-        href="#about"
-        data-testid="hero-cta"
-        variant="primary"
-        size="lg"
-      >
-        {{ t('hero.cta') }}
-        <BaseIcon name="arrowRight" size="md" decorative />
-      </BaseButton>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <BaseButton
+          element="a"
+          href="#projects"
+          data-testid="hero-cta"
+          variant="primary"
+          size="lg"
+        >
+          {{ t('hero.cta') }}
+          <BaseIcon name="arrowRight" size="md" decorative />
+        </BaseButton>
+        <BaseButton
+          element="a"
+          href="#contact"
+          data-testid="hero-contact-cta"
+          variant="outline"
+          size="lg"
+        >
+          {{ t('hero.contactCta') }}
+        </BaseButton>
+      </div>
     </div>
 
     <a

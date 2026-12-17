@@ -99,8 +99,13 @@ test('page renders every section with valid metadata and no runtime errors', asy
   )
   await expect(page.getByTestId('hero-intro-full')).toHaveText(intro)
   await expect(page.getByTestId('hero-title')).toBeVisible()
+  await expect(page.getByTestId('hero-badge')).toBeVisible()
+  await expect(page.getByTestId('hero-badge')).toHaveText(en.hero.availability)
   await expect(page.getByTestId('hero-location')).toBeVisible()
   await expect(page.getByTestId('hero-cta')).toBeVisible()
+  await expect(page.getByTestId('hero-cta')).toHaveText(en.hero.cta)
+  await expect(page.getByTestId('hero-contact-cta')).toBeVisible()
+  await expect(page.getByTestId('hero-contact-cta')).toHaveText(en.hero.contactCta)
   await expect(page.getByTestId('hero-scroll-cue')).toBeVisible()
   await expect(page.getByTestId('hero-scroll-cue')).toContainText(en.hero.scrollCue)
 

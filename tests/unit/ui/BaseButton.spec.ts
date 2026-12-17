@@ -102,7 +102,76 @@ describe('BaseButton', () => {
       props: { variant: 'secondary' },
       slots: { default: 'Secondary' },
     })
-    expect(wrapper.get('button').classes()).toContain('bg-surface-muted')
+    const classes = wrapper.get('button').classes()
+    expect(classes).toEqual(
+      expect.arrayContaining([
+        'border-transparent',
+        'bg-musgo-600',
+        'hover:bg-musgo-700',
+        'text-white',
+        'dark:bg-musgo-400',
+        'dark:hover:bg-musgo-300',
+        'dark:text-musgo-900',
+      ]),
+    )
+    expect(classes).not.toContain('bg-surface-muted')
+  })
+
+  it('renders the outline variant with the pink pill styling', () => {
+    const { wrapper } = mountComponent(BaseButton, {
+      props: { variant: 'outline', size: 'lg' },
+      slots: { default: 'Outline' },
+    })
+    const classes = wrapper.get('button').classes()
+    expect(classes).toEqual(
+      expect.arrayContaining([
+        'border',
+        'border-pink-500',
+        'bg-transparent',
+        'text-pink-700',
+        'hover:bg-pink-50',
+        'dark:border-pink-400',
+        'dark:text-pink-300',
+        'dark:hover:bg-pink-900/30',
+        'px-8',
+        'py-4',
+        'focus-visible:ring-2',
+        'focus-visible:ring-focus-ring',
+        'focus-visible:ring-offset-2',
+        'motion-safe:active:scale-[0.96]',
+      ]),
+    )
+    expect(classes).not.toContain('border-transparent')
+  })
+
+  it('keeps the other pill variants border-transparent and the icon variant borderless', () => {
+    const primary = mountComponent(BaseButton, { slots: { default: 'Primary' } })
+    const calm = mountComponent(BaseButton, {
+      props: { hoverEffect: 'calm' },
+      slots: { default: 'Calm' },
+    })
+    const secondary = mountComponent(BaseButton, {
+      props: { variant: 'secondary' },
+      slots: { default: 'Secondary' },
+    })
+    const ghost = mountComponent(BaseButton, {
+      props: { variant: 'ghost' },
+      slots: { default: 'Ghost' },
+    })
+    for (const result of [primary, calm, secondary, ghost]) {
+      const classes = result.wrapper.get('button').classes()
+      expect(classes).toContain('border')
+      expect(classes).toContain('border-transparent')
+      expect(classes).toContain('rounded-full')
+    }
+
+    const icon = mountComponent(BaseButton, {
+      props: { variant: 'icon' },
+      slots: { default: 'I' },
+    })
+    const iconClasses = icon.wrapper.get('button').classes()
+    expect(iconClasses).not.toContain('border')
+    expect(iconClasses).not.toContain('border-transparent')
   })
 
   it('renders the ghost variant', () => {

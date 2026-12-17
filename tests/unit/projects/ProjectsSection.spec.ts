@@ -113,6 +113,17 @@ describe('ProjectsSection', () => {
     expect(repo.attributes('disabled')).toBeUndefined()
     expect(repo.classes()).toContain('focus-visible:ring-2')
     expect(repo.classes()).toContain('focus-visible:ring-focus-ring')
+    expect(repo.classes()).toEqual(
+      expect.arrayContaining([
+        'bg-musgo-600',
+        'hover:bg-musgo-700',
+        'text-white',
+        'dark:bg-musgo-400',
+        'dark:hover:bg-musgo-300',
+        'dark:text-musgo-900',
+        'border-transparent',
+      ]),
+    )
     expect(repo.text()).toContain('Source code')
   })
 

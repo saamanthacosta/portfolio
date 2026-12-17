@@ -141,9 +141,10 @@ test('navigation links, mobile menu, and hero CTA', async ({ page }, testInfo) =
     await expect(page.getByTestId('about-section')).toBeInViewport()
   }
 
-  await expect(page.getByTestId('hero-cta')).toHaveAttribute('href', '#about')
+  await expect(page.getByTestId('hero-cta')).toHaveAttribute('href', '#projects')
+  await expect(page.getByTestId('hero-contact-cta')).toHaveAttribute('href', '#contact')
   await page.getByTestId('hero-cta').click()
-  await expect(page.getByTestId('about-section')).toBeInViewport()
+  await expect(page.getByTestId('projects-section')).toBeInViewport()
 })
 
 for (const locale of locales) {
@@ -188,9 +189,15 @@ for (const locale of locales) {
       await expectAnchorGeometry(page, key)
     }
 
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     await page.getByTestId('hero-cta').click()
-    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#about')
-    await expectAnchorGeometry(page, 'about')
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#projects')
+    await expectAnchorGeometry(page, 'projects')
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await page.getByTestId('hero-contact-cta').click()
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#contact')
+    await expectAnchorGeometry(page, 'contact')
 
     const cue = page.getByTestId('hero-scroll-cue')
     await expect(cue).toHaveAttribute('href', '#projects')
@@ -251,6 +258,17 @@ for (const locale of locales) {
     ).toBeGreaterThan(1)
 
     await expectAnchorGeometry(page, 'experience')
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    const contactSampling = sampleScrollUntilSettled(page)
+    await page.getByTestId('hero-contact-cta').click()
+    const contactSamples = await contactSampling
+    await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#contact')
+    expect(
+      new Set(contactSamples).size,
+      `expected a gradual smooth scroll, got scroll positions ${JSON.stringify(contactSamples)}`,
+    ).toBeGreaterThan(1)
+    await expectAnchorGeometry(page, 'contact')
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     const cue = page.getByTestId('hero-scroll-cue')
